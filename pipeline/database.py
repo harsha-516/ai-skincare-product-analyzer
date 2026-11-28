@@ -75,7 +75,8 @@ CREATE TABLE products (
     skin_types       TEXT NOT NULL DEFAULT '[]', -- JSON, from the brand's store tags
     retailer_good_for TEXT NOT NULL DEFAULT '[]',-- JSON, concern tags from the brand's store
     claims           TEXT NOT NULL DEFAULT '[]', -- JSON, e.g. "Fragrance Free"
-    fetched          TEXT NOT NULL DEFAULT ''    -- date the store was read
+    fetched          TEXT NOT NULL DEFAULT '',   -- date the store was read
+    unmatched        TEXT NOT NULL DEFAULT '[]'  -- JSON, list tokens not in the vocabulary
 );
 CREATE INDEX idx_products_category ON products(category);
 CREATE INDEX idx_products_price ON products(effective_price);
@@ -141,13 +142,13 @@ def write_database(path: Path, rows, families_per_product, evidence_per_product,
                                    strength_per_product):
             con.execute(
                 "INSERT INTO products VALUES "
-                "(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                "(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 (p["id"], p["name"], p["brand"], p["category"], p["source_category"] or "",
                  p["price"], p["mrp"], p["price"], p["size"], p["url"], p["image"], p["store"],
                  int(p["in_stock"]), json.dumps(p["variants"]), p["description"],
                  p["featured_rank"], None, 0, p["completeness"], len(p["unmatched"]),
                  json.dumps(p["skin_types"]), json.dumps(p["retailer_good_for"]),
-                 json.dumps(p["claims"]), p["fetched"]))
+                 json.dumps(p["claims"]), p["fetched"], json.dumps(p["unmatched"])))
             matched = [k for k in p["ingredients"] if k in ing_id]
             con.executemany("INSERT INTO product_ingredients VALUES (?, ?, ?)",
                             [(p["id"], ing_id[k], pos) for pos, k in enumerate(matched)])
@@ -159,7 +160,7 @@ def write_database(path: Path, rows, families_per_product, evidence_per_product,
             # Brand aliases so "dermaco", "thedermaco" or "drsheths" also match.
             compact = "".join(ch for ch in p["brand"].lower() if ch.isalnum())
             aliases = {compact, compact.removeprefix("the"), compact.removesuffix("s")}
-            active_names = " ".join(n for n, _ in p.get("named_actives", []))
+            active_names = " ".join(a[0] for a in p.get("named_actives", []))
             con.execute("INSERT INTO products_fts VALUES (?, ?, ?, ?)",
                         (p["id"], p["name"], f"{p['brand']} {' '.join(sorted(aliases))}",
                          f"{' '.join(names[k] for k in matched)} {active_names}"))

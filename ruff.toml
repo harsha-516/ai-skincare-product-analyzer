@@ -1,0 +1,22 @@
+# Ruff config for the Python code in backend/, pipeline/ and eval/.
+# Kept deliberately small: pyflakes (F), pycodestyle errors (E) and import sorting (I).
+target-version = "py311"
+# Most files already stay under 100 columns (measured: typical max 97-99).
+line-length = 100
+extend-exclude = ["data", "report", "frontend", ".venv", ".venv-render-test"]
+
+[lint]
+select = ["E", "F", "I"]
+
+[lint.isort]
+# pipeline/ scripts import their siblings as top-level modules (sys.path insert).
+known-first-party = ["backend", "database", "reference", "sources"]
+
+[lint.per-file-ignores]
+# Long lines are kept in files that hold wide data tables (store-link dicts, regex tag tables,
+# report f-strings), where wrapping hurts readability more than it helps.
+"backend/app/main.py" = ["E501"]
+"backend/tests/test_api.py" = ["E501"]
+"pipeline/build_data.py" = ["E501"]
+"pipeline/database.py" = ["E501"]
+"pipeline/sources.py" = ["E501"]

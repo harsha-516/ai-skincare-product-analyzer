@@ -3,3 +3,6 @@
 pandas>=2.0
 pytest>=8.0
 httpx>=0.27
+
+# Linting (CI runs `ruff check .`; config in ruff.toml)
+ruff==0.17.6

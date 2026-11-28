@@ -123,8 +123,12 @@ def combine(parts: dict[str, float], weights: dict[str, float] = DEFAULT_WEIGHTS
 
 
 def popularity(p: Product) -> float:
-    """Tie-breaker: rating when known, then the brand store's own featured order."""
-    return (p.rating or 0) * math.log10(p.reviews + 1) - p.featured_rank / 1000
+    """Tie-breaker: the brand store's own featured order (lower rank = more prominent).
+
+    Ratings are not collected yet: the brand-store feeds carry none, so every product's
+    rating is None. Add rating back here once a ratings source exists.
+    """
+    return -p.featured_rank
 
 
 def _money(v: float) -> str:

@@ -10,20 +10,17 @@ Interactive docs: /api/docs
 
 from __future__ import annotations
 
-import math
 import os
 import re
+from collections import Counter
 from contextlib import asynccontextmanager
 from typing import Literal
+from urllib.parse import quote, quote_plus
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
-from urllib.parse import quote, quote_plus
-
 from pydantic import BaseModel, Field
-
-from collections import Counter
 
 from .catalogue import ROOT, Catalogue, Product, get_catalogue
 from .recommender import Profile, recommend, validate

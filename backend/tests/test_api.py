@@ -1,5 +1,7 @@
 """API and recommender tests. Run from the repository root:  python -m pytest"""
 
+import re
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -130,3 +132,43 @@ def test_ingredients(client):
     assert d["product_count"] >= 1
     # Common allergens can be avoided even if no published list contains them yet.
     assert client.get("/api/ingredients", params={"q": "linalool"}).json()["total"] >= 1
+
+
+# --------------------------------------------------------------------------- restriction safety
+# Products are looked up by name substring, not by ID: IDs can change between rebuilds.
+def _product_named(cat, fragment: str):
+    hits = [p for p in cat.products.values() if fragment.lower() in p.name.lower()]
+    assert hits, f"no product named like {fragment!r}; the test data changed"
+    return hits
+
+
+def _eligible_ids(cat, **profile) -> set[str]:
+    u = Profile(skin_type="normal", budget_min=0, budget_max=1_000_000, **profile)
+    return {s.product.id for s in recommend(cat, u).ranked}
+
+
+@pytest.mark.parametrize("family, fragment", [
+    ("fragrance", "Barrier Repair Gentle Hydrating Face Wash"),    # lists "Fragrance*. *IFRA ..."
+    ("essential_oils", "Moringa & Vitamin C Cleansing Oil"),       # lists "Rose Oil"
+])
+def test_unmatched_restricted_ingredients_are_filtered(family, fragment):
+    cat = get_catalogue()
+    targets = _product_named(cat, fragment)
+    eligible = _eligible_ids(cat, category="Cleanser", avoid_families=[family])
+    for p in targets:
+        assert p.id not in eligible, f"{p.name} passed avoid {family}"
+        assert family in p.families
+
+
+def test_unmatched_fragrance_tokens_carry_the_fragrance_family():
+    cat = get_catalogue()
+    for p in cat.products.values():
+        if p.has_full_list and any(re.search(r"fragrance|parfum|perfume", t) for t in p.unmatched):
+            assert "fragrance" in p.families, f"{p.name}: {p.unmatched}"
+
+
+def test_claims_and_prose_are_not_stored_as_ingredients():
+    cat = get_catalogue()
+    for p in cat.products.values():
+        for t in p.unmatched:
+            assert not re.search(r"\bfree\b|more details|certified", t), f"{p.name}: {t!r}"

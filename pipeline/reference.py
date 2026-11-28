@@ -95,6 +95,14 @@ CHEMICAL_FILTERS = re.compile(
     r"^ethylhexyl triazone$|^diethylamino hydroxybenzoyl hexyl benzoate$|"
     r"methylene bis-benzotriazolyl|^drometrizole trisiloxane$|"
     r"^terephthalylidene dicamphor sulfonic acid$|^polysilicone-15$")
+# The same filter names found anywhere inside a raw (unmatched) token, because stores run
+# several names together ("ethylhexyl salicylate ethylhexyl triazone"). Hyphens and spaces are
+# interchangeable, and a few trade / old names are added.
+CHEMICAL_FILTER_ANYWHERE = re.compile(
+    "|".join(r"\b" + re.sub(r"[- ]", r"[- ]?", alt.strip("^$")) + r"\b"
+             for alt in CHEMICAL_FILTERS.pattern.split("|"))
+    + r"|\boctyl methoxycinnamate\b|\boctyl salicylate\b|\bbemotrizinol\b|\bbisoctrizole\b|"
+      r"\btinosorb\b|\buvinul\b|\bensulizole\b|\becamsule\b|\bmexoryl\b")
 
 # The 26 fragrance allergens listed in Annex III of EU Regulation 1223/2009.
 EU_ALLERGENS = {
@@ -127,29 +135,176 @@ SYNONYMS = {
     "octinoxate": "ethylhexyl methoxycinnamate", "oxybenzone": "benzophenone-3",
     "witch hazel": "hamamelis virginiana water",
     "ceramide 3": "ceramide np", "ceramide 6 ii": "ceramide ap", "ceramide 1": "ceramide eop",
+    # Found in the fuzzy-match audit (report/fuzzy_matches.csv): spellings that fuzzy matching
+    # got wrong ("ethyl ascorbic acid" -> diethyl ascorbic acid) or could not reach.
+    "ethyl ascorbic acid": "3-o-ethyl ascorbic acid", "titanium oxide": "titanium dioxide",
+    "1,3-butylene glycol": "butylene glycol", "1,3 butylene glycol": "butylene glycol",
+    "1,2 hexanediol": "1,2-hexanediol", "dexpanthenol": "panthenol", "d panthenol": "panthenol",
+    "octyl methoxycinnamate": "ethylhexyl methoxycinnamate",
+    "n-butyl resorcinol": "4-butylresorcinol", "butyl resorcinol": "4-butylresorcinol",
+    "cica extract": "centella asiatica extract",
+    "capric caprylic triglycerides": "caprylic/capric triglyceride",
+    "caprylic capric triglycerides": "caprylic/capric triglyceride",
 }
 
 
-def family_of_name(key: str, cosing_function: str, cureskin_row: dict) -> list[str]:
-    """Ingredient families for one canonical ingredient name."""
+# --------------------------------------------------------------------------- unmatched tokens
+# Keyword rules for ingredient tokens that did not match the reference vocabulary, so the
+# restriction filter still sees e.g. "rose oil" or "fragrance (natural)". Deliberately
+# conservative in the safe direction: a false family only hides a product from users who
+# avoid that family, a missed one shows them a product they asked to avoid.
+
+# "paraben free", "fragrance-free", "free from essential oils" are claims, not ingredients.
+CLAIM_PHRASE = re.compile(
+    r"\bfree\s+(from|of)\b[^,.;]*|[\w-]+(\s+&\s+[\w-]+)*[\s-]+free\b|\bfree\b")
+
+ESSENTIAL_OIL_PLANTS = (
+    r"rose|lavender|lavandin|tea tree|eucalyptus|peppermint|spearmint|mint|lemon|lemongrass|"
+    r"lime|orange|sweet orange|bitter orange|mandarin|tangerine|grapefruit|bergamot|neroli|"
+    r"rosemary|geranium|ylang[- ]ylang|jasmine|chamomile|patchouli|sandalwood|clove|cinnamon|"
+    r"frankincense|myrrh|palmarosa|cedarwood|juniper|basil|thyme|citronella|vetiver|"
+    r"clary sage|sage|fennel|cypress|tulsi|holy basil|lemon balm|ginger|turmeric|"
+    # Latin genera that are only used as fragrant (volatile) oils in skincare
+    r"lavandula|melaleuca|mentha|citrus|rosmarinus|pelargonium|cananga|jasminum|santalum|"
+    r"cymbopogon|boswellia|eugenia caryophyllus|syzygium|cinnamomum|ocimum|salvia|"
+    r"rosa damascena|rosa centifolia|pogostemon|cupressus|juniperus|thymus|anthemis|"
+    r"chamomilla|matricaria")
+# Plant name, optionally a plant part that is distilled (not seed/kernel/fruit carrier oils),
+# then "oil". "rosehip oil" and "rose hip seed oil" do not match.
+ESSENTIAL_OIL = re.compile(
+    rf"\b({ESSENTIAL_OIL_PLANTS})\b[\w\s()-]{{0,40}}?\b(flower|leaf|leaves|peel|bark|herb|"
+    rf"wood|root|rind|essential)?\s*oil\b|\bessential oils?\b")
+CARRIER_PART = re.compile(r"\b(seed|kernel|nut|fruit|hip|germ)\s+oil\b|\band\b")
+
+
+def _has_essential_oil(t: str) -> bool:
+    # Judge each "<plant> ... oil" span on its own, so "rose oil (and) almond seed oil" still
+    # counts, while "rose hip seed oil" or "orange extract (and) jojoba oil" do not.
+    return any(not CARRIER_PART.search(m.group(0)) for m in ESSENTIAL_OIL.finditer(t))
+
+
+def family_of_unmatched(token: str) -> list[str]:
+    """Ingredient families for one raw, unmatched ingredient token (keyword rules)."""
+    t = CLAIM_PHRASE.sub(" ", token.lower())
     f = set()
+    if re.search(r"fragrance|parfum|perfume|\baroma\b", t):
+        f.add("fragrance")
+    if _has_essential_oil(t):
+        f.add("essential_oils")
+    if "paraben" in t:
+        f.add("parabens")
+    if SULFATE.search(t):
+        f.add("sulfates")
+    if is_drying_alcohol(t):
+        f.add("drying_alcohol")
+    if SILICONE.search(t):
+        f.add("silicones")
+    if CHEMICAL_FILTER_ANYWHERE.search(t):
+        f.add("chemical_filters")
+    flat = t.replace("-", " ")
+    if any(a in flat for a in _ALLERGEN_NAMES):
+        f.add("fragrance_allergens")
+    return sorted(f)
+
+
+# --------------------------------------------------------------------------- family rules
+# Shared by family_of_name (vocabulary entries) and family_of_unmatched (raw tokens), so an
+# ingredient gets at least the same families whether or not it matched the vocabulary.
+
+# Other names for EU allergens (aldehyde spellings, old trade names).
+ALLERGEN_ALIASES = {"hexyl cinnamaldehyde", "amyl cinnamaldehyde", "cinnamaldehyde", "lyral",
+                    "lilial", "oakmoss", "treemoss", "isomethyl ionone"}
+_ALLERGEN_NAMES = sorted({a.replace("-", " ") for a in EU_ALLERGENS | ALLERGEN_ALIASES})
+
+# Alcohols that are NOT drying (ethanol-type) alcohols: fatty alcohols (emollients), aromatic
+# preservative / fragrance alcohols (benzyl, phenethyl, cinnamyl, anise), polyvinyl alcohol (a
+# film former), phenoxyethanol and the ethanolamines.
+NOT_DRYING_ALCOHOL = re.compile(
+    r"\b(cetyl|stearyl|cetearyl|\w*tearyl|ceto\w*|behenyl|arachidyl|myristyl|lauryl|oleyl|"
+    r"isostearyl|lanolin|batyl|brassica|coconut|lignoceryl|octyldodecyl|c\d+(?:[- ]\d+)?|"
+    r"polyvinyl|benzyl|phen\w*|cinnam\w*|anise)\b.*\balcohols?\b|phenoxy ?ethanol|ethanolamine")
+DRYING_ALCOHOL = re.compile(
+    r"^(sd )?alcohol( denat\.?)?$|alcohol denat|denatured (ethyl )?alcohol|\bsd alcohol\b|"
+    r"isopropyl alcohol|\bethanol\b|\bethyl alcohol\b|^methanol$")
+_PARTS = re.compile(r"\s*(?:\(and\)|\band\b|&|,|/|\+)\s*")
+
+
+def _alcohol_parts(t: str) -> list[str]:
+    return [x.strip(" .()") for x in _PARTS.split(t) if re.search(r"alcohol|ethanol|denat", x)]
+
+
+def is_drying_alcohol(t: str) -> bool:
+    """An ethanol-type alcohol (alcohol denat., SD alcohol, isopropyl alcohol...) in a name."""
+    return t.strip() in DRYING_ALCOHOLS or any(
+        DRYING_ALCOHOL.search(x) and not NOT_DRYING_ALCOHOL.search(x) for x in _alcohol_parts(t))
+
+
+def only_non_drying_alcohols(t: str) -> bool:
+    """Every alcohol in the name is certainly not a drying one (fatty, benzyl, phenethyl...)."""
+    parts = _alcohol_parts(t)
+    return bool(parts) and all(NOT_DRYING_ALCOHOL.search(x) for x in parts)
+
+
+SULFATE = re.compile(
+    r"(lauryl|laureth|myreth|coco|cocoyl|cetearyl|trideceth|pareth|lauryl ether|alkyl)"
+    r"[- ]sul(f|ph)ate\b|\bsl(e)?s\b")
+SILICONE = re.compile(
+    r"methicone|siloxane|dimethiconol|silsesquioxane|siloxysilicate|polysilicone|silylate|"
+    r"\w*silane\b|\bsilicones?\b")
+# Seeds that are steam-distilled for an essential oil (parsley, coriander, fennel, carrot...).
+SEED_ESSENTIAL_OIL = re.compile(
+    r"\b(carum|coriandrum|foeniculum|daucus carota|pimpinella|cuminum|elettaria|apium|"
+    r"anethum|parsley|coriander|fennel|carrot|cumin|cardamom|anise|aniseed)\b.*\bseed oil\b")
+# Fixed (carrier) oils, some of which CosIng also lists with a perfuming function.
+CARRIER_OIL = re.compile(
+    r"\b(cocos nucifera|glycine soja|zea mays|helianthus|olea europaea|prunus|simmondsia|"
+    r"ricinus|argania|persea|sesamum|carthamus|oryza|vitis vinifera|macadamia|butyrospermum|"
+    r"mineral|paraffinum|coconut|soybean|corn|sunflower|olive|almond|jojoba|castor|argan|"
+    r"avocado|sesame|rice bran|grape ?seed)\b")
+
+
+def _is_essential_oil_name(key: str, function_text: str) -> bool:
+    if not re.search(r"\boils?\b", key):
+        return False
+    if _has_essential_oil(key) or SEED_ESSENTIAL_OIL.search(key):
+        return True
+    if CARRIER_OIL.search(key):
+        return False
+    fragrant = re.search(r"perfum|fragranc|aromatic|essential", function_text, re.I)
+    return bool(fragrant) and not re.search(
+        r"\b(seed|kernel|nut|fruit|germ|hip|bran)\s+oil\b|butter", key)
+
+
+# Reference rows that are scraped page fragments ('"value":"oil free', 'slug:"...') or claims
+# ("alcohol free", "no mineral oil"), not ingredient names. They are left out of the vocabulary.
+JUNK_KEY = re.compile(r"[\"{}\[\]$|\\]|^[_\w]+:|^no\s|\bfree\b")
+
+
+def is_junk_reference_key(key: str) -> bool:
+    return bool(JUNK_KEY.search(key))
+
+
+def family_of_name(key: str, cosing_function: str, cureskin_row: dict) -> list[str]:
+    """Ingredient families for one canonical ingredient name.
+
+    The keyword rules of family_of_unmatched always apply, plus CosIng functions and the
+    CureSkin flags. CureSkin's drying-alcohol flag is not applied when every alcohol in the name
+    is certainly not a drying one (fatty alcohols, benzyl / phenethyl / polyvinyl alcohol).
+    """
+    f = set(family_of_unmatched(key))
+    t = CLAIM_PHRASE.sub(" ", key)
     fn = (cosing_function or "").upper()
+    cu_fn = cureskin_row.get("function")
+    cu_fn = cu_fn if isinstance(cu_fn, str) else ""
     if key in ("parfum", "aroma", "fragrance") or cureskin_row.get("fragrance") == 1:
         f.add("fragrance")
     if key in EU_ALLERGENS or cureskin_row.get("eu_allergen") == 1:
         f.add("fragrance_allergens")
-    if re.search(r"\boil\b", key) and "PERFUMING" in fn and not re.search(
-            r"seed oil|kernel oil|nut oil|fruit oil|butter", key):
+    if _is_essential_oil_name(t, f"{fn} {cu_fn}"):
         f.add("essential_oils")
-    if key in DRYING_ALCOHOLS or cureskin_row.get("alcohol_type") == "drying":
+    if (cureskin_row.get("alcohol_type") == "drying" and t.strip()
+            and not only_non_drying_alcohols(t)):
         f.add("drying_alcohol")
-    if re.search(r"(lauryl|laureth|myreth|coco|cetearyl|trideceth) sulfate$", key):
-        f.add("sulfates")
-    if "paraben" in key:
-        f.add("parabens")
-    if re.search(r"(methicone|siloxane|dimethiconol|silsesquioxane)\b", key) or key.endswith(
-            "cone") and "silicone" not in key and key not in ("bone",):
-        f.add("silicones")
     co = cureskin_row.get("comedogenic")
     if isinstance(co, (int, float)) and co == co and co >= 3:
         f.add("comedogenic")

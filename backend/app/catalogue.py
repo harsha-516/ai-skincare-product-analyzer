@@ -71,6 +71,9 @@ class Product:
     families: set[str] = field(default_factory=set)
     concern_strength: dict[str, float] = field(default_factory=dict)
     concern_evidence: dict[str, list[str]] = field(default_factory=dict)
+    # Ingredient tokens on the label that matched no reference entry (raw, lower case). Their
+    # families are already in `families`; kept so the API and the eval can inspect them.
+    unmatched: list[str] = field(default_factory=list)
 
     @property
     def has_full_list(self) -> bool:
@@ -107,7 +110,8 @@ class Catalogue:
                 bool(r["in_stock"]), json.loads(r["variants"]), r["description"],
                 r["featured_rank"], r["rating"], r["reviews"], r["completeness"],
                 r["unmatched_count"], json.loads(r["skin_types"]),
-                json.loads(r["retailer_good_for"]), json.loads(r["claims"]))
+                json.loads(r["retailer_good_for"]), json.loads(r["claims"]),
+                unmatched=json.loads(r["unmatched"]))
         for r in con.execute("SELECT * FROM product_ingredients ORDER BY product_id, position"):
             self.products[r["product_id"]].ingredient_ids.append(r["ingredient_id"])
         for r in con.execute("SELECT * FROM product_families"):

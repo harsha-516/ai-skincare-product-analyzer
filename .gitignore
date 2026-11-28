@@ -9,3 +9,6 @@ Thumbs.db
 data/*.tmp
 .tmp_pages/
 .venv-render-test/
+
+# Third-party dataset checked and not used (no coverage of our brands)
+data/raw/kaggle_ecommerce_2024/
