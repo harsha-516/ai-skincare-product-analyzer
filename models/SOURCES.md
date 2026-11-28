@@ -1,0 +1,30 @@
+# Sources of the AI photo models and evaluation data
+
+Downloaded 2026-11-28. Models were fetched as weights + config only (no pickles) and never run
+with `trust_remote_code`.
+
+## Models (converted to int8 ONNX by `ml/convert_models.py`)
+
+| Job | Hub repo | Commit | Licence | Model card |
+|---|---|---|---|---|
+| Skin type (dry, normal, oily) | `dima806/skin_types_image_detection` | `5aace4f4df0ba3265a07fbddab12a4ad38e0f6a6` | Apache-2.0 | https://huggingface.co/dima806/skin_types_image_detection |
+| Acne level (Level -1 ... Level 3, 5 classes in its config) | `imfarzanansari/skintelligent-acne` | `f6ac6218b590f518d0a831472c7528b12bd53ae2` | MIT | https://huggingface.co/imfarzanansari/skintelligent-acne |
+
+Note: the acne model's `config.json` has five classes (Level -1 to Level 3), not six.
+
+Other components: MediaPipe Face Detector (Apache-2.0, already used), transformers.js
+(`@huggingface/transformers`, Apache-2.0, loaded from jsDelivr at a pinned version),
+Hugging Face Optimum and ONNX Runtime (Apache-2.0 / MIT) for conversion.
+
+## Evaluation data
+
+| Dataset | Used? | Licence | Size / labels | Notes |
+|---|---|---|---|---|
+| `huynhnhu213/acne` (https://huggingface.co/datasets/huynhnhu213/acne, rev `c97d168f82ba47d4ff4f40d8dfce1fde78d7a6e5`) | Yes (acne model, binary check; also images for the conversion parity check) | `apache-2.0` (Hub licence tag only; the page gives no original source) | 10,000 photos, folders Acne / Non_Acne, test split 1,500 | Provenance unstated: may overlap the acne model's training photos. Acne close-ups, not face crops. |
+| "Do not smile when acquiring consumer selfies..." (Scientific Reports 16, 24546, 2026; https://www.nature.com/articles/s41598-026-65514-4) | No | Article CC BY 4.0 | 3,203 selfies, 8 cosmetic features | Authors state the images cannot be openly distributed (GDPR); nothing to download. |
+| ACNE04 re-uploads on the Hub (`Layered-Labs/ACNE04` etc.) | No | `other` | acne grades 0-3 | Licence not clear enough. |
+| `parmod0126/skin-type-dataset`, `akage99/skin_type_classification`, `Prajantha/skintype2` | No | apache-2.0 / unknown / none | skin type | Repos contain no images, or no licence. |
+| Kaggle, Roboflow Universe, Zenodo skin-type or acne-severity sets | Not downloaded | varies | - | Need a login or an API key; see report/model_evaluation.md for what is missing. |
+
+**No openly licensed, labelled dry/normal/oily face dataset was obtained, so the skin-type
+model is not evaluated by us.**

@@ -1,0 +1,81 @@
+{
+  "acne": {
+    "dataset": "huynhnhu213/acne (test split, Hugging Face, licence tag apache-2.0)",
+    "task": "acne present (model level >= 1) vs Acne / Non_Acne folder label",
+    "n": 1500,
+    "n_acne": 750,
+    "accuracy": 0.9426666666666667,
+    "macro_f1": 0.9424775840942048,
+    "majority_baseline": 0.5,
+    "per_class": {
+      "non_acne": {
+        "precision": 0.8971291866028708,
+        "recall": 1.0
+      },
+      "acne": {
+        "precision": 1.0,
+        "recall": 0.8853333333333333
+      }
+    },
+    "confusion_matrix": [
+      [
+        750,
+        0
+      ],
+      [
+        86,
+        664
+      ]
+    ],
+    "calibration": [
+      {
+        "bucket": "0.4-0.5",
+        "n": 0,
+        "accuracy": null,
+        "mean_confidence": null
+      },
+      {
+        "bucket": "0.5-0.6",
+        "n": 68,
+        "accuracy": 0.47058823529411764,
+        "mean_confidence": 0.5529001355171204
+      },
+      {
+        "bucket": "0.6-0.7",
+        "n": 86,
+        "accuracy": 0.6395348837209303,
+        "mean_confidence": 0.6505880951881409
+      },
+      {
+        "bucket": "0.7-0.8",
+        "n": 65,
+        "accuracy": 0.8307692307692308,
+        "mean_confidence": 0.7557141780853271
+      },
+      {
+        "bucket": "0.8-0.9",
+        "n": 113,
+        "accuracy": 0.9380530973451328,
+        "mean_confidence": 0.8569064140319824
+      },
+      {
+        "bucket": "0.9-1.0",
+        "n": 1168,
+        "accuracy": 0.9991438356164384,
+        "mean_confidence": 0.9773947596549988
+      }
+    ],
+    "ece": 0.030665906508763652,
+    "mean_confidence": 0.9207311272621155,
+    "threshold": {
+      "threshold": 0.64,
+      "accuracy": 0.9763271162123386,
+      "coverage": 0.9293333333333333,
+      "n": 1394
+    }
+  },
+  "skin_type": {
+    "evaluated": false,
+    "threshold": null
+  }
+}
