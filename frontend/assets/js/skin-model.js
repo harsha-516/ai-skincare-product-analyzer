@@ -12,7 +12,7 @@ const TJS_URL = `https://cdn.jsdelivr.net/npm/@huggingface/transformers@${TJS_VE
 export const SUGGEST_THRESHOLD_SKIN = null;
 export const SUGGEST_THRESHOLD_ACNE = 0.64;
 
-const MODEL_MB = 87; // per model, downloaded once then cached by the browser
+const MODEL_MB = 89; // per model, downloaded once then cached by the browser
 const useSkin = SUGGEST_THRESHOLD_SKIN !== null; // an unevaluated model is not even downloaded
 export const MODEL_SIZE_MB = MODEL_MB * (useSkin ? 2 : 1);
 

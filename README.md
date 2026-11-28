@@ -114,15 +114,15 @@ can change.
 
 | Job | Model | Licence | Size (int8 ONNX) |
 |---|---|---|---|
-| Skin type (dry / normal / oily) | [`dima806/skin_types_image_detection`](https://huggingface.co/dima806/skin_types_image_detection) (ViT-base) | Apache-2.0 | 87.5 MB |
-| Acne level | [`imfarzanansari/skintelligent-acne`](https://huggingface.co/imfarzanansari/skintelligent-acne) (ViT-base) | MIT | 87.5 MB |
+| Skin type (dry / normal / oily) | [`dima806/skin_types_image_detection`](https://huggingface.co/dima806/skin_types_image_detection) (ViT-base) | Apache-2.0 | 89.3 MB |
+| Acne level | [`imfarzanansari/skintelligent-acne`](https://huggingface.co/imfarzanansari/skintelligent-acne) (ViT-base) | MIT | 89.3 MB |
 
 Face finding uses MediaPipe (Apache-2.0); inference uses transformers.js 3.8.1 from jsDelivr
 with only our own model files (`frontend/models/`). Exact Hub commits and datasets:
 [`models/SOURCES.md`](models/SOURCES.md).
 
 **Accuracy** (full numbers in [`report/model_evaluation.md`](report/model_evaluation.md)):
-* int8 conversion keeps the original model's top answer on 95.5% (skin type) and 98.0% (acne) of 200 images
+* int8 conversion keeps the original model's top answer on 98.6% (acne) and 94.4% (skin type, just under the 95% target) of 500 images
   ([`report/model_conversion.md`](report/model_conversion.md)).
 * **Acne:** 94.3% on 1,500 open test photos, but that set is confounded (Acne = watermarked skin close-ups, Non_Acne =
   portraits of people), so it does **not** show accuracy on selfies, which is unknown. The 64% threshold is a placeholder
