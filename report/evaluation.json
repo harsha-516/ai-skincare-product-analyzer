@@ -1,53 +1,215 @@
 {
- "generated": "2026-11-05",
+ "label_vs_components": {
+  "c": {
+   "relevant": 0.5943775100401606,
+   "not_relevant": 0.29840425531914894
+  },
+  "b": {
+   "relevant": 0.6396541265998146,
+   "not_relevant": 0.6576980460823239
+  }
+ },
+ "generated": "2026-11-27",
  "personas": 20,
  "k": 5,
+ "label_source": "store_tags",
+ "label_description": "weak labels from the brands' own store concern tags (binary; `eval/labels.csv` not found)",
+ "unjudged_in_top_k": null,
+ "min_eligible": 5,
+ "included_personas": [
+  "P01",
+  "P02",
+  "P03",
+  "P04",
+  "P05",
+  "P08",
+  "P09",
+  "P11",
+  "P12",
+  "P14",
+  "P15",
+  "P16",
+  "P18",
+  "P20"
+ ],
+ "excluded_personas": [
+  {
+   "id": "P06",
+   "label": "Oily skin, daily sunscreen without chemical filters",
+   "eligible": 1,
+   "relevant": 1,
+   "why": "fewer than 5 eligible products"
+  },
+  {
+   "id": "P07",
+   "label": "Fungal-acne prone, light moisturiser",
+   "eligible": 4,
+   "relevant": 4,
+   "why": "fewer than 5 eligible products"
+  },
+  {
+   "id": "P10",
+   "label": "Oily skin, pores and shine, toner",
+   "eligible": 1,
+   "relevant": 1,
+   "why": "fewer than 5 eligible products"
+  },
+  {
+   "id": "P13",
+   "label": "Silicone-free, ageing, moisturiser",
+   "eligible": 0,
+   "relevant": 0,
+   "why": "fewer than 5 eligible products"
+  },
+  {
+   "id": "P17",
+   "label": "Dry lips",
+   "eligible": 2,
+   "relevant": 2,
+   "why": "fewer than 5 eligible products"
+  },
+  {
+   "id": "P19",
+   "label": "Dry skin, face oil without essential oils",
+   "eligible": 0,
+   "relevant": 0,
+   "why": "fewer than 5 eligible products"
+  }
+ ],
  "summary": {
   "ours": {
-   "p": 0.5700000000000001,
-   "r": 0.71,
-   "ndcg": 0.7511147511492762
+   "p": 0.7285714285714285,
+   "r": 0.39159459473508357,
+   "r_capped": 0.775,
+   "ndcg": 0.7939709638500938
   },
   "popularity": {
-   "p": 0.48,
-   "r": 0.62,
-   "ndcg": 0.6033457064897593
+   "p": 0.5,
+   "r": 0.3229933107994971,
+   "r_capped": 0.5464285714285714,
+   "ndcg": 0.505817662220312
   },
   "cheapest": {
-   "p": 0.45,
-   "r": 0.59,
-   "ndcg": 0.591219950757226
+   "p": 0.4714285714285714,
+   "r": 0.331817085312526,
+   "r_capped": 0.5178571428571429,
+   "ndcg": 0.5023090270543417
   },
   "random": {
-   "p": 0.45866666666666667,
-   "r": 0.5986666666666667,
-   "ndcg": 0.5939230987360458
+   "p": 0.47809523809523813,
+   "r": 0.2999415994602454,
+   "r_capped": 0.5238095238095238,
+   "ndcg": 0.51018637834551
   },
   "noC": {
-   "p": 0.63,
-   "r": 0.77,
-   "ndcg": 0.7796990149631445
+   "p": 0.7285714285714285,
+   "r": 0.40416877334269685,
+   "r_capped": 0.7785714285714286,
+   "ndcg": 0.7859642732354821
   },
   "noI": {
-   "p": 0.52,
-   "r": 0.66,
-   "ndcg": 0.6825395464780347
+   "p": 0.6571428571428571,
+   "r": 0.39029678459835593,
+   "r_capped": 0.7035714285714286,
+   "ndcg": 0.7219246438169697
   },
   "noK": {
-   "p": 0.53,
-   "r": 0.67,
-   "ndcg": 0.7018487320211257
+   "p": 0.6428571428571429,
+   "r": 0.3537794686846634,
+   "r_capped": 0.6892857142857143,
+   "ndcg": 0.7221847245268848
   },
   "noB": {
-   "p": 0.62,
-   "r": 0.76,
-   "ndcg": 0.7834135772690771
+   "p": 0.7428571428571429,
+   "r": 0.4119002347215746,
+   "r_capped": 0.7928571428571428,
+   "ndcg": 0.8087030070125203
+  }
+ },
+ "paired_vs_ours_ndcg": {
+  "popularity": {
+   "n": 14,
+   "mean_diff": 0.2881533016297818,
+   "wins": 10,
+   "ties": 2,
+   "losses": 2,
+   "p_value": 0.00537109375
+  },
+  "cheapest": {
+   "n": 14,
+   "mean_diff": 0.29166193679575214,
+   "wins": 10,
+   "ties": 2,
+   "losses": 2,
+   "p_value": 0.00634765625
+  },
+  "random": {
+   "n": 14,
+   "mean_diff": 0.28378458550458385,
+   "wins": 10,
+   "ties": 1,
+   "losses": 3,
+   "p_value": 0.0029296875
+  },
+  "noC": {
+   "n": 14,
+   "mean_diff": 0.00800669061461165,
+   "wins": 4,
+   "ties": 5,
+   "losses": 5,
+   "p_value": 0.828125
+  },
+  "noI": {
+   "n": 14,
+   "mean_diff": 0.0720463200331241,
+   "wins": 4,
+   "ties": 9,
+   "losses": 1,
+   "p_value": 0.1875
+  },
+  "noK": {
+   "n": 14,
+   "mean_diff": 0.07178623932320906,
+   "wins": 4,
+   "ties": 8,
+   "losses": 2,
+   "p_value": 0.28125
+  },
+  "noB": {
+   "n": 14,
+   "mean_diff": -0.014732043162426486,
+   "wins": 2,
+   "ties": 7,
+   "losses": 5,
+   "p_value": 0.421875
   }
  },
  "violation_rate": 0.0,
- "naive_violation_rate": 0.3877551020408163,
- "explanation_coverage": 0.9879518072289156,
- "weight_sensitivity_jaccard": 0.9958333333333333,
+ "violations": 0,
+ "checked": 78,
+ "violation_by_type": {
+  "category": 0,
+  "budget": 0,
+  "unverifiable": 0,
+  "family": 0,
+  "ingredient": 0
+ },
+ "violating_products": [],
+ "naive_violation_rate": 0.7010309278350515,
+ "naive_violations": 68,
+ "naive_checked": 97,
+ "naive_violation_by_type": {
+  "category": 0,
+  "budget": 14,
+  "unverifiable": 57,
+  "family": 2,
+  "ingredient": 0
+ },
+ "explanation_coverage": 0.7948717948717948,
+ "explanation_coverage_2": 0.9615384615384616,
+ "explanation_mean_substantive": 3.358974358974359,
+ "explained_products": 78,
+ "weight_sensitivity_jaccard": 0.9875,
  "per_persona": [
   {
    "id": "P01",
@@ -55,94 +217,398 @@
    "eligible": 83,
    "relevant": 34,
    "p": 0.8,
-   "r": 0.8,
+   "r": 0.11764705882352941,
+   "r_capped": 0.8,
    "ndcg": 0.8539316501572937,
+   "methods": {
+    "ours": {
+     "p": 0.8,
+     "r": 0.11764705882352941,
+     "r_capped": 0.8,
+     "ndcg": 0.8539316501572937
+    },
+    "popularity": {
+     "p": 0.6,
+     "r": 0.08823529411764706,
+     "r_capped": 0.6,
+     "ndcg": 0.5147714448836774
+    },
+    "cheapest": {
+     "p": 0.0,
+     "r": 0.0,
+     "r_capped": 0.0,
+     "ndcg": 0.0
+    },
+    "random": {
+     "p": 0.4066666666666667,
+     "r": 0.059803921568627454,
+     "r_capped": 0.4066666666666667,
+     "ndcg": 0.40874700516748946
+    },
+    "noC": {
+     "p": 0.8,
+     "r": 0.11764705882352941,
+     "r_capped": 0.8,
+     "ndcg": 0.8687949224876582
+    },
+    "noI": {
+     "p": 0.4,
+     "r": 0.058823529411764705,
+     "r_capped": 0.4,
+     "ndcg": 0.38356636737133565
+    },
+    "noK": {
+     "p": 0.6,
+     "r": 0.08823529411764706,
+     "r_capped": 0.6,
+     "ndcg": 0.7227265726449519
+    },
+    "noB": {
+     "p": 0.8,
+     "r": 0.11764705882352941,
+     "r_capped": 0.8,
+     "ndcg": 0.8687949224876582
+    }
+   },
    "top": [
-    "Dr. Sheth's \u2014 Neem & Salicylic Acid Face Wash - 100ml",
-    "Dr. Sheth's \u2014 Neem & Salicylic Acid Foaming Face Wash - 100ml",
-    "Dot & Key \u2014 Cica + Salicylic Acid Face Wash for Oily Skin",
-    "Dot & Key \u2014 Vitamin C + E Gel Face Wash for Glowing Skin",
-    "The Derma Co \u2014 Nia-Ceramide Barrier Repair Face Wash with 2% Niacinamide and 1% Ceramide - 80ml"
+    "Dr. Sheth's — Neem & Salicylic Acid Face Wash - 100ml",
+    "Dr. Sheth's — Neem & Salicylic Acid Foaming Face Wash - 100ml",
+    "Dot & Key — Cica + Salicylic Acid Face Wash for Oily Skin",
+    "Dot & Key — Vitamin C + E Gel Face Wash for Glowing Skin",
+    "The Derma Co — Nia-Ceramide Barrier Repair Face Wash with 2% Niacinamide and 1% Ceramide - 80ml"
    ]
   },
   {
    "id": "P02",
    "label": "Dry, sensitive skin, no fragrance",
-   "eligible": 11,
+   "eligible": 12,
    "relevant": 9,
    "p": 0.8,
-   "r": 0.8,
-   "ndcg": 0.8687949224876582,
+   "r": 0.4444444444444444,
+   "r_capped": 0.8,
+   "ndcg": 0.8539316501572937,
+   "methods": {
+    "ours": {
+     "p": 0.8,
+     "r": 0.4444444444444444,
+     "r_capped": 0.8,
+     "ndcg": 0.8539316501572937
+    },
+    "popularity": {
+     "p": 1.0,
+     "r": 0.5555555555555556,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    },
+    "cheapest": {
+     "p": 1.0,
+     "r": 0.5555555555555556,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    },
+    "random": {
+     "p": 0.7533333333333333,
+     "r": 0.4185185185185185,
+     "r_capped": 0.7533333333333333,
+     "ndcg": 0.7369899214709953
+    },
+    "noC": {
+     "p": 0.8,
+     "r": 0.4444444444444444,
+     "r_capped": 0.8,
+     "ndcg": 0.8539316501572937
+    },
+    "noI": {
+     "p": 1.0,
+     "r": 0.5555555555555556,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    },
+    "noK": {
+     "p": 0.8,
+     "r": 0.4444444444444444,
+     "r_capped": 0.8,
+     "ndcg": 0.8539316501572937
+    },
+    "noB": {
+     "p": 0.8,
+     "r": 0.4444444444444444,
+     "r_capped": 0.8,
+     "ndcg": 0.8687949224876582
+    }
+   },
    "top": [
-    "Dr. Sheth's \u2014 Ceramide & Vitamin C Brightening Oil-Free Moisturizer - 50g",
-    "Dr. Sheth's \u2014 Ceramide & Vitamin C Oil-Free Moisturizer - 100g",
-    "Dr. Sheth's \u2014 Centella & Niacinamide Moisturizing Cream - 50g",
-    "Dr. Sheth's \u2014 Kesar & Kojic Acid Moisturizing Cream - 50g",
-    "Dr. Sheth's \u2014 Ceramide & Vitamin C Daily Brightening & Repair Cream - 30G"
+    "Dr. Sheth's — Cica & Ceramide Oil-Free Moisturizer - 50g",
+    "Dr. Sheth's — Ceramide & Vitamin C Brightening Oil-Free Moisturizer - 50g",
+    "Dr. Sheth's — Ceramide & Vitamin C Moisturizing Cream - 50g",
+    "Dr. Sheth's — Ceramide & Vitamin C Daily Brightening & Repair Cream - 30G",
+    "Dr. Sheth's — Ceramide & Vitamin C Oil-Free Moisturizer - 100g"
    ]
   },
   {
    "id": "P03",
    "label": "Combination skin with dark spots",
-   "eligible": 117,
-   "relevant": 51,
+   "eligible": 111,
+   "relevant": 47,
    "p": 0.8,
-   "r": 0.8,
-   "ndcg": 0.8687949224876582,
+   "r": 0.0851063829787234,
+   "r_capped": 0.8,
+   "ndcg": 0.8539316501572937,
+   "methods": {
+    "ours": {
+     "p": 0.8,
+     "r": 0.0851063829787234,
+     "r_capped": 0.8,
+     "ndcg": 0.8539316501572937
+    },
+    "popularity": {
+     "p": 0.6,
+     "r": 0.06382978723404255,
+     "r_capped": 0.6,
+     "ndcg": 0.4912596920895758
+    },
+    "cheapest": {
+     "p": 0.4,
+     "r": 0.0425531914893617,
+     "r_capped": 0.4,
+     "ndcg": 0.38356636737133565
+    },
+    "random": {
+     "p": 0.41333333333333333,
+     "r": 0.04397163120567375,
+     "r_capped": 0.41333333333333333,
+     "ndcg": 0.4291281984858417
+    },
+    "noC": {
+     "p": 1.0,
+     "r": 0.10638297872340426,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    },
+    "noI": {
+     "p": 0.6,
+     "r": 0.06382978723404255,
+     "r_capped": 0.6,
+     "ndcg": 0.6992148198508501
+    },
+    "noK": {
+     "p": 0.8,
+     "r": 0.0851063829787234,
+     "r_capped": 0.8,
+     "ndcg": 0.6608397947263839
+    },
+    "noB": {
+     "p": 0.6,
+     "r": 0.06382978723404255,
+     "r_capped": 0.6,
+     "ndcg": 0.7227265726449519
+    }
+   },
    "top": [
-    "Dot & Key \u2014 10% Vitamin C + E Face Serum with 5% Niacinamide",
-    "Dr. Sheth's \u2014 Kesar & 2% Kojic Acid Ampoule Serum - 30ml",
-    "Dr. Sheth's \u2014 Ashwagandha & Alpha Arbutin Melasma Serum Cream - 30g",
-    "Dr. Sheth's \u2014 Gulab & Glycolic Acid Serum - 30ml",
-    "Dot & Key \u2014 Cica + 2% Salicylic Acid Serum for Acne"
+    "Dot & Key — 10% Vitamin C + E Face Serum with 5% Niacinamide",
+    "Dr. Sheth's — Kesar & 2% Kojic Acid Ampoule Serum - 30ml",
+    "Dr. Sheth's — Gulab & Glycolic Acid Serum - 30ml",
+    "Dot & Key — Cica + 2% Salicylic Acid Serum for Acne",
+    "Dot & Key — Watermelon & 10% Glycolic Serum"
    ]
   },
   {
    "id": "P04",
    "label": "Normal skin, early fine lines",
-   "eligible": 89,
+   "eligible": 82,
    "relevant": 18,
-   "p": 0.6,
-   "r": 0.6,
-   "ndcg": 0.6992148198508501,
+   "p": 0.8,
+   "r": 0.2222222222222222,
+   "r_capped": 0.8,
+   "ndcg": 0.8687949224876582,
+   "methods": {
+    "ours": {
+     "p": 0.8,
+     "r": 0.2222222222222222,
+     "r_capped": 0.8,
+     "ndcg": 0.8687949224876582
+    },
+    "popularity": {
+     "p": 0.6,
+     "r": 0.16666666666666666,
+     "r_capped": 0.6,
+     "ndcg": 0.5296347172140421
+    },
+    "cheapest": {
+     "p": 0.2,
+     "r": 0.05555555555555555,
+     "r_capped": 0.2,
+     "ndcg": 0.3391602052736161
+    },
+    "random": {
+     "p": 0.21333333333333335,
+     "r": 0.059259259259259255,
+     "r_capped": 0.21333333333333335,
+     "ndcg": 0.207668875562449
+    },
+    "noC": {
+     "p": 0.4,
+     "r": 0.1111111111111111,
+     "r_capped": 0.4,
+     "ndcg": 0.5531464700081437
+    },
+    "noI": {
+     "p": 0.8,
+     "r": 0.2222222222222222,
+     "r_capped": 0.8,
+     "ndcg": 0.8539316501572937
+    },
+    "noK": {
+     "p": 0.8,
+     "r": 0.2222222222222222,
+     "r_capped": 0.8,
+     "ndcg": 0.8687949224876582
+    },
+    "noB": {
+     "p": 1.0,
+     "r": 0.2777777777777778,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    }
+   },
    "top": [
-    "Dot & Key \u2014 Pomegranate Youth 0.2% Retinol Complex Face Serum",
-    "Pilgrim \u2014 Retinol & Hyaluronic Acid Lift & Firm Serum",
-    "Pilgrim \u2014 Niacinamide & Alpha Arbutin Skin Clarifying Serum",
-    "Deconstruct \u2014 Retinol & Peptide Serum for Anti-aging - 0.2% Retinol + 1% Peptide",
-    "Hyphen \u2014 0.05% RETINAL RESET SERUM 30ML"
+    "Dr. Sheth's — Rosehip & Retinol Serum - 30ml",
+    "Dot & Key — Pomegranate Youth 0.2% Retinol Complex Face Serum",
+    "Pilgrim — Retinol & Hyaluronic Acid Lift & Firm Serum",
+    "Deconstruct — Retinol & Peptide Serum for Anti-aging - 0.2% Retinol + 1% Peptide",
+    "Hyphen — 0.05% RETINAL RESET SERUM 30ML"
    ]
   },
   {
    "id": "P05",
    "label": "Pregnant, wants a gentle dark-spot serum",
-   "eligible": 10,
-   "relevant": 7,
+   "eligible": 6,
+   "relevant": 4,
    "p": 0.6,
-   "r": 0.6,
-   "ndcg": 0.6548086577531307,
+   "r": 0.75,
+   "r_capped": 0.75,
+   "ndcg": 0.75369761125927,
+   "methods": {
+    "ours": {
+     "p": 0.6,
+     "r": 0.75,
+     "r_capped": 0.75,
+     "ndcg": 0.75369761125927
+    },
+    "popularity": {
+     "p": 0.6,
+     "r": 0.75,
+     "r_capped": 0.75,
+     "ndcg": 0.7365896932159578
+    },
+    "cheapest": {
+     "p": 0.6,
+     "r": 0.75,
+     "r_capped": 0.75,
+     "ndcg": 0.8318724637288826
+    },
+    "random": {
+     "p": 0.66,
+     "r": 0.825,
+     "r_capped": 0.825,
+     "ndcg": 0.7727659562430321
+    },
+    "noC": {
+     "p": 0.6,
+     "r": 0.75,
+     "r_capped": 0.75,
+     "ndcg": 0.75369761125927
+    },
+    "noI": {
+     "p": 0.6,
+     "r": 0.75,
+     "r_capped": 0.75,
+     "ndcg": 0.75369761125927
+    },
+    "noK": {
+     "p": 0.6,
+     "r": 0.75,
+     "r_capped": 0.75,
+     "ndcg": 0.8318724637288826
+    },
+    "noB": {
+     "p": 0.6,
+     "r": 0.75,
+     "r_capped": 0.75,
+     "ndcg": 0.6096199500078984
+    }
+   },
    "top": [
-    "Dot & Key \u2014 Watermelon & 10% Glycolic Serum",
-    "Dot & Key \u2014 Hyaluronic & Ceramides Hydrating Face Serum",
-    "Dr. Sheth's \u2014 Ceramide & 10% Vitamin C Ampoule Serum - 10ml",
-    "Dr. Sheth's \u2014 Haldi & Hyaluronic Acid Serum - 30ml",
-    "Dr. Sheth's \u2014 Cica & Ceramide Overnight Repair Serum - 30ml"
+    "Dot & Key — Watermelon & 10% Glycolic Serum",
+    "Dot & Key — Hyaluronic & Ceramides Hydrating Face Serum",
+    "Dr. Sheth's — Ceramide & 10% Vitamin C Ampoule Serum - 10ml",
+    "Dr. Sheth's — Haldi & Hyaluronic Acid Serum - 30ml",
+    "Dr. Sheth's — Cica & Ceramide Overnight Repair Serum - 30ml"
    ]
   },
   {
    "id": "P06",
    "label": "Oily skin, daily sunscreen without chemical filters",
-   "eligible": 4,
-   "relevant": 4,
-   "p": 0.8,
+   "eligible": 1,
+   "relevant": 1,
+   "p": 0.2,
    "r": 1.0,
+   "r_capped": 1.0,
    "ndcg": 1.0,
+   "methods": {
+    "ours": {
+     "p": 0.2,
+     "r": 1.0,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    },
+    "popularity": {
+     "p": 0.2,
+     "r": 1.0,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    },
+    "cheapest": {
+     "p": 0.2,
+     "r": 1.0,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    },
+    "random": {
+     "p": 0.2,
+     "r": 1.0,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    },
+    "noC": {
+     "p": 0.2,
+     "r": 1.0,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    },
+    "noI": {
+     "p": 0.2,
+     "r": 1.0,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    },
+    "noK": {
+     "p": 0.2,
+     "r": 1.0,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    },
+    "noB": {
+     "p": 0.2,
+     "r": 1.0,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    }
+   },
    "top": [
-    "Dr. Sheth's \u2014 Waterproof Mineral Sunscreen 50g",
-    "The Derma Co \u2014 1% Hyaluronic Tinted Sunscreen Gel for Broad Spectrum Protection - 50g",
-    "Dot & Key \u2014 Vitamin C + E Sunscreen SPF 50+ PA++++ With New-Age UV Filters",
-    "Dot & Key \u2014 Strawberry Dew Tinted Sunscreen SPF 50+ PA++++ With New-Age UV Filters"
-   ]
+    "Dr. Sheth's — Waterproof Mineral Sunscreen 50g"
+   ],
+   "excluded_because": "fewer than 5 eligible products"
   },
   {
    "id": "P07",
@@ -151,44 +617,198 @@
    "relevant": 4,
    "p": 0.8,
    "r": 1.0,
+   "r_capped": 1.0,
    "ndcg": 1.0,
+   "methods": {
+    "ours": {
+     "p": 0.8,
+     "r": 1.0,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    },
+    "popularity": {
+     "p": 0.8,
+     "r": 1.0,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    },
+    "cheapest": {
+     "p": 0.8,
+     "r": 1.0,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    },
+    "random": {
+     "p": 0.8,
+     "r": 1.0,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    },
+    "noC": {
+     "p": 0.8,
+     "r": 1.0,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    },
+    "noI": {
+     "p": 0.8,
+     "r": 1.0,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    },
+    "noK": {
+     "p": 0.8,
+     "r": 1.0,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    },
+    "noB": {
+     "p": 0.8,
+     "r": 1.0,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    }
+   },
    "top": [
-    "Dot & Key \u2014 Cica + Niacinamide Oil-Free Gel Moisturizer For Face",
-    "Dr. Sheth's \u2014 Cica & Ceramide Oil-Free Moisturizer - 50g",
-    "Dr. Sheth's \u2014 Ceramide & Vitamin C Brightening Oil-Free Moisturizer - 50g",
-    "Dr. Sheth's \u2014 Ceramide & Vitamin C Oil-Free Moisturizer - 100g"
-   ]
+    "Dot & Key — Cica + Niacinamide Oil-Free Gel Moisturizer For Face",
+    "Dr. Sheth's — Cica & Ceramide Oil-Free Moisturizer - 50g",
+    "Dr. Sheth's — Ceramide & Vitamin C Brightening Oil-Free Moisturizer - 50g",
+    "Dr. Sheth's — Ceramide & Vitamin C Oil-Free Moisturizer - 100g"
+   ],
+   "excluded_because": "fewer than 5 eligible products"
   },
   {
    "id": "P08",
    "label": "Dry skin, tired eyes",
-   "eligible": 22,
+   "eligible": 20,
    "relevant": 14,
    "p": 0.8,
-   "r": 0.8,
-   "ndcg": 0.830419897363192,
+   "r": 0.2857142857142857,
+   "r_capped": 0.8,
+   "ndcg": 0.8539316501572937,
+   "methods": {
+    "ours": {
+     "p": 0.8,
+     "r": 0.2857142857142857,
+     "r_capped": 0.8,
+     "ndcg": 0.8539316501572937
+    },
+    "popularity": {
+     "p": 0.6,
+     "r": 0.21428571428571427,
+     "r_capped": 0.6,
+     "ndcg": 0.4468535299918563
+    },
+    "cheapest": {
+     "p": 0.8,
+     "r": 0.2857142857142857,
+     "r_capped": 0.8,
+     "ndcg": 0.8539316501572937
+    },
+    "random": {
+     "p": 0.66,
+     "r": 0.2357142857142857,
+     "r_capped": 0.66,
+     "ndcg": 0.6687966728899795
+    },
+    "noC": {
+     "p": 1.0,
+     "r": 0.35714285714285715,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    },
+    "noI": {
+     "p": 0.8,
+     "r": 0.2857142857142857,
+     "r_capped": 0.8,
+     "ndcg": 0.8539316501572937
+    },
+    "noK": {
+     "p": 0.8,
+     "r": 0.2857142857142857,
+     "r_capped": 0.8,
+     "ndcg": 0.8539316501572937
+    },
+    "noB": {
+     "p": 0.8,
+     "r": 0.2857142857142857,
+     "r_capped": 0.8,
+     "ndcg": 0.8539316501572937
+    }
+   },
    "top": [
-    "Dot & Key \u2014 Watermelon Hydrogel Under-eye Patches",
-    "Pilgrim \u2014 4% Vitamin C Brightening Under Eye Cream",
-    "Bare Anatomy \u2014 Under Eye Cream for Dark Circles with Caffeine & Green Tea - 15 gm",
-    "mCaffeine \u2014 Coffee Under Eye Cream - 15 ml",
-    "Plum \u2014 Rice Water & Niacinamide 3% Under-Eye Cr\u00e8me with Peptides, Ceramides & Caffeine"
+    "Dot & Key — Pomegranate + Retinol Eye Cream for Dark Circles",
+    "Dot & Key — Watermelon Hydrogel Under-eye Patches",
+    "Plum — Rice Water & Niacinamide 3% Under-Eye Crème with Peptides, Ceramides & Caffeine",
+    "Bare Anatomy — Under Eye Cream for Dark Circles with Caffeine & Green Tea - 15 gm",
+    "mCaffeine — Coffee Hydrogel Under Eye Patches with Caffeine & HA - 30 Pairs"
    ]
   },
   {
    "id": "P09",
    "label": "Sensitive, redness-prone, any category",
-   "eligible": 40,
-   "relevant": 11,
-   "p": 0.8,
-   "r": 0.8,
-   "ndcg": 0.8687949224876582,
+   "eligible": 37,
+   "relevant": 9,
+   "p": 1.0,
+   "r": 0.5555555555555556,
+   "r_capped": 1.0,
+   "ndcg": 1.0,
+   "methods": {
+    "ours": {
+     "p": 1.0,
+     "r": 0.5555555555555556,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    },
+    "popularity": {
+     "p": 0.2,
+     "r": 0.1111111111111111,
+     "r_capped": 0.2,
+     "ndcg": 0.16958010263680806
+    },
+    "cheapest": {
+     "p": 0.2,
+     "r": 0.1111111111111111,
+     "r_capped": 0.2,
+     "ndcg": 0.21398626473452756
+    },
+    "random": {
+     "p": 0.24000000000000002,
+     "r": 0.13333333333333333,
+     "r_capped": 0.24000000000000002,
+     "ndcg": 0.2581411335342478
+    },
+    "noC": {
+     "p": 1.0,
+     "r": 0.5555555555555556,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    },
+    "noI": {
+     "p": 1.0,
+     "r": 0.5555555555555556,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    },
+    "noK": {
+     "p": 0.2,
+     "r": 0.1111111111111111,
+     "r_capped": 0.2,
+     "ndcg": 0.21398626473452756
+    },
+    "noB": {
+     "p": 1.0,
+     "r": 0.5555555555555556,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    }
+   },
    "top": [
-    "Dot & Key \u2014 Vitamin C + E Sunscreen SPF 50+ PA++++ With New-Age UV Filters",
-    "Dot & Key \u2014 Watermelon & 10% Glycolic Serum",
-    "Dot & Key \u2014 Swim + Sports Sunscreen, In-Vivo Tested SPF 50+ PA++++",
-    "Dot & Key \u2014 Strawberry Dew Tinted Sunscreen SPF 50+ PA++++ With New-Age UV Filters",
-    "Dr. Sheth's \u2014 Ceramide & Vitamin C Sunscreen - 30g"
+    "Dot & Key — Barrier Repair Moisturizer (Hyaluronic + Ceramides)",
+    "Dot & Key — Vitamin C + E Sunscreen SPF 50+ PA++++ With New-Age UV Filters",
+    "Dot & Key — Barrier Repair Sunscreen, In-Vivo Tested SPF 50+ PA++++",
+    "Dot & Key — Watermelon & 10% Glycolic Serum",
+    "Dot & Key — Swim + Sports Sunscreen, In-Vivo Tested SPF 50+ PA++++"
    ]
   },
   {
@@ -198,25 +818,128 @@
    "relevant": 1,
    "p": 0.2,
    "r": 1.0,
+   "r_capped": 1.0,
    "ndcg": 1.0,
+   "methods": {
+    "ours": {
+     "p": 0.2,
+     "r": 1.0,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    },
+    "popularity": {
+     "p": 0.2,
+     "r": 1.0,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    },
+    "cheapest": {
+     "p": 0.2,
+     "r": 1.0,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    },
+    "random": {
+     "p": 0.2,
+     "r": 1.0,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    },
+    "noC": {
+     "p": 0.2,
+     "r": 1.0,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    },
+    "noI": {
+     "p": 0.2,
+     "r": 1.0,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    },
+    "noK": {
+     "p": 0.2,
+     "r": 1.0,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    },
+    "noB": {
+     "p": 0.2,
+     "r": 1.0,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    }
+   },
    "top": [
-    "Dot & Key \u2014 Watermelon + Glycolic Acid Pore Tightening Toner"
-   ]
+    "Dot & Key — Watermelon + Glycolic Acid Pore Tightening Toner"
+   ],
+   "excluded_because": "fewer than 5 eligible products"
   },
   {
    "id": "P11",
    "label": "Dull skin, wants an exfoliator",
-   "eligible": 27,
-   "relevant": 9,
-   "p": 0.2,
-   "r": 0.2,
-   "ndcg": 0.3391602052736161,
+   "eligible": 24,
+   "relevant": 11,
+   "p": 0.6,
+   "r": 0.2727272727272727,
+   "r_capped": 0.6,
+   "ndcg": 0.7227265726449519,
+   "methods": {
+    "ours": {
+     "p": 0.6,
+     "r": 0.2727272727272727,
+     "r_capped": 0.6,
+     "ndcg": 0.7227265726449519
+    },
+    "popularity": {
+     "p": 0.0,
+     "r": 0.0,
+     "r_capped": 0.0,
+     "ndcg": 0.0
+    },
+    "cheapest": {
+     "p": 0.6,
+     "r": 0.2727272727272727,
+     "r_capped": 0.6,
+     "ndcg": 0.4468535299918563
+    },
+    "random": {
+     "p": 0.39333333333333337,
+     "r": 0.1787878787878788,
+     "r_capped": 0.39333333333333337,
+     "ndcg": 0.39223775782475573
+    },
+    "noC": {
+     "p": 0.6,
+     "r": 0.2727272727272727,
+     "r_capped": 0.6,
+     "ndcg": 0.6164336326286644
+    },
+    "noI": {
+     "p": 0.6,
+     "r": 0.2727272727272727,
+     "r_capped": 0.6,
+     "ndcg": 0.7227265726449519
+    },
+    "noK": {
+     "p": 0.6,
+     "r": 0.2727272727272727,
+     "r_capped": 0.6,
+     "ndcg": 0.7227265726449519
+    },
+    "noB": {
+     "p": 0.6,
+     "r": 0.2727272727272727,
+     "r_capped": 0.6,
+     "ndcg": 0.7227265726449519
+    }
+   },
    "top": [
-    "Dr. Sheth's \u2014 Medifacial @ Home : High Strength Peel - 30ml",
-    "Bare Anatomy \u2014 Gentle Exfoliating Face Scrub for Blackheads & Tan Removal - 100 ml",
-    "Re'equil \u2014 Acne Clarifying Gel with AHA & BHA",
-    "Deconstruct \u2014 Exfoliating 7% Glycolic Acid Toner with Niacinamide",
-    "Bare Anatomy \u2014 7% AHA Exfoliating Toner with Niacinamide & Kombucha - 150 ml"
+    "Dr. Sheth's — Medifacial @ Home : High Strength Peel - 30ml",
+    "Dr. Sheth's — Liquorice & Lactic Acid Peel - 30g",
+    "Minimalist — Glycolic Acid 8% Exfoliating Liquid",
+    "Bare Anatomy — Gentle Exfoliating Face Scrub for Blackheads & Tan Removal - 100 ml",
+    "mCaffeine — Super Glow Flash Facial 25% AHA+BHA+PHA Face Mask - 50gm"
    ]
   },
   {
@@ -224,43 +947,195 @@
    "label": "Allergic to parabens and sulfates, cleanser",
    "eligible": 14,
    "relevant": 5,
-   "p": 0.4,
-   "r": 0.4,
-   "ndcg": 0.48522855511632257,
+   "p": 0.6,
+   "r": 0.6,
+   "r_capped": 0.6,
+   "ndcg": 0.6843515475204855,
+   "methods": {
+    "ours": {
+     "p": 0.6,
+     "r": 0.6,
+     "r_capped": 0.6,
+     "ndcg": 0.6843515475204855
+    },
+    "popularity": {
+     "p": 0.6,
+     "r": 0.6,
+     "r_capped": 0.6,
+     "ndcg": 0.6843515475204855
+    },
+    "cheapest": {
+     "p": 0.6,
+     "r": 0.6,
+     "r_capped": 0.6,
+     "ndcg": 0.6548086577531307
+    },
+    "random": {
+     "p": 0.3,
+     "r": 0.3,
+     "r_capped": 0.3,
+     "ndcg": 0.29555938379022806
+    },
+    "noC": {
+     "p": 0.6,
+     "r": 0.6,
+     "r_capped": 0.6,
+     "ndcg": 0.639945385422766
+    },
+    "noI": {
+     "p": 0.6,
+     "r": 0.6,
+     "r_capped": 0.6,
+     "ndcg": 0.6843515475204855
+    },
+    "noK": {
+     "p": 0.6,
+     "r": 0.6,
+     "r_capped": 0.6,
+     "ndcg": 0.6843515475204855
+    },
+    "noB": {
+     "p": 0.6,
+     "r": 0.6,
+     "r_capped": 0.6,
+     "ndcg": 0.6843515475204855
+    }
+   },
    "top": [
-    "Dot & Key \u2014 Barrier Repair Gentle Hydrating Face Wash",
-    "Dr. Sheth's \u2014 Neem & Salicylic Acid Face Wash - 100ml",
-    "Dr. Sheth's \u2014 Neem & Salicylic Acid Foaming Face Wash - 100ml",
-    "Dot & Key \u2014 Watermelon Gel Face Wash",
-    "Dot & Key \u2014 Vitamin C + E Gel Face Wash for Glowing Skin"
+    "Dot & Key — Barrier Repair Gentle Hydrating Face Wash",
+    "Dot & Key — Vitamin C Foaming Face Wash",
+    "Dr. Sheth's — Neem & Salicylic Acid Face Wash - 100ml",
+    "Dr. Sheth's — Neem & Salicylic Acid Foaming Face Wash - 100ml",
+    "Dot & Key — Watermelon Gel Face Wash"
    ]
   },
   {
    "id": "P13",
    "label": "Silicone-free, ageing, moisturiser",
-   "eligible": 1,
-   "relevant": 1,
-   "p": 0.2,
-   "r": 1.0,
-   "ndcg": 1.0,
-   "top": [
-    "Dot & Key \u2014 Retinol Night Repair Cream with Ceramides"
-   ]
+   "eligible": 0,
+   "relevant": 0,
+   "p": 0.0,
+   "r": 0.0,
+   "r_capped": 0.0,
+   "ndcg": 0.0,
+   "methods": {
+    "ours": {
+     "p": 0.0,
+     "r": 0.0,
+     "r_capped": 0.0,
+     "ndcg": 0.0
+    },
+    "popularity": {
+     "p": 0.0,
+     "r": 0.0,
+     "r_capped": 0.0,
+     "ndcg": 0.0
+    },
+    "cheapest": {
+     "p": 0.0,
+     "r": 0.0,
+     "r_capped": 0.0,
+     "ndcg": 0.0
+    },
+    "random": {
+     "p": 0.0,
+     "r": 0.0,
+     "r_capped": 0.0,
+     "ndcg": 0.0
+    },
+    "noC": {
+     "p": 0.0,
+     "r": 0.0,
+     "r_capped": 0.0,
+     "ndcg": 0.0
+    },
+    "noI": {
+     "p": 0.0,
+     "r": 0.0,
+     "r_capped": 0.0,
+     "ndcg": 0.0
+    },
+    "noK": {
+     "p": 0.0,
+     "r": 0.0,
+     "r_capped": 0.0,
+     "ndcg": 0.0
+    },
+    "noB": {
+     "p": 0.0,
+     "r": 0.0,
+     "r_capped": 0.0,
+     "ndcg": 0.0
+    }
+   },
+   "top": [],
+   "excluded_because": "fewer than 5 eligible products"
   },
   {
    "id": "P14",
    "label": "Acne-prone, avoids highly comedogenic ingredients",
-   "eligible": 15,
-   "relevant": 5,
+   "eligible": 12,
+   "relevant": 4,
    "p": 0.4,
-   "r": 0.4,
-   "ndcg": 0.5531464700081437,
+   "r": 0.5,
+   "r_capped": 0.5,
+   "ndcg": 0.6366824387328317,
+   "methods": {
+    "ours": {
+     "p": 0.4,
+     "r": 0.5,
+     "r_capped": 0.5,
+     "ndcg": 0.6366824387328317
+    },
+    "popularity": {
+     "p": 0.4,
+     "r": 0.5,
+     "r_capped": 0.5,
+     "ndcg": 0.44149241373678083
+    },
+    "cheapest": {
+     "p": 0.4,
+     "r": 0.5,
+     "r_capped": 0.5,
+     "ndcg": 0.4144299250118475
+    },
+    "random": {
+     "p": 0.3,
+     "r": 0.375,
+     "r_capped": 0.375,
+     "ndcg": 0.30642907628098004
+    },
+    "noC": {
+     "p": 0.6,
+     "r": 0.75,
+     "r_capped": 0.75,
+     "ndcg": 0.7365896932159578
+    },
+    "noI": {
+     "p": 0.4,
+     "r": 0.5,
+     "r_capped": 0.5,
+     "ndcg": 0.6366824387328317
+    },
+    "noK": {
+     "p": 0.4,
+     "r": 0.5,
+     "r_capped": 0.5,
+     "ndcg": 0.6366824387328317
+    },
+    "noB": {
+     "p": 0.6,
+     "r": 0.75,
+     "r_capped": 0.75,
+     "ndcg": 0.787702056960637
+    }
+   },
    "top": [
-    "Dot & Key \u2014 Cica + 2% Salicylic Acid Serum for Acne",
-    "Dot & Key \u2014 Cica + 10% Niacinamide Face Serum for Oily Skin",
-    "Dot & Key \u2014 10% Vitamin C + E Face Serum with 5% Niacinamide",
-    "Dr. Sheth's \u2014 Kesar & 2% Kojic Acid Ampoule Serum - 30ml",
-    "Dr. Sheth's \u2014 Ashwagandha & Alpha Arbutin Melasma Serum Cream - 30g"
+    "Dot & Key — Cica + 2% Salicylic Acid Serum for Acne",
+    "Dot & Key — Cica + 10% Niacinamide Face Serum for Oily Skin",
+    "Dot & Key — 10% Vitamin C + E Face Serum with 5% Niacinamide",
+    "Dr. Sheth's — Kesar & 2% Kojic Acid Ampoule Serum - 30ml",
+    "Dr. Sheth's — Gulab & Glycolic Acid Serum - 30ml"
    ]
   },
   {
@@ -270,59 +1145,263 @@
    "relevant": 3,
    "p": 0.6,
    "r": 1.0,
-   "ndcg": 1.0,
+   "r_capped": 1.0,
+   "ndcg": 0.7328286204777911,
+   "methods": {
+    "ours": {
+     "p": 0.6,
+     "r": 1.0,
+     "r_capped": 1.0,
+     "ndcg": 0.7328286204777911
+    },
+    "popularity": {
+     "p": 0.6,
+     "r": 1.0,
+     "r_capped": 1.0,
+     "ndcg": 0.8529278650606567
+    },
+    "cheapest": {
+     "p": 0.6,
+     "r": 1.0,
+     "r_capped": 1.0,
+     "ndcg": 0.6797310500037655
+    },
+    "random": {
+     "p": 0.6,
+     "r": 1.0,
+     "r_capped": 1.0,
+     "ndcg": 0.8536340357303457
+    },
+    "noC": {
+     "p": 0.6,
+     "r": 1.0,
+     "r_capped": 1.0,
+     "ndcg": 0.6182885020492784
+    },
+    "noI": {
+     "p": 0.6,
+     "r": 1.0,
+     "r_capped": 1.0,
+     "ndcg": 0.7328286204777911
+    },
+    "noK": {
+     "p": 0.6,
+     "r": 1.0,
+     "r_capped": 1.0,
+     "ndcg": 0.9060254355346823
+    },
+    "noB": {
+     "p": 0.6,
+     "r": 1.0,
+     "r_capped": 1.0,
+     "ndcg": 0.7328286204777911
+    }
+   },
    "top": [
-    "Dr. Sheth's \u2014 Haldi & Hyaluronic Acid Sleeping Mask - 40g",
-    "Dot & Key \u2014 Mango Detan Clay Mask",
-    "Dot & Key \u2014 Cica & Salicylic French Green Clay Face Mask",
-    "Dr. Sheth's \u2014 Gulab & Glycolic Acid Face Mask - 50g",
-    "Dot & Key \u2014 Vitamin C Pink Clay Mask"
+    "Dot & Key — Vitamin C Pink Clay Mask",
+    "Dr. Sheth's — Haldi & Hyaluronic Acid Sleeping Mask - 40g",
+    "Dot & Key — Mango Detan Clay Mask",
+    "Dot & Key — Cica & Salicylic French Green Clay Face Mask",
+    "Dr. Sheth's — Gulab & Glycolic Acid Face Mask - 50g"
    ]
   },
   {
    "id": "P16",
-   "label": "Unsure of skin type, wants hydration under $20",
-   "eligible": 262,
+   "label": "Unsure of skin type, wants hydration under ₹350",
+   "eligible": 259,
    "relevant": 61,
    "p": 0.8,
-   "r": 0.8,
+   "r": 0.06557377049180328,
+   "r_capped": 0.8,
    "ndcg": 0.8539316501572937,
+   "methods": {
+    "ours": {
+     "p": 0.8,
+     "r": 0.06557377049180328,
+     "r_capped": 0.8,
+     "ndcg": 0.8539316501572937
+    },
+    "popularity": {
+     "p": 0.0,
+     "r": 0.0,
+     "r_capped": 0.0,
+     "ndcg": 0.0
+    },
+    "cheapest": {
+     "p": 0.0,
+     "r": 0.0,
+     "r_capped": 0.0,
+     "ndcg": 0.0
+    },
+    "random": {
+     "p": 0.2866666666666667,
+     "r": 0.023497267759562842,
+     "r_capped": 0.2866666666666667,
+     "ndcg": 0.32908764082555575
+    },
+    "noC": {
+     "p": 0.8,
+     "r": 0.06557377049180328,
+     "r_capped": 0.8,
+     "ndcg": 0.8539316501572937
+    },
+    "noI": {
+     "p": 0.2,
+     "r": 0.01639344262295082,
+     "r_capped": 0.2,
+     "ndcg": 0.3391602052736161
+    },
+    "noK": {
+     "p": 0.8,
+     "r": 0.06557377049180328,
+     "r_capped": 0.8,
+     "ndcg": 0.8539316501572937
+    },
+    "noB": {
+     "p": 0.8,
+     "r": 0.06557377049180328,
+     "r_capped": 0.8,
+     "ndcg": 0.8539316501572937
+    }
+   },
    "top": [
-    "Dot & Key \u2014 Barrier Repair Gentle Hydrating Face Wash",
-    "Dr. Sheth's \u2014 Haldi & Hyaluronic Acid Oil Free Moisturizer - 50g",
-    "Dr. Sheth's \u2014 Ceramide & Vitamin C Moisturizing Cream - 50g",
-    "Dr. Sheth's \u2014 Ceramide & 10% Vitamin C Ampoule Serum - 10ml",
-    "Dr. Sheth's \u2014 Kesar & Kojic Acid Moisturizing Cream - 50g"
+    "Dot & Key — Barrier Repair Gentle Hydrating Face Wash",
+    "Dr. Sheth's — Haldi & Hyaluronic Acid Oil Free Moisturizer - 50g",
+    "Dr. Sheth's — Ceramide & Vitamin C Moisturizing Cream - 50g",
+    "Dr. Sheth's — Ceramide & 10% Vitamin C Ampoule Serum - 10ml",
+    "Dr. Sheth's — Kesar & Kojic Acid Moisturizing Cream - 50g"
    ]
   },
   {
    "id": "P17",
    "label": "Dry lips",
-   "eligible": 3,
-   "relevant": 3,
-   "p": 0.6,
+   "eligible": 2,
+   "relevant": 2,
+   "p": 0.4,
    "r": 1.0,
+   "r_capped": 1.0,
    "ndcg": 1.0,
+   "methods": {
+    "ours": {
+     "p": 0.4,
+     "r": 1.0,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    },
+    "popularity": {
+     "p": 0.4,
+     "r": 1.0,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    },
+    "cheapest": {
+     "p": 0.4,
+     "r": 1.0,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    },
+    "random": {
+     "p": 0.4,
+     "r": 1.0,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    },
+    "noC": {
+     "p": 0.4,
+     "r": 1.0,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    },
+    "noI": {
+     "p": 0.4,
+     "r": 1.0,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    },
+    "noK": {
+     "p": 0.4,
+     "r": 1.0,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    },
+    "noB": {
+     "p": 0.4,
+     "r": 1.0,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    }
+   },
    "top": [
-    "Dot & Key \u2014 Lip Plumping Mask with Vitamin C + E",
-    "Dr. Sheth's \u2014 Kesar & Kojic Acid Lip Balm - 10g",
-    "Dr. Sheth's \u2014 Ceramide & Vitamin C Lip Balm - 10g"
-   ]
+    "Dr. Sheth's — Kesar & Kojic Acid Lip Balm - 10g",
+    "Dr. Sheth's — Ceramide & Vitamin C Lip Balm - 10g"
+   ],
+   "excluded_because": "fewer than 5 eligible products"
   },
   {
    "id": "P18",
    "label": "Combination skin, acne and dark spots, premium serum",
-   "eligible": 45,
-   "relevant": 19,
-   "p": 0.2,
-   "r": 0.2,
-   "ndcg": 0.14606834984270645,
+   "eligible": 42,
+   "relevant": 18,
+   "p": 0.6,
+   "r": 0.16666666666666666,
+   "r_capped": 0.6,
+   "ndcg": 0.4468535299918563,
+   "methods": {
+    "ours": {
+     "p": 0.6,
+     "r": 0.16666666666666666,
+     "r_capped": 0.6,
+     "ndcg": 0.4468535299918563
+    },
+    "popularity": {
+     "p": 0.2,
+     "r": 0.05555555555555555,
+     "r_capped": 0.2,
+     "ndcg": 0.21398626473452756
+    },
+    "cheapest": {
+     "p": 0.2,
+     "r": 0.05555555555555555,
+     "r_capped": 0.2,
+     "ndcg": 0.21398626473452756
+    },
+    "random": {
+     "p": 0.4666666666666667,
+     "r": 0.12962962962962962,
+     "r_capped": 0.4666666666666667,
+     "ndcg": 0.483423639031239
+    },
+    "noC": {
+     "p": 0.4,
+     "r": 0.1111111111111111,
+     "r_capped": 0.4,
+     "ndcg": 0.5087403079104241
+    },
+    "noI": {
+     "p": 0.6,
+     "r": 0.16666666666666666,
+     "r_capped": 0.6,
+     "ndcg": 0.4468535299918563
+    },
+    "noK": {
+     "p": 0.4,
+     "r": 0.1111111111111111,
+     "r_capped": 0.4,
+     "ndcg": 0.30078518014914984
+    },
+    "noB": {
+     "p": 0.6,
+     "r": 0.16666666666666666,
+     "r_capped": 0.6,
+     "ndcg": 0.6164336326286644
+    }
+   },
    "top": [
-    "Pilgrim \u2014 10% Vitamin C Face Serum For Daily Brightness",
-    "Hyphen \u2014 Anti Acne Face Serum with 10% Azelaic Acid & 2% Salicylic Acid - 30 ml",
-    "Hyphen \u2014 Golden Hour Glow Serum | 5% niacinamide, 1% alpha arbutin- 30 ml",
-    "The Derma Co \u2014 Tran-Zelaic Pigmentation Corrector Serum with Tranexamic Acid & Azelaic Acid - 30ml",
-    "Foxtale \u2014 Collagen-PDRN Serum"
+    "Hyphen — Anti Acne Face Serum with 10% Azelaic Acid & 2% Salicylic Acid - 30 ml",
+    "Hyphen — Golden Hour Glow Serum | 5% niacinamide, 1% alpha arbutin- 30 ml",
+    "The Derma Co — Tran-Zelaic Pigmentation Corrector Serum with Tranexamic Acid & Azelaic Acid - 30ml",
+    "Dr. Sheth's — Rosehip & Retinol Serum - 30ml",
+    "The Derma Co — 10% Niacinamide Face Serum with 2% Zinc PCA - 50ml"
    ]
   },
   {
@@ -332,23 +1411,126 @@
    "relevant": 0,
    "p": 0.0,
    "r": 0.0,
+   "r_capped": 0.0,
    "ndcg": 0.0,
-   "top": []
+   "methods": {
+    "ours": {
+     "p": 0.0,
+     "r": 0.0,
+     "r_capped": 0.0,
+     "ndcg": 0.0
+    },
+    "popularity": {
+     "p": 0.0,
+     "r": 0.0,
+     "r_capped": 0.0,
+     "ndcg": 0.0
+    },
+    "cheapest": {
+     "p": 0.0,
+     "r": 0.0,
+     "r_capped": 0.0,
+     "ndcg": 0.0
+    },
+    "random": {
+     "p": 0.0,
+     "r": 0.0,
+     "r_capped": 0.0,
+     "ndcg": 0.0
+    },
+    "noC": {
+     "p": 0.0,
+     "r": 0.0,
+     "r_capped": 0.0,
+     "ndcg": 0.0
+    },
+    "noI": {
+     "p": 0.0,
+     "r": 0.0,
+     "r_capped": 0.0,
+     "ndcg": 0.0
+    },
+    "noK": {
+     "p": 0.0,
+     "r": 0.0,
+     "r_capped": 0.0,
+     "ndcg": 0.0
+    },
+    "noB": {
+     "p": 0.0,
+     "r": 0.0,
+     "r_capped": 0.0,
+     "ndcg": 0.0
+    }
+   },
+   "top": [],
+   "excluded_because": "fewer than 5 eligible products"
   },
   {
    "id": "P20",
    "label": "Ageing and dark spots, sunscreen",
-   "eligible": 13,
-   "relevant": 13,
+   "eligible": 12,
+   "relevant": 12,
    "p": 1.0,
-   "r": 1.0,
+   "r": 0.4166666666666667,
+   "r_capped": 1.0,
    "ndcg": 1.0,
+   "methods": {
+    "ours": {
+     "p": 1.0,
+     "r": 0.4166666666666667,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    },
+    "popularity": {
+     "p": 1.0,
+     "r": 0.4166666666666667,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    },
+    "cheapest": {
+     "p": 1.0,
+     "r": 0.4166666666666667,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    },
+    "random": {
+     "p": 1.0,
+     "r": 0.4166666666666667,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    },
+    "noC": {
+     "p": 1.0,
+     "r": 0.4166666666666667,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    },
+    "noI": {
+     "p": 1.0,
+     "r": 0.4166666666666667,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    },
+    "noK": {
+     "p": 1.0,
+     "r": 0.4166666666666667,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    },
+    "noB": {
+     "p": 1.0,
+     "r": 0.4166666666666667,
+     "r_capped": 1.0,
+     "ndcg": 1.0
+    }
+   },
    "top": [
-    "Dot & Key \u2014 Barrier Repair Sunscreen, In-Vivo Tested SPF 50+ PA++++",
-    "Dot & Key \u2014 Swim + Sports Sunscreen, In-Vivo Tested SPF 50+ PA++++",
-    "Dr. Sheth's \u2014 Ceramide & Vitamin C Sunscreen - 30g",
-    "Dr. Sheth's \u2014 Ceramide & Vitamin C Oil Free Sunscreen - 50 gm In-Vivo Tested SPF 50+ PA ++++",
-    "Dr. Sheth's \u2014 Ashwagandha & Alpha Arbutin Sunscreen - 50g"
+    "Dot & Key — Barrier Repair Sunscreen, In-Vivo Tested SPF 50+ PA++++",
+    "Dot & Key — Vitamin C + E Sunscreen SPF 50+ PA++++ With New-Age UV Filters",
+    "Dot & Key — Swim + Sports Sunscreen, In-Vivo Tested SPF 50+ PA++++",
+    "Dot & Key — Strawberry Dew Tinted Sunscreen SPF 50+ PA++++ With New-Age UV Filters",
+    "Dr. Sheth's — Ceramide & Vitamin C Sunscreen - 30g"
    ]
   }
  ]

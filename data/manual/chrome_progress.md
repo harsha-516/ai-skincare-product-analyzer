@@ -1,0 +1,2 @@
+2026-11-28 Minimalist: found 36, image_only 0, not_found 0, page_error 0, blocked 0, out_of_scope 0, left 0 (Squalane is a single-ingredient product, flagged short but real)
+2026-11-28 The Derma Co: found 99, image_only 0, not_found 3, page_error 17, blocked 0, out_of_scope 0, left 0 (3 not_found: eye cream list identical to snail face wash; SPF kojic lip balm list cut off; neither verified; 3-niacinamide foaming wash mixed list)

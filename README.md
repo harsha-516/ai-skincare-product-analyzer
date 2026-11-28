@@ -69,7 +69,9 @@ pip install -r requirements-dev.txt
 python pipeline/fetch_brands.py # brand stores → data/raw/brands/ (polite, takes a while)
 python pipeline/build_data.py   # raw data → data/skincare.db, data/processed/*.csv, report/data_audit.md
 python eval/run_eval.py         # 20 personas → report/evaluation.md, report/evaluation.json
-python -m pytest                # API and recommender tests
+python eval/tune_weights.py     # leave-one-persona-out weight search → eval/weights_report.md
+python -m pytest                # API, recommender, pipeline and evaluation tests
+ruff check .                    # lint (also run in CI: .github/workflows/test.yml)
 ```
 
 `requirements.txt` holds only what the website server needs. `requirements-dev.txt` adds the
@@ -124,10 +126,22 @@ report/             mid-term report (PDF), data audit, evaluation results, 50-pr
 * [`report/data_audit.md`](report/data_audit.md): product table and ingredient matching (objectives O2 and O3)
 * [`report/evaluation.md`](report/evaluation.md): rule violations, Precision/Recall/NDCG@5, baselines, ablations, weight sensitivity (O4–O6)
 
-**Known limitations.** Many Indian brands don't publish full ingredient lists online. Those products are matched to
-concerns through the actives they name, and are left out whenever you set an ingredient restriction. Prices are a
-snapshot from each brand's store on the fetch date. The relevance labels used in evaluation are the brands' own
-store tags, so they are weak labels. Skin estimates from photos (the CNN in Module 2) are not trained yet.
+**Known limitations.**
+* **Ingredient lists:** only about 12% of the 575 products (72) have a full ingredient list, and about 26% have no
+  ingredient information at all. The brand stores' feeds rarely include the list and product pages are bot-protected,
+  so the rest are matched to concerns through the actives named in the product title (full strength) or in
+  "contains / with" sentences of the description (half strength). These products are left out whenever you set an
+  ingredient restriction, because the restriction cannot be checked. `data/manual/todo_ingredients.csv` lists the
+  products whose lists a person should type in (see `data/manual/README.md`).
+* **Restrictions** are checked against matched ingredients and also against the raw label tokens the matcher could not
+  recognise (for example `fragrance` or `rose oil`), so an unrecognised token cannot hide a restricted ingredient.
+* **Prices** are a snapshot from each brand's store on the fetch date. There are no ratings or reviews: the store feeds
+  don't include them, so ties are broken by each store's own featured order.
+* **Evaluation labels** are still the brands' own store tags (weak labels). `eval/labels_todo.csv` is ready for a person
+  to label (0/1/2); save it as `eval/labels.csv` and rerun `python eval/run_eval.py` and `python eval/tune_weights.py`.
+  Six of the 20 personas have fewer than 5 eligible products and are reported separately. The ablation differences are
+  not statistically significant, and weight tuning did not generalise, so the default weights are unchanged.
+* Skin estimates from photos (the CNN in Module 2) are not trained yet.
 
 ## Licence
 
