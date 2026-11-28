@@ -1,0 +1,13 @@
+# Only for converting and evaluating the AI photo models (ml/). The website server and CI do
+# not need these. Tested on Python 3.12. Install with:
+#   pip install -r requirements-ml.txt --extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.8.0
+transformers==4.53.3
+optimum[onnxruntime]==1.27.0
+onnx==1.23.2
+onnxruntime==1.32.0
+huggingface_hub==0.36.2
+pillow==13.0.0
+numpy==2.5.5
+scikit-learn==1.9.1
+pandas==3.1.1
