@@ -104,7 +104,15 @@
           <span class="small subtle">JPG or PNG · stays on your device · never uploaded</span>
         </label>
         <div id="photo-out" style="margin-top:18px"></div>
-        <div class="notice" style="margin-top:18px"><span data-icon="lock"></span><span>Skin estimates from photos are still in development, so your results are based on your answers. You can skip this step.</span></div>
+        <div class="notice" style="margin-top:18px"><span data-icon="lock"></span><span>AI suggestions come from open-source models and are often wrong. They never override your answers and never affect the ingredient safety filter. Your photo stays on this device. You can skip this step. <a href="#accuracy" onclick="document.getElementById('accuracy').open=true">How accurate is this?</a></span></div>
+        <details id="accuracy" class="card" style="margin-top:14px;padding:16px">
+          <summary><strong>How accurate is this?</strong></summary>
+          <div class="small" style="margin-top:10px">
+            <p><strong>Acne:</strong> on 1,500 open test photos (acne vs. no acne) the model was right 94% of the time, but those are close-ups it may have seen in training, so expect less on real selfies. A suggestion is only shown at 64% confidence or more.</p>
+            <p style="margin-top:8px"><strong>Skin type:</strong> we could not test this model ourselves. Its authors report 65% accuracy for dry / normal / oily, so skin-type suggestions are switched off for now.</p>
+            <p style="margin-top:8px">Accuracy for different skin tones is unknown. Not a medical device. Full numbers: <code>report/model_evaluation.md</code> in the project.</p>
+          </div>
+        </details>
       </section>
 
       <div class="alert" id="errors" role="alert" style="margin-top:20px"></div>

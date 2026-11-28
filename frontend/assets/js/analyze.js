@@ -1,6 +1,7 @@
 import { api, mountChrome, hydrateIcons, productVisual, icon, esc, num, money,
   priceHTML, shopLinks, CONCERN_SHORT, FAMILY_SHORT, $, $$, toast } from "./ui.js";
 import { loadImage, checkPhoto } from "./image-check.js";
+import { analyseSkin, preload, MODEL_SIZE_MB, SUGGEST_THRESHOLD_SKIN, SUGGEST_THRESHOLD_ACNE } from "./skin-model.js";
 
 mountChrome();
 hydrateIcons();
@@ -173,6 +174,74 @@ $("#stepper").addEventListener("click", (e) => {
 });
 
 // ----------------------------------------------------------------------- photo
+const AI_KEY = "skinanalyzer.photo-suggestions";
+let applied = null; // { skin?: "oily", acne?: true } once the user taps "Use these suggestions"
+try { applied = JSON.parse(sessionStorage.getItem(AI_KEY)); } catch {}
+const pct = (x) => `${Math.round(x * 100)}% sure`;
+const SKIN_LABELS = ["dry", "normal", "oily"];
+
+// What to show for a model result: only suggestions at or above their evaluated threshold.
+function suggestionsFrom(ai) {
+  const skinOk = ai.skinType && SUGGEST_THRESHOLD_SKIN !== null && ai.skinType.score >= SUGGEST_THRESHOLD_SKIN
+    && SKIN_LABELS.includes(ai.skinType.label);
+  const acneOk = SUGGEST_THRESHOLD_ACNE !== null && ai.acne.score >= SUGGEST_THRESHOLD_ACNE;
+  return {
+    skin: skinOk ? ai.skinType.label : null,
+    acneText: acneOk ? (ai.acne.present ? `${ai.acne.label} (${pct(ai.acne.score)})` : `No clear breakouts (${pct(ai.acne.score)})`) : null,
+    acne: acneOk && ai.acne.present && ai.acne.level >= 1,
+  };
+}
+
+function aiCard(ai) {
+  const sg = suggestionsFrom(ai);
+  const unsure = "Not sure from this photo — your answers are used.";
+  const skinLine = sg.skin ? `Looks ${sg.skin} (${pct(ai.skinType.score)})`
+    : !ai.skinType ? "Not suggested yet: this model has not been tested, so your answer is used." : unsure;
+  const acneLine = sg.acneText ? sg.acneText : unsure;
+  const can = sg.skin || sg.acne;
+  return { sg, html: `<div class="card" style="padding:18px;margin-top:14px" id="ai-card"><h3>AI suggestion</h3>
+    <ul class="checks"><li>${icon(sg.skin ? "check" : "info", sg.skin ? "ok" : "na")}<span><strong>Skin type:</strong> ${esc(skinLine)}</span></li>
+      <li>${icon(sg.acneText ? "check" : "info", sg.acneText ? "ok" : "na")}<span><strong>Acne:</strong> ${esc(acneLine)}</span></li></ul>
+    ${can ? `<button type="button" class="btn btn-primary btn-sm" id="ai-apply">Use these suggestions</button>` : ""}
+    <p class="xs subtle" id="ai-note" style="margin-top:10px"></p></div>` };
+}
+
+function applySuggestions(sg) {
+  const done = {};
+  const notes = [];
+  if (sg.skin) {
+    const el = $(`input[name="skin"][value="${sg.skin}"]`);
+    if (el) { el.checked = true; el.dispatchEvent(new Event("change", { bubbles: true })); done.skin = sg.skin; }
+  }
+  if (sg.acne) {
+    const box = $('input[name="concern"][value="acne"]');
+    if (box.checked) done.acne = true;
+    else if (all("concern").length >= 4) notes.push("Breakouts was not added because four concerns are already ticked.");
+    else { box.checked = true; box.dispatchEvent(new Event("change", { bubbles: true })); done.acne = true; }
+  }
+  applied = Object.keys(done).length ? done : null;
+  try { sessionStorage.setItem(AI_KEY, JSON.stringify(applied)); } catch {}
+  onChange();
+  if (applied) toast("Updated steps 1 and 2 — you can change them.");
+  $("#ai-note").textContent = notes.join(" ");
+}
+
+async function runAI(res) {
+  const box = $("#ai-out");
+  box.innerHTML = `<div class="notice">${icon("camera")}<span>Loading the AI model (about ${MODEL_SIZE_MB} MB, first time only)…</span></div>`;
+  try {
+    await preload();
+    box.innerHTML = `<div class="notice">${icon("camera")}<span>Analysing your photo on this device…</span></div>`;
+    const ai = await analyseSkin(res.faceCanvas);
+    const card = aiCard(ai);
+    box.innerHTML = card.html;
+    $("#ai-apply")?.addEventListener("click", () => applySuggestions(card.sg));
+  } catch (err) {
+    console.warn("AI model failed", err);
+    box.innerHTML = `<div class="notice">${icon("info")}<span>The AI model could not load, so your answers are used.</span></div>`;
+  }
+}
+
 async function handleFile(file) {
   if (!file || !file.type.startsWith("image/")) return;
   const out = $("#photo-out");
@@ -182,9 +251,10 @@ async function handleFile(file) {
     out.innerHTML = `<div class="card card-soft photo-result" style="padding:18px"><div id="photo-canvas"></div><div class="stack">
       <h3>${res.usable ? "Your photo looks good" : "Try a different photo"}</h3>
       <ul class="checks">${res.checks.map((c) => `<li>${icon(c.ok === null ? "info" : c.ok ? "check" : "x", c.ok === null ? "na" : c.ok ? "ok" : "bad")}<span>${esc(c.label)}</span></li>`).join("")}</ul>
-      <button type="button" class="btn btn-sm" id="photo-clear">${icon("x")} Remove photo</button></div></div>`;
+      <button type="button" class="btn btn-sm" id="photo-clear">${icon("x")} Remove photo</button></div></div><div id="ai-out"></div>`;
     $("#photo-canvas").append(res.canvas);
     $("#photo-clear").addEventListener("click", () => { out.innerHTML = ""; $("#photo").value = ""; });
+    if (res.faceCanvas) runAI(res);
   } catch {
     out.innerHTML = `<div class="alert">${icon("alert")}<span>That file could not be read as an image.</span></div>`;
   }
@@ -196,6 +266,15 @@ drop.addEventListener("dragleave", () => drop.classList.remove("drag"));
 drop.addEventListener("drop", (e) => { e.preventDefault(); drop.classList.remove("drag"); handleFile(e.dataTransfer.files[0]); });
 
 // ----------------------------------------------------------------------- results
+// One line when the photo suggestions were applied and the answers still match them.
+function aiResultsLine(u) {
+  if (!applied) return "";
+  const skin = applied.skin && u.skin_type === applied.skin;
+  const acne = applied.acne && u.concerns.includes("acne");
+  if (!skin && !acne) return "";
+  const what = skin && acne ? "Skin type and breakouts were" : skin ? "Skin type was" : "Breakouts were";
+  return `<p class="small subtle" style="margin-top:12px">${what} suggested from your photo (AI) and confirmed by you.</p>`;
+}
 const PART = { c: ["Concern match", "35%"], i: ["Preferred ingredients", "25%"], k: ["Skin-type fit", "20%"], b: ["Budget fit", "20%"] };
 const FUNNEL = [["category", "Other categories", "#d8ccbf"], ["budget", "Outside budget", "#c7b6a6"],
   ["restricted", "Contain something you avoid", "#a85a3f"], ["incomplete", "Brand doesn't publish the full ingredient list", "#e2c1b1"]];
@@ -249,7 +328,7 @@ async function submit(more = false) {
     res.innerHTML = `
       <div class="results-head">
         <div><span class="eyebrow">Your shortlist</span><h1 style="font-size:clamp(2.2rem,4.5vw,3.4rem);margin-top:12px">${r.eligible ? `${num(r.eligible)} products fit your rules` : "Nothing fits every rule yet"}</h1>
-          <div class="tags" style="margin-top:16px">${summaryTags(u)}</div></div>
+          <div class="tags" style="margin-top:16px">${summaryTags(u)}</div>${aiResultsLine(u)}</div>
         <button class="btn" id="edit">${icon("back")} Edit answers</button>
       </div>
       <div class="card funnel" style="margin-bottom:28px">
