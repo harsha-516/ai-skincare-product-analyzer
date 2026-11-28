@@ -4,7 +4,7 @@ Measured on the int8 ONNX files the website loads (`onnxruntime`, same resize an
 
 ## Datasets used
 
-- **Acne**: huynhnhu213/acne (test split, Hugging Face, licence tag apache-2.0). 1500 photos (750 acne, 750 non-acne). The dataset has only a yes/no label, so the model's level is collapsed to "level 1 or higher = acne present". Its original source is not stated on the Hub page, so we cannot rule out overlap with the model's training photos; treat the numbers as optimistic.
+- **Acne**: huynhnhu213/acne (test split, Hugging Face, licence tag apache-2.0). 1500 photos (750 acne, 750 non-acne). The dataset has only a yes/no label, so the model's level is collapsed to "level 1 or higher = acne present". **Warning: this dataset is confounded.** Looking at the images, the Acne folder holds watermarked close-ups of skin (Dermnet-style clinical photos) and the Non_Acne folder holds portrait photos of people, so a model can score well by telling close-ups from portraits without judging acne at all. Its original source is not stated on the Hub page and the licence tag is unverified. **The numbers below are therefore NOT valid evidence of accuracy on selfies.** They are reported only because they are the only labelled data we could use; the threshold is a placeholder until real selfie data is evaluated.
 - **Skin type (dry / normal / oily)**: **no openly licensed labelled dataset could be obtained**, so this model is **not evaluated by us**. Its model card reports 65% accuracy on its own held-out split. Skin-type suggestions are switched off until it is evaluated (`SUGGEST_THRESHOLD_SKIN = null`).
 - The 3,203-selfie *Scientific Reports* (2026) dataset was considered, but its authors do not publish the images (GDPR), so it cannot be used.
 
@@ -31,7 +31,7 @@ Measured on the int8 ONNX files the website loads (`onnxruntime`, same resize an
 
 ## Limitations
 
-- One small dataset with a yes/no label; the multi-level severity is not validated.
+- One confounded dataset (close-ups vs portraits) with a yes/no label; real accuracy on selfies is **unknown**, and the multi-level severity is not validated.
 - Evaluation photos are acne close-ups, not the face crops the website sends, so real accuracy can differ.
 - No skin-tone (Fitzpatrick / Monk) labels, so accuracy per skin tone is **unknown**; models like these are usually weaker on darker skin tones.
 - Suggestions never change the ingredient safety filter or the ranking; they only pre-fill answers the user can change.

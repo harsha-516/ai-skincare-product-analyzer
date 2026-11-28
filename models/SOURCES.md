@@ -20,7 +20,7 @@ Hugging Face Optimum and ONNX Runtime (Apache-2.0 / MIT) for conversion.
 
 | Dataset | Used? | Licence | Size / labels | Notes |
 |---|---|---|---|---|
-| `huynhnhu213/acne` (https://huggingface.co/datasets/huynhnhu213/acne, rev `c97d168f82ba47d4ff4f40d8dfce1fde78d7a6e5`) | Yes (acne model, binary check; also images for the conversion parity check) | `apache-2.0` (Hub licence tag only; the page gives no original source) | 10,000 photos, folders Acne / Non_Acne, test split 1,500 | Provenance unstated: may overlap the acne model's training photos. Acne close-ups, not face crops. |
+| `huynhnhu213/acne` (https://huggingface.co/datasets/huynhnhu213/acne, rev `c97d168f82ba47d4ff4f40d8dfce1fde78d7a6e5`) | Yes (acne model, binary check; also images for the conversion parity check) | `apache-2.0` (Hub licence tag only; the page gives no original source) | 10,000 photos, folders Acne / Non_Acne, test split 1,500 | Provenance unstated and licence tag unverified (images look like scraped Dermnet clinical photos and portraits of public figures). Confounded: Acne = skin close-ups, Non_Acne = portraits. Images are git-ignored, not redistributed. |
 | "Do not smile when acquiring consumer selfies..." (Scientific Reports 16, 24546, 2026; https://www.nature.com/articles/s41598-026-65514-4) | No | Article CC BY 4.0 | 3,203 selfies, 8 cosmetic features | Authors state the images cannot be openly distributed (GDPR); nothing to download. |
 | ACNE04 re-uploads on the Hub (`Layered-Labs/ACNE04` etc.) | No | `other` | acne grades 0-3 | Licence not clear enough. |
 | `parmod0126/skin-type-dataset`, `akage99/skin_type_classification`, `Prajantha/skintype2` | No | apache-2.0 / unknown / none | skin type | Repos contain no images, or no licence. |

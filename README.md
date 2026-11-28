@@ -124,8 +124,9 @@ with only our own model files (`frontend/models/`). Exact Hub commits and datase
 **Accuracy** (full numbers in [`report/model_evaluation.md`](report/model_evaluation.md)):
 * int8 conversion keeps the original model's top answer on 95.5% (skin type) and 98.0% (acne) of 200 images
   ([`report/model_conversion.md`](report/model_conversion.md)).
-* **Acne:** 94.3% accuracy on 1,500 open test photos for acne vs. no acne, but the dataset's source is unknown
-  and may overlap the model's training data, so real selfies will score lower. Suggestions show at 64% confidence or more.
+* **Acne:** 94.3% on 1,500 open test photos, but that set is confounded (Acne = watermarked skin close-ups, Non_Acne =
+  portraits of people), so it does **not** show accuracy on selfies, which is unknown. The 64% threshold is a placeholder
+  taken from it; replace it once real labelled selfies are evaluated.
 * **Skin type:** no openly licensed labelled dataset was available, so we have **not** evaluated this model
   (its authors report 65%). Its suggestions are switched off (`SUGGEST_THRESHOLD_SKIN = null`) and the model is not downloaded.
 * Accuracy per skin tone is unknown. Not a medical device.
@@ -177,8 +178,7 @@ report/             mid-term report (PDF), data audit, evaluation results, 50-pr
   to label (0/1/2); save it as `eval/labels.csv` and rerun `python eval/run_eval.py` and `python eval/tune_weights.py`.
   Six of the 20 personas have fewer than 5 eligible products and are reported separately. The ablation differences are
   not statistically significant, and weight tuning did not generalise, so the default weights are unchanged.
-* **Photo suggestions** come from two open-source models we did not train. Acne was tested on one dataset of unknown
-  origin; skin type could not be tested, so it is off. Accuracy across skin tones is unknown (see AI photo analysis).
+* **Photo suggestions** come from two open-source models we did not train. Acne was tested only on a confounded dataset; skin type could not be tested, so it is off. Accuracy across skin tones is unknown (see AI photo analysis).
 
 ## Licence
 
