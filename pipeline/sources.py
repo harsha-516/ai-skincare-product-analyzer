@@ -21,6 +21,18 @@ BRANDS_DIR = ROOT / "data" / "raw" / "brands"
 # Ingredient lists typed in from the product pack, for products whose brand does not publish one
 # in its store feed. Columns: url, ingredients, checked_by, checked_on.
 MANUAL_INGREDIENTS = ROOT / "data" / "manual" / "ingredients.csv"
+# Product pages found removed when the lists were collected (the page redirects to the store's
+# home page). Columns: url, reason, checked_on. These products are left out of the catalogue.
+DISCONTINUED = ROOT / "data" / "manual" / "discontinued.csv"
+
+
+def load_discontinued() -> set[str]:
+    import csv
+
+    if not DISCONTINUED.exists():
+        return set()
+    with DISCONTINUED.open(encoding="utf-8", newline="") as f:
+        return {r["url"].strip() for r in csv.DictReader(f) if r.get("url")}
 
 
 def load_manual_ingredients() -> dict[str, str]:
@@ -152,6 +164,9 @@ INCI_HINT = re.compile(r"(?i)\b(aqua|water|glycerin|propanediol|butylene glycol|
                        r"ethylhexylglycerin|disodium|carbomer|ceteareth|cetearyl)\b")
 
 
+MANUAL_LABEL = re.compile(r"(?i)^\s*(full|complete|all)?\s*ingredients?\s*(list)?\s*[:\-]\s*")
+
+
 def best_ingredient_list(blocks: list[str]) -> str | None:
     """The candidate that most looks like a real INCI list (many commas, INCI vocabulary)."""
     scored = []
@@ -184,17 +199,28 @@ def norm_name(s: str) -> str:
 # --------------------------------------------------------------------------- loader
 def load_brand_products() -> tuple[list[dict], dict]:
     products, audit = [], {"stores": {}, "raw_products": 0, "out_of_scope": 0,
-                           "no_price": 0, "duplicates_removed": 0, "manual_lists": 0}
+                           "no_price": 0, "duplicates_removed": 0, "manual_lists": 0,
+                           "discontinued": 0}
     manual = load_manual_ingredients()
+    discontinued = load_discontinued()
     for path in sorted(BRANDS_DIR.glob("*.json.gz")):
         with gzip.open(path, "rt", encoding="utf-8") as f:
             store = json.load(f)
         brand, domain = store["brand"], store["domain"]
         kept = 0
         seen = {}
+        # A discontinued product's other listings (size copies, "-copy-v3", "-gokwik" pages)
+        # were hidden behind it as duplicates; drop them too instead of letting one surface.
+        dead_keys = {norm_name(html.unescape(p.get("title", "")).strip())
+                     for p in store["products"]
+                     if f"https://{domain}/products/{p['handle']}" in discontinued}
         for p in store["products"]:
             audit["raw_products"] += 1
             title = html.unescape(p.get("title", "")).strip()
+            if (f"https://{domain}/products/{p['handle']}" in discontinued
+                    or norm_name(title) in dead_keys):
+                audit["discontinued"] += 1
+                continue
             ptype = p.get("product_type") or ""
             if EXCLUDE.search(title) or EXCLUDE_TYPES.search(ptype) or is_bundle(title):
                 audit["out_of_scope"] += 1
@@ -225,11 +251,16 @@ def load_brand_products() -> tuple[list[dict], dict]:
             skin, concerns, claims = labels_from_tags(tags)
             body = plain(p.get("body_html"))
             url = f"https://{domain}/products/{p['handle']}"
-            if url in manual:
-                blocks = [manual[url]]
+            manual_text = manual.get(url)
+            if manual_text:
+                # Copied by hand from the product page or pack, so trusted as a full list: it
+                # skips the feed heuristics (anhydrous serums, oils and patches have no water,
+                # glycols or preservatives for best_ingredient_list to recognise).
+                ingredients_text = MANUAL_LABEL.sub("", html.unescape(manual_text)).strip()
                 audit["manual_lists"] += 1
             else:
-                blocks = extract_ingredient_blocks(p.get("body_html") or "")
+                ingredients_text = best_ingredient_list(
+                    extract_ingredient_blocks(p.get("body_html") or ""))
             images = p.get("images") or []
             products.append({
                 "id": f"{domain.split('.')[0]}-{p['id']}",
@@ -242,7 +273,8 @@ def load_brand_products() -> tuple[list[dict], dict]:
                 "skin_types": [s for s in skin if s != "sensitive"],
                 "sensitive_ok": "sensitive" in skin,
                 "retailer_good_for": concerns, "claims": claims,
-                "ingredients_text": best_ingredient_list(blocks),
+                "ingredients_text": ingredients_text,
+                "ingredients_source": "manual" if manual_text else "feed",
                 "description": body[:600],
                 "fetched": store["fetched"],
             })

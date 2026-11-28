@@ -8,51 +8,50 @@ Products are read from each brand's official Indian online store (public Shopify
 
 | Brand | Store | Fetched | Products in store | Kept |
 |---|---|---|---|---|
-| Bare Anatomy | bareanatomy.com | 2026-11-05 | 335 | 25 |
-| Deconstruct | thedeconstruct.in | 2026-11-05 | 78 | 31 |
+| Deconstruct | thedeconstruct.in | 2026-11-05 | 78 | 29 |
 | Dot & Key | dotandkey.com | 2026-11-05 | 149 | 56 |
 | Dr. Sheth's | drsheths.com | 2026-11-05 | 131 | 58 |
-| Foxtale | foxtale.in | 2026-11-05 | 568 | 70 |
-| Hyphen | letshyphen.com | 2026-11-05 | 67 | 41 |
+| Foxtale | foxtale.in | 2026-11-05 | 568 | 50 |
+| Hyphen | letshyphen.com | 2026-11-05 | 67 | 36 |
 | Minimalist | beminimalist.co | 2026-11-05 | 81 | 36 |
 | Pilgrim | discoverpilgrim.com | 2026-11-05 | 228 | 65 |
-| Plum | plumgoodness.com | 2026-11-05 | 250 | 17 |
-| Re'equil | reequil.com | 2026-11-05 | 76 | 22 |
-| The Derma Co | thedermaco.com | 2026-11-05 | 267 | 119 |
+| Plum | plumgoodness.com | 2026-11-05 | 250 | 12 |
+| Re'equil | reequil.com | 2026-11-05 | 76 | 21 |
+| The Derma Co | thedermaco.com | 2026-11-05 | 267 | 102 |
 | mCaffeine | mcaffeine.com | 2026-11-05 | 195 | 35 |
 
 ## Product table (O2)
 
 | Step | Rows |
 |---|---|
-| Products in all brand stores | 2,425 |
-| Removed: not a single face-care product (bundles, gifts, hair, body, make-up) | 1,613 |
-| Removed: no price | 4 |
-| Removed: duplicates (same brand + normalised name) | 233 |
-| **Retained products** | **575** |
+| Products in all brand stores | 2,090 |
+| Removed: not a single face-care product (bundles, gifts, hair, body, make-up) | 1,286 |
+| Removed: no price | 3 |
+| Removed: duplicates (same brand + normalised name) | 154 |
+| **Retained products** | **500** |
 
-Target: at least 1,000 products retained → **not met** (575). Indian brand stores list far fewer face-care products than a multi-brand retailer; more brands can be added in `pipeline/fetch_brands.py`.
+Target: at least 1,000 products retained → **not met** (500). Indian brand stores list far fewer face-care products than a multi-brand retailer; more brands can be added in `pipeline/fetch_brands.py`.
 
 | Ingredient information | Products | Share |
 |---|---|---|
-| Full INCI list, complete | 340 | 59.1% |
-| Full INCI list, partly matched | 13 | 2.3% |
-| Key actives from name/description only | 156 | 27.1% |
-| No ingredient information | 66 | 11.5% |
+| Full INCI list, complete | 344 | 68.8% |
+| Full INCI list, partly matched | 13 | 2.6% |
+| Key actives from name/description only | 103 | 20.6% |
+| No ingredient information | 40 | 8.0% |
 
-Target: ingredient list present for at least 95% of retained products → **61.4%, not met**. Many brands do not publish the full INCI list online. Products without one are still matched to concerns through the actives they name, but are excluded whenever a user sets an ingredient restriction, because the restriction cannot be checked.
+Target: ingredient list present for at least 95% of retained products → **71.4%, not met**. Many brands do not publish the full INCI list online. Products without one are still matched to concerns through the actives they name, but are excluded whenever a user sets an ingredient restriction, because the restriction cannot be checked.
 
 | Category | Products |
 |---|---|
-| Serum | 122 |
-| Moisturiser | 108 |
-| Sunscreen | 107 |
-| Cleanser | 92 |
-| Lip care | 50 |
-| Exfoliator | 24 |
-| Mask | 23 |
-| Eye care | 21 |
-| Toner | 21 |
+| Serum | 109 |
+| Moisturiser | 97 |
+| Sunscreen | 97 |
+| Cleanser | 75 |
+| Lip care | 34 |
+| Exfoliator | 22 |
+| Mask | 21 |
+| Toner | 19 |
+| Eye care | 19 |
 | Spot treatment | 5 |
 | Face oil | 2 |
 
@@ -62,18 +61,18 @@ Reference vocabulary: 30,079 EU CosIng INCI entries plus 1,298 CureSkin flagged 
 
 | Match method | Tokens | Share |
 |---|---|---|
-| exact | 9,087 | 85.82% |
-| variant | 828 | 7.82% |
-| fuzzy | 133 | 1.26% |
-| unmatched | 540 | 5.10% |
+| exact | 9,115 | 85.87% |
+| variant | 831 | 7.83% |
+| fuzzy | 133 | 1.25% |
+| unmatched | 536 | 5.05% |
 
-Tokens mapped to a reference entry: **94.90%**.
+Tokens mapped to a reference entry: **94.95%**.
 
-Before matching, the parser removes text that is not an ingredient: **47 claims** ("paraben free", "IFRA certified", "more details") and **79 prose fragments removed** (sentences pasted into the ingredient field). Compound tokens such as `a (and) b` or `a & b` are split and each part is matched. Prose fragments and unmatched tokens are still scanned with keyword rules (`family_of_unmatched`), so a restricted ingredient outside the vocabulary, such as "rose oil", still triggers the restriction filter.
+Before matching, the parser removes text that is not an ingredient: **47 claims** ("paraben free", "IFRA certified", "more details") and **76 prose fragments removed** (sentences pasted into the ingredient field). Compound tokens such as `a (and) b` or `a & b` are split and each part is matched. Prose fragments and unmatched tokens are still scanned with keyword rules (`family_of_unmatched`), so a restricted ingredient outside the vocabulary, such as "rose oil", still triggers the restriction filter.
 
 *variant* = matched after a synonym (e.g. water → aqua), a spelling variant (hyphens, spacing, sulph → sulf) or after dropping bracketed common names. *fuzzy* = RapidFuzz ratio ≥ 93 and the `fuzzy_ok` guard: the numbers (locants, PEG and CI numbers) must be identical, and the edit must not be a chemical prefix or suffix (di-, tri-, iso-, methyl, -ate/-ite/-ide). Every fuzzy match is listed in `report/fuzzy_matches.csv` (92 distinct tokens) for review.
 
-Manual-check sample: 50 random products with a list, 1,439 tokens, 80 unmatched. See `report/manual_check_sample.csv`.
+Manual-check sample: 50 random products with a list, 1,441 tokens, 87 unmatched. See `report/manual_check_sample.csv`.
 
 ### Most frequent unmatched tokens
 
@@ -111,57 +110,50 @@ Products without a full ingredient list get their key actives from the text. The
 
 | Products without a full list | Old rule | New rule |
 |---|---|---|
-| Products with at least one named active | 162 | 156 |
-| Named actives (product × active) | 312, all at full strength | 273 (174 from the title at 1.0, 99 from the description at 0.5) |
+| Products with at least one named active | 109 | 103 |
+| Named actives (product × active) | 199, all at full strength | 162 (116 from the title at 1.0, 46 from the description at 0.5) |
 
-After the change: 53 of 575 products have no concern evidence; 495 have at least one targeted (strength 1.0) concern.
+After the change: 32 of 500 products have no concern evidence; 447 have at least one targeted (strength 1.0) concern.
 
 SPF lip balms without a full list:
 
 | Brand | Product | Old rule (all targeted) | Title (1.0) | Description (0.5) |
 |---|---|---|---|---|
-| Bare Anatomy | Natural Lip Balm for Chapped Lips / SPF 50 PA++++ / Natural - 4.5 gm | Hyaluronic Acid, Ceramides, Kojic Acid, Peptides | – | Hyaluronic Acid, Ceramides, Kojic Acid, Peptides |
-| Bare Anatomy | Cherry Lip Balm for Chapped Lips / SPF 50 PA++++ / Cherry - 4.5 gm | Hyaluronic Acid, Ceramides, Kojic Acid, Peptides | – | Hyaluronic Acid, Ceramides, Kojic Acid, Peptides |
-| Bare Anatomy | Ceramides + 2% Kojic Acid Tinted Lip Balm (Chocolate) / SPF 50 PA++++ / 10 gm | Hyaluronic Acid, Ceramides, Kojic Acid, Peptides | Ceramides, Kojic Acid | Hyaluronic Acid, Peptides |
-| Bare Anatomy | Ceramides + 2% Kojic Acid Tinted Lip Balm (Cherry) / SPF 50 PA++++ / 10 gm | Hyaluronic Acid, Ceramides, Kojic Acid, Peptides | Ceramides, Kojic Acid | Hyaluronic Acid, Peptides |
-| Bare Anatomy | Ceramides + 2% Kojic Acid Tinted Lip Balm (Peach) / SPF 50 PA++++ / 10 gm | Hyaluronic Acid, Ceramides, Kojic Acid, Peptides | Ceramides, Kojic Acid | Hyaluronic Acid, Peptides |
-| Bare Anatomy | Ceramides + 2% Kojic Acid Tinted Lip Balm (Vanilla) / SPF 50 PA++++ / 10 gm | Hyaluronic Acid, Ceramides, Kojic Acid, Peptides | Ceramides, Kojic Acid | Hyaluronic Acid, Peptides |
 | Dot & Key | Barrier Repair Hydrating Lip Balm In-Vivo Tested SPF 50+ PA+++ | Ceramides | – | Ceramides |
 | Dot & Key | Ceramide + Peptide Lip Balm In-Vivo Tested SPF 50+ PA+++ | Hyaluronic Acid, Ceramides, Peptides | Ceramides, Peptides | Hyaluronic Acid |
 | Dot & Key | Vitamin C + E Gloss Boss Lip Balm In-Vivo Tested SPF 50+ PA+++ | Vitamin C | Vitamin C | – |
-| Hyphen | MANGO LIP SCREEN SPF 50 PA++++ WITH 2% KOJIC ACID | Kojic Acid | Kojic Acid | – |
 | The Derma Co | 1% Kojic Acid Lip Balm with Alpha Arbutin & Hyaluronic Acid with SPF 50 - 4.5g | Hyaluronic Acid, Alpha Arbutin, Kojic Acid, Peptides | Hyaluronic Acid, Alpha Arbutin, Kojic Acid | Peptides |
 
 Spot check: 20 random products with completeness `actives` (seeded sample).
 
 | Brand | Product | Title actives (1.0) | Description actives (0.5) |
 |---|---|---|---|
-| Pilgrim | 10% Vitamin C Face Serum For Daily Brightness | Vitamin C | Niacinamide |
-| Pilgrim | 2% Alpha Arbutin Brightening Serum | Alpha Arbutin | Vitamin C |
-| Minimalist | Retinol 0.3% Face Serum | Retinol | – |
-| Dr. Sheth's | Cica Exosomes & Vitamin C Glow Serum - 30ml | Vitamin C, Centella Asiatica | – |
-| The Derma Co | 5% Nia-Ceramide Daily Hydrating Moisturizer - 10g | Ceramides | Niacinamide, Hyaluronic Acid |
-| Pilgrim | Red Vine Face Mist & Toner with Niacinamide (Vit. B3) & Aloe | Niacinamide | – |
-| Bare Anatomy | Natural Lip Balm for Chapped Lips / SPF 50 PA++++ / Natural - 4.5 gm | – | Hyaluronic Acid, Ceramides, Kojic Acid, Peptides |
+| mCaffeine | Coffee Hydrogel Under Eye Patches with Caffeine & HA - 30 Pairs | Caffeine | Hyaluronic Acid |
+| mCaffeine | Coffee Lip Scrub - 12g | Caffeine | – |
+| The Derma Co | 1% Kojic Acid Lip Balm with Alpha Arbutin & Hyaluronic Acid with SPF 5 | Hyaluronic Acid, Alpha Arbutin, Kojic Acid | Peptides |
+| Deconstruct | 2 in 1 Moisturizer & Sunscreen / SPF 50 PA++++ | – | Panthenol |
+| Pilgrim | Squalane Under Eye Cream | Squalane | – |
+| Pilgrim | French Red Vine & Retinol Youthful Glow Night Gel Creme | Retinol | – |
+| mCaffeine | Green Tea Sunscreen SPF 50 PA++++ with Niacinamide - 50 ml | Niacinamide | – |
+| mCaffeine | Green Tea Hydrogel Under Eye Patches with 1% Caffeine (15 Pairs) | Caffeine | Peptides |
+| Pilgrim | Australian Kakadu Plum Vitamin C Brightening Moisturizer | Vitamin C | Niacinamide, Hyaluronic Acid |
+| Pilgrim | 2% Salicylic Acid Anti-Acne Face Serum | Salicylic Acid | Glycolic Acid |
 | mCaffeine | Coffee Face Mask - 15g | Caffeine | – |
-| mCaffeine | Coffee Face Scrub with Walnut - 100 g | Caffeine | – |
-| Bare Anatomy | 7% AHA Exfoliating Toner with Niacinamide & Kombucha - 150 ml | Niacinamide | Glycolic Acid, Mandelic Acid |
-| Minimalist | Squalane 100% Face Oil | Squalane | – |
-| Pilgrim | 5% Vitamin C Complex Brightening Serum Sunscreen SPF 50+ PA++++ | Vitamin C | Niacinamide |
-| Dr. Sheth's | Centella & Niacinamide Oil-Free Matte Sunscreen - 50g | Niacinamide, Centella Asiatica | – |
-| mCaffeine | Pore Cleanse Coffee Cookie Detan Face Mask - 100gm | Caffeine | – |
-| The Derma Co | 1% Hyaluronic Long Lasting Sunscreen SPF 50 & PA++++, Dewy Finish for  | Hyaluronic Acid | – |
-| mCaffeine | Black Tea Complex™ Hydrogel Under Eye Patches (15 Pairs) | – | Peptides |
-| Pilgrim | 10% Niacinamide Face Serum With Kojic Acid & Korean Rice Water | Niacinamide, Kojic Acid | – |
-| Pilgrim | 10% Vitamin C Face Serum For Triple Glow+++ | Vitamin C | Niacinamide |
-| Dr. Sheth's | Bakuchiol & Pdrn Ampoule Serum - 30ml | Bakuchiol | – |
-| Dr. Sheth's | Argireline® Peptide & Copper Peptide B'tox Serum - 30ml | Peptides | – |
+| Pilgrim | 2% Vitamin C Oil-Free Moisturizer | Vitamin C | – |
+| Pilgrim | 3% AHA + BHA + PHA Detan Gel Face Wash | – | Salicylic Acid, Lactic Acid |
+| Dr. Sheth's | Collagen & Vitamin C Overnight Moisture Wrapping Mask - 50ml | Vitamin C | – |
+| Pilgrim | 24K Gold Gel Face Wash | – | Lactic Acid |
+| Pilgrim | Tea Tree Purifying Toner | – | Niacinamide, Hyaluronic Acid |
+| Pilgrim | Red Vine Face Mist & Toner with Niacinamide (Vit. B3) & Aloe | Niacinamide | – |
+| Pilgrim | Retinol & Hyaluronic Acid Lift & Firm Serum | Hyaluronic Acid, Retinol | – |
+| Dr. Sheth's | Oats & Ceramide Sensitive Skin Moisturizer - 100g | Ceramides | – |
+| mCaffeine | Coffee Hydrogel Under Eye Patches with Caffeine & HA - 15 Pairs | Caffeine | – |
 
 Spot-check result (reviewed 2026-11-27 against each product's title and description text): 20 of 20 products had no wrong active. Every title active is named in the title, and every description active (0.5) comes from a sentence that says the product contains it ("enriched with Mandelic Acid, Glycolic Acid and Salicylic Acid", "powered by 2% Niacinamide and 1% Cica Extract"). One active is under-credited: "3% AHA+BHA Foaming Face Wash" names its acids only as AHA/BHA in the title, so they count at 0.5. One item is out of scope: "Calming & Purifying Gentle Cleanser Mini🎁" is a gift-size mini.
 
 ## Manual ingredient lists (T2.1)
 
-`data/manual/todo_ingredients.csv` lists the 222 products that have no full ingredient list (completeness `actives` or `missing`), Minimalist, The Derma Co, Foxtale and Pilgrim first, serums, moisturisers, sunscreens and cleansers first within each brand. Lists copied from the pack or product page go into `data/manual/ingredients.csv` (see `data/manual/README.md`); 286 manual lists are used in this build.
+`data/manual/todo_ingredients.csv` lists the 143 products that have no full ingredient list (completeness `actives` or `missing`), Minimalist, The Derma Co, Foxtale and Pilgrim first, serums, moisturisers, sunscreens and cleansers first within each brand. Lists copied from the pack or product page go into `data/manual/ingredients.csv` (see `data/manual/README.md`); 286 manual lists are used in this build.
 
 ## Sources considered and rejected
 

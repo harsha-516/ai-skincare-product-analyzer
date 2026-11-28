@@ -458,7 +458,9 @@ def main():
         n = len(tokens)
         n_unmatched = sum(1 for _, m in tokens if m == "unmatched")
         actives = []
-        if n >= 5 and n_unmatched / n <= 0.2:
+        # A list copied by hand is a full list even when short (a single-ingredient oil).
+        min_n = 1 if p.get("ingredients_source") == "manual" else 5
+        if n >= min_n and n_unmatched / n <= 0.2:
             completeness = "complete"
         elif n - n_unmatched >= 5:
             # A partly matched list must still contain 5+ recognised ingredients. Otherwise it

@@ -331,7 +331,7 @@ def test_built_products_respect_named_active_strengths():
 
     csv = Path(__file__).resolve().parents[2] / "data" / "processed" / "products.csv"
     products = pd.read_csv(csv)
-    lip = products[products.name.str.contains("Natural Lip Balm for Chapped Lips", regex=False)]
+    lip = products[products.name.str.contains("Barrier Repair Hydrating Lip Balm", regex=False)]
     assert len(lip)
     for r in lip.itertuples():
         # "sun" is 1.0 from SPF in the name; no active in the title, so nothing else is 1.0.
@@ -341,3 +341,40 @@ def test_built_products_respect_named_active_strengths():
     sheth = products[products.name.str.contains("Ceramide & Vitamin C Lip Balm", regex=False)]
     assert len(sheth) and all("chemical_filters" in f for f in sheth.families)
     assert not products.name.str.contains("Cherry Lip Balm - 4.5gm &", regex=False).any()
+
+
+# --------------------------------------------------------------------------- manual lists
+def test_manual_label_strips_only_a_leading_label():
+    from sources import MANUAL_LABEL
+
+    assert MANUAL_LABEL.sub("", "Ingredients: Squalane") == "Squalane"
+    assert MANUAL_LABEL.sub("", "Full ingredients list - Aqua, Glycerin") == "Aqua, Glycerin"
+    assert MANUAL_LABEL.sub("", "Squalane, Retinal") == "Squalane, Retinal"
+
+
+def test_hand_copied_lists_count_as_full_lists():
+    """Lists in data/manual/ingredients.csv are full lists even with no water or preservative
+    (anhydrous serums) or a single ingredient (pure oils)."""
+    import csv
+
+    import pandas as pd
+
+    root = PIPELINE.parent
+    with (root / "data" / "manual" / "ingredients.csv").open(encoding="utf-8") as f:
+        manual = {r["url"] for r in csv.DictReader(f) if r["ingredients"].strip()}
+    products = pd.read_csv(root / "data" / "processed" / "products.csv")
+    built = products[products.url.isin(manual)]
+    assert len(built) > 0
+    # Acne patches list device materials (hydrocolloid) that the matcher cannot verify, so the
+    # restriction filter correctly treats them as unchecked.
+    built = built[~built.name.str.contains("Patch", case=False)]
+    not_full = built[~built.completeness.isin(["complete", "partial"])]
+    assert not_full.empty, not_full[["name", "completeness"]].to_string()
+
+
+# --------------------------------------------------------------------------- fetch_brands
+def test_same_store_rejects_cross_domain_redirect():
+    from fetch_brands import same_store
+
+    assert same_store("https://bareanatomy.com/products.json", "https://www.bareanatomy.com/x")
+    assert not same_store("https://bareanatomy.com/products.json", "https://innovist.com/")

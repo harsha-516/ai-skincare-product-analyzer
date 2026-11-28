@@ -164,7 +164,7 @@ bacillus folic acid ferment filtrate extract,Bacillus/Folic Acid Ferment Filtrat
 bacillus soybean ferment,Bacillus/Soybean Ferment,Conditioning/soothing ferment,Conditioning/soothing ferment,,,,fungal_acne,{},0
 bacillus soybean ferment extract,Bacillus/Soybean Ferment Extract,Skin conditioning / moisturizing humectant,Skin conditioning / moisturizing humectant,,,,fungal_acne,{},0
 bacillus/folic acid ferment filtrate extract,Bacillus/Folic Acid Ferment Filtrate Extract,"Antioxidant, Humectant, Skin Conditioning",,,95862,,,{},1
-bakuchiol,Bakuchiol,"Antimicrobial, Antioxidant, Skin Conditioning, Skin Conditioning - Emollient",,,32053,,,"{""ageing"": 0.5, ""dullness"": 0.5}",2
+bakuchiol,Bakuchiol,"Antimicrobial, Antioxidant, Skin Conditioning, Skin Conditioning - Emollient",,,32053,,,"{""ageing"": 0.5, ""dullness"": 0.5}",5
 bakuchiol (natural alternative to retinol),Bakuchiol (natural alternative to retinol),Antioxidant / retinol alternative,Antioxidant / retinol alternative,,,,pregnancy_caution,{},0
 bakuchiol oil,Bakuchiol Oil,Retinol alternative / antioxidant,Retinol alternative / antioxidant,,,,fungal_acne,{},0
 balances oil,Balances Oil,sebum regulation,sebum regulation,,,,fungal_acne,{},0
@@ -200,7 +200,7 @@ beta-glucan,Beta-Glucan,"Bulking, Skin Conditioning - Miscellaneous",,,54744,,,"
 betaine,Betaine,"Hair Conditioning, Humectant, Skin Conditioning - Humectant",,,74520,,,"{""dryness"": 0.5}",62
 betula alba juice,Betula Alba Juice,"Astringent, Tonic",,,54753,,,{},1
 bha,Bha,"Antioxidant, Fragrance",,,32184,,,{},9
-bht,Bht,"Antioxidant, Fragrance",,,32185,,,{},12
+bht,Bht,"Antioxidant, Fragrance",,,32185,,,{},13
 bidens pilosa extract,Bidens Pilosa Extract,"Humectant, Skin Conditioning",,,54761,,,{},4
 bifida ferment filtrate,Bifida Ferment Filtrate,Skin Conditioning,Skin-conditioning / probiotic-derived active,,54764,,fungal_acne,{},0
 bifida ferment lysate,Bifida Ferment Lysate,Skin Conditioning,Probiotic-derived skin conditioning agent,,54765,,fungal_acne,{},1
@@ -320,7 +320,7 @@ caprylic acid,Caprylic Acid,"Cleansing, Fragrance, Perfuming, Surfactant - Clean
 caprylic capric triglyceride,Caprylic/Capric Triglyceride,Emollient / skin-conditioning agent,Emollient / skin-conditioning agent,,,,,{},16
 caprylic capric triglyceride (fractionated coconut oil),Caprylic/Capric Triglyceride (Fractionated Coconut Oil),Emollient / skin-conditioning agent,Emollient / skin-conditioning agent,,,,fungal_acne,{},0
 caprylic/capric glycerides,Caprylic/Capric Glycerides,Skin Conditioning - Emollient,,,74815,,,{},4
-caprylic/capric triglyceride,Caprylic/Capric Triglyceride,"Fragrance, Perfuming, Skin Conditioning - Occlusive, Solvent",,,74816,,,{},84
+caprylic/capric triglyceride,Caprylic/Capric Triglyceride,"Fragrance, Perfuming, Skin Conditioning - Occlusive, Solvent",,,74816,,,{},87
 capryloyl glycerin/sebacic acid copolymer,Capryloyl Glycerin/Sebacic Acid Copolymer,"Film Forming, Hair Conditioning, Skin Conditioning, Skin Protecting",,,87273,,,{},2
 capryloyl glycine,Capryloyl Glycine,"Anti-Seborrheic, Anti-Sebum, Antimicrobial, Deodorant, Hair Conditioning, Surfactant - Cleansing",,,74851,,,{},6
 capryloyl salicylic acid,Capryloyl Salicylic Acid,Skin Conditioning,Exfoliant / keratolytic,,32421,,pregnancy_caution,{},1
@@ -546,7 +546,7 @@ coco glucoside & glyceryl oleate,Coco-Glucoside & Glyceryl Oleate,Surfactant / e
 coco glucoside (and) glyceryl oleate,Coco-Glucoside (And) Glyceryl Oleate,Mild surfactant / emulsifier,Mild surfactant / emulsifier,,,,fungal_acne,{},0
 coco glucoside glyceryl oleate,Coco-Glucoside Glyceryl Oleate,Emollient/co-surfactant,Emollient/co-surfactant,,,,fungal_acne,{},0
 coco-caprylate,Coco-Caprylate,Skin Conditioning - Emollient,,,87158,,,{},2
-coco-caprylate/caprate,Coco-Caprylate/Caprate,"Skin Conditioning, Skin Conditioning - Emollient",,,75266,,,{},21
+coco-caprylate/caprate,Coco-Caprylate/Caprate,"Skin Conditioning, Skin Conditioning - Emollient",,,75266,,,{},24
 coco-glucoside,Coco-Glucoside,"Cleansing, Foaming, Surfactant - Cleansing",,,75276,,,{},16
 cocoa butter,Cocoa Butter,Emollient/occlusive moisturizer,Emollient/occlusive moisturizer,,,4.0,comedogenic,{},3
 cocoa caprylate caprate,Cocoa-Caprylate/Caprate,Emollient / skin-conditioning agent,Emollient / skin-conditioning agent,,,,fungal_acne,{},0
@@ -1014,7 +1014,7 @@ isoamyl laurate,Isoamyl Laurate,"Skin Conditioning, Skin Conditioning - Emollien
 isocetyl stearate,ISOCETYL STEARATE,"Skin Conditioning, Skin Conditioning - Emollient",Emollient / skin-conditioning agent,,34629,,fungal_acne,{},0
 isocetyl stearoyl stearate,Isocetyl Stearoyl Stearate,"Skin Conditioning, Skin Conditioning - Emollient, Viscosity Controlling",Emollient/skin-conditioning agent,,34630,,fungal_acne,{},0
 isodecyl neopentanoate,Isodecyl Neopentanoate,"Skin Conditioning, Skin Conditioning - Emollient",,,34642,,,{},2
-isododecane,Isododecane,"Perfuming, Skin Conditioning - Emollient, Solvent",,,34648,,,{},18
+isododecane,Isododecane,"Perfuming, Skin Conditioning - Emollient, Solvent",,,34648,,,{},21
 isoeugenol,Isoeugenol,"Flavouring, Perfuming",Fragrance ingredient,III/73,34653,,fragrance; fragrance_allergens,{},0
 isohexadecane,Isohexadecane,"Skin Conditioning - Emollient, Solvent",,,34654,,,{},14
 isoleucine,Isoleucine,"Antistatic, Hair Conditioning, Skin Conditioning",,,34662,,,{},8
@@ -1613,7 +1613,7 @@ polyquaternium-7,Polyquaternium-7,"Antistatic, Film Forming",,III/66,36882,,,{},
 polyquaternium-80,Polyquaternium-80,"Cleansing, Hair Conditioning, Surfactant - Emulsifying",,,83947,,,{},2
 polysilicone-11,Polysilicone-11,Film Forming,,,79220,,silicones,{},3
 polysilicone-15,Polysilicone-15,"Light Stabilizer, Uv Absorber, Uv Filter",,VI/26,41309,,chemical_filters; silicones,"{""sun"": 1.0}",6
-polysorbate 20,Polysorbate 20,"Surfactant - Cleansing, Surfactant - Emulsifying",Emulsifier / solubilizer,,79318,,fungal_acne,{},55
+polysorbate 20,Polysorbate 20,"Surfactant - Cleansing, Surfactant - Emulsifying",Emulsifier / solubilizer,,79318,,fungal_acne,{},57
 polysorbate 20⁠,Polysorbate 20⁠,Emulsifier/Solubilizer,Emulsifier/Solubilizer,,,,fungal_acne,{},0
 polysorbate 40,Polysorbate 40,"Surfactant - Cleansing, Surfactant - Emulsifying",Emulsifier / surfactant,,79320,,fungal_acne,{},0
 polysorbate 60,Polysorbate 60,"Surfactant - Cleansing, Surfactant - Emulsifying",Emulsifier / surfactant,,79321,,fungal_acne,{},8
@@ -1707,10 +1707,10 @@ red wine essential oil,Red Wine Essential Oil,Antioxidant / fragrance,Antioxidan
 reduce oil,Reduce Oil,Sebum regulation,Sebum regulation,,,,fungal_acne,{},0
 rehmannia chinensis root extract,Rehmannia Chinensis Root Extract,"Skin Conditioning, Tonic",,,84207,,,{},6
 resveratrol dimethyl ether,Resveratrol Dimethyl Ether,"Antioxidant, Skin Conditioning",,,89729,,,{},1
-retinal,Retinal,Skin Conditioning,Retinoid (vitamin A derivative),,59127,,pregnancy_caution; strong_actives,"{""ageing"": 1.0, ""acne"": 1.0, ""dullness"": 1.0}",5
+retinal,Retinal,Skin Conditioning,Retinoid (vitamin A derivative),,59127,,pregnancy_caution; strong_actives,"{""ageing"": 1.0, ""acne"": 1.0, ""dullness"": 1.0}",6
 retinal (retinaldehyde),Retinal (Retinaldehyde),Retinoid (vitamin A derivative),Retinoid (vitamin A derivative),,,,pregnancy_caution,{},0
 retinaldehyde,Retinaldehyde,Retinoid (vitamin A derivative),Retinoid (vitamin A derivative),,,,pregnancy_caution,{},2
-retinol,Retinol,"Skin Conditioning, Skin Conditioning - Miscellaneous",Vitamin A derivative / anti-aging active,,37479,,pregnancy_caution; strong_actives,"{""ageing"": 1.0, ""acne"": 1.0, ""dullness"": 1.0}",15
+retinol,Retinol,"Skin Conditioning, Skin Conditioning - Miscellaneous",Vitamin A derivative / anti-aging active,,37479,,pregnancy_caution; strong_actives,"{""ageing"": 1.0, ""acne"": 1.0, ""dullness"": 1.0}",17
 retinol & polysorbate 20,Retinol & Polysorbate 20,Anti-aging active (retinol) with emulsifier/solubilizer (polysorbate 20),Anti-aging active (retinol) with emulsifier/solubilizer (polysorbate 20),,,,fungal_acne; pregnancy_caution,{},0
 retinol &amp; tocopheryl acetate (vitamin e),Retinol &Amp; Tocopheryl Acetate (Vitamin E),Antioxidant / cell-turnover active,Antioxidant / cell-turnover active,,,,pregnancy_caution,{},0
 retinol (0.1%),Retinol (0.1%),Retinoid (anti-aging/cell turnover active),Retinoid (anti-aging/cell turnover active),,,,pregnancy_caution,{},0
@@ -1743,7 +1743,7 @@ rock bean oil,Rock Bean Oil,Emollient / skin-conditioning oil,Emollient / skin-c
 rosa canina (rose) fruit oil,Rosa Canina (Rose) Fruit Oil,Emollient / antioxidant oil,Emollient / antioxidant oil,,,,fungal_acne,{},0
 rosa canina (rosehip) fruit oil,Rosa Canina (Rosehip) Fruit Oil,Emollient / antioxidant-rich oil,Emollient / antioxidant-rich oil,,,,fungal_acne,{},0
 rosa canina (rosehip) oil,Rosa Canina (Rosehip) Oil,Emollient / antioxidant oil,Emollient / antioxidant oil,,,,fungal_acne,{},0
-rosa canina (rosehip) seed oil,Rosa Canina (Rosehip) Seed Oil,Emollient / antioxidant oil,Emollient / antioxidant oil,,,,fungal_acne,{},0
+rosa canina (rosehip) seed oil,Rosa Canina (Rosehip) Seed Oil,Emollient / antioxidant oil,Emollient / antioxidant oil,,,,fungal_acne,{},1
 rosa canina fruit oil,Rosa Canina Fruit Oil,"Skin Conditioning, Skin Conditioning - Emollient",Emollient / antioxidant,,79666,,fungal_acne,{},1
 rosa canina oil,Rosa Canina Oil,Emollient / antioxidant oil,Emollient / antioxidant oil,,,,fungal_acne,{},0
 rosa canina seed oil,Rosa Canina Seed Oil,Skin Conditioning - Emollient,Emollient / antioxidant oil,,96971,1.0,fungal_acne,{},1
@@ -1968,7 +1968,7 @@ soybean oil,Soybean Oil,Emollient/occlusive,Emollient/occlusive,,,3.0,comedogeni
 soyethyl morpholinium ethosulfate,Soyethyl Morpholinium Ethosulfate,Antistatic,,,99997,,,{},1
 spearmint essential oil,Spearmint Essential Oil,Fragrance/aromatic agent,Fragrance/aromatic agent,,,,essential_oils; fragrance; fungal_acne,{},0
 sphingomonas ferment extract,Sphingomonas Ferment Extract,Skin Conditioning,Hydrating/conditioning agent,,58450,,fungal_acne,{},0
-squalane,Squalane,"Hair Conditioning, Refatting, Skin Conditioning, Skin Conditioning - Emollient",Emollient / occlusive moisturizer,,38226,1.0,,"{""dryness"": 0.5}",32
+squalane,Squalane,"Hair Conditioning, Refatting, Skin Conditioning, Skin Conditioning - Emollient",Emollient / occlusive moisturizer,,38226,1.0,,"{""dryness"": 0.5}",36
 squalene,Squalene,"Hair Conditioning, Skin Conditioning - Emollient, Solvent",,II/419,78861,,,{},3
 stearate,Stearate,Emulsifier/emollient,Emulsifier/emollient,,,,fungal_acne,{},0
 steareth-2,Steareth-2,"Surfactant - Cleansing, Surfactant - Emulsifying",,,78990,,,{},1
@@ -2046,7 +2046,7 @@ VI/27a (nano)",38617,1.0,,"{""sun"": 1.0}",55
 titanium dioxide & isocetyl stearoyl stearate,Titanium Dioxide & Isocetyl Stearoyl Stearate,UV filter / pigment & emollient blend,UV filter / pigment & emollient blend,,,,fungal_acne,{},0
 tocopherol,Tocopherol,"Antioxidant, Fragrance, Skin Conditioning - Miscellaneous, Skin Conditioning - Occlusive",,,80273,,,{},75
 tocophersolan,Tocophersolan,Antioxidant,,,38626,,,{},1
-tocopheryl acetate,Tocopheryl Acetate,"Antioxidant, Skin Conditioning",,,38627,,,{},75
+tocopheryl acetate,Tocopheryl Acetate,"Antioxidant, Skin Conditioning",,,38627,,,{},78
 tocotrienols,Tocotrienols,"Oral Care, Skin Conditioning, Uv Absorber",,,59779,,,{},4
 tranexamic acid,Tranexamic Acid,"Astringent, Skin Conditioning",,,80291,,,"{""dark_spots"": 1.0}",13
 trehalose,Trehalose,"Humectant, Moisturising",,,80292,,,"{""dryness"": 0.5}",16
@@ -2062,7 +2062,7 @@ triethoxycaprylylsilane,Triethoxycaprylylsilane,Binding,,,59822,,silicones,{},6
 triethyl citrate,Triethyl Citrate,"Fragrance, Perfuming, Plasticiser, Solvent, Viscosity Controlling",,,80375,,,{},1
 triethylene glycol,Triethylene Glycol,"Fragrance, Perfuming, Viscosity Controlling",,,80352,,,{},2
 trigonella foenum graecum seed oil,Trigonella Foenum-Graecum Seed Oil,Emollient / conditioning oil,Emollient / conditioning oil,,,,fungal_acne,{},0
-triheptanoin,Triheptanoin,"Skin Conditioning - Occlusive, Viscosity Controlling",,,80359,,,{},5
+triheptanoin,Triheptanoin,"Skin Conditioning - Occlusive, Viscosity Controlling",,,80359,,,{},8
 trihydroxystearin,Trihydroxystearin,"Skin Conditioning, Viscosity Controlling",,,38718,,,{},1
 triisostearin,Triisostearin,"Skin Conditioning, Viscosity Controlling",,,38725,,,{},1
 triisostearoyl polyglyceryl 3 dimer dilinoleate,Triisostearoyl Polyglyceryl-3 Dimer Dilinoleate,Emollient/skin-conditioning agent,Emollient/skin-conditioning agent,,,,fungal_acne,{},0
@@ -2086,7 +2086,7 @@ triticum vulgare (wheatgerm) oil,Triticum Vulgare (Wheatgerm) Oil,Emollient / an
 triticum vulgare germ oil,Triticum Vulgare Germ Oil,"Humectant, Skin Conditioning, Skin Conditioning - Emollient",Emollient / antioxidant,,80430,,fungal_acne,{},0
 triticum vulgare germ oil wheat germ oil,Triticum Vulgare Germ Oil/Wheat Germ Oil,Emollient / antioxidant,Emollient / antioxidant,,,,fungal_acne,{},0
 tyrosine,Tyrosine,"Antistatic, Fragrance, Hair Conditioning, Skin Conditioning",,,38806,,,{},8
-ubiquinone,Ubiquinone,"Antioxidant, Skin Conditioning",,,38807,,,{},2
+ubiquinone,Ubiquinone,"Antioxidant, Skin Conditioning",,,38807,,,{},4
 ulva lactuca powder,Ulva Lactuca Powder,"Absorbent, Binding, Viscosity Controlling",,,59939,,,{},1
 undecane,Undecane,"Skin Conditioning, Skin Conditioning - Emollient",,,85415,,,{},7
 undecylenoyl glycine,Undecylenoyl Glycine,"Anti-Seborrheic, Anti-Sebum, Antimicrobial, Deodorant, Hair Conditioning, Surfactant - Cleansing",,,59984,,,{},2

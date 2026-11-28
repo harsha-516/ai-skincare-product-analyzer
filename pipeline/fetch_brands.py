@@ -23,6 +23,7 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import urllib.robotparser
 from datetime import date
@@ -57,16 +58,32 @@ BRANDS = {
 }
 
 
+class MovedStore(Exception):
+    """The store redirected to a different domain (the brand's shop moved or was merged)."""
+
+
+def same_store(url: str, final: str) -> bool:
+    host = lambda u: urllib.parse.urlsplit(u).hostname.removeprefix("www.")  # noqa: E731
+    return host(url) == host(final)
+
+
 def get(url: str, timeout: int = 30, retries: int = 4) -> tuple[int, bytes]:
-    """GET with backoff: a 429 (rate limited) or 5xx waits as the store asks, then retries."""
+    """GET with backoff: a 429 (rate limited) or 5xx waits as the store asks, then retries.
+
+    Raises MovedStore if the request ends on another domain, so another shop's catalogue is
+    never saved under this brand."""
     for attempt in range(retries + 1):
         req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Encoding": "gzip"})
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
+                if not same_store(url, r.geturl()):
+                    raise MovedStore(r.geturl())
                 body = r.read()
                 if r.headers.get("Content-Encoding") == "gzip":
                     body = gzip.decompress(body)
                 return r.status, body
+        except MovedStore:
+            raise
         except urllib.error.HTTPError as e:
             if e.code == 429 or e.code >= 500:
                 wait = e.headers.get("Retry-After")
@@ -129,8 +146,18 @@ def main():
         if args.only and domain not in args.only:
             continue
         print(f"{brand} ({domain})")
-        rp = robots_for(domain)
-        products = fetch_feed(domain, rp)
+        try:
+            rp = robots_for(domain)
+            products = fetch_feed(domain, rp)
+        except MovedStore as moved:
+            # Retire the old catalogue so the site stops listing dead products and links.
+            old = OUT / f"{domain}.json.gz"
+            if old.exists():
+                (OUT / "_retired").mkdir(exist_ok=True)
+                old.replace(OUT / "_retired" / old.name)
+            print(f"  store moved to {moved}; old catalogue retired, brand dropped")
+            summary[brand] = {"domain": domain, "products": 0, "moved_to": str(moved)}
+            continue
         if not products:
             print("  no public feed")
             summary[brand] = {"domain": domain, "products": 0}
