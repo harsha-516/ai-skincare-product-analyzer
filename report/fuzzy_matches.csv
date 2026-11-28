@@ -1,27 +1,93 @@
 token,matched_key,score,count
-bees wax,beeswax,93.3,1
+bees wax,beeswax,93.3,2
+tyrosin,tyrosine,93.3,2
+glyceryl streate citrate,glyceryl stearate citrate,93.9,1
+c.i 26100,ci 26100,94.1,1
+capryl glucoside,caprylyl glucoside,94.1,2
+ethylexyglycerin,ethylhexylglycerin,94.1,1
+ethylhexylgylcerin,ethylhexylglycerin,94.4,1
+cholestrol,cholesterol,95.2,1
+sodium acrylates cross-polymer 2,sodium acrylates crosspolymer-2,95.2,1
+c12 -c15 alkyl benzoate,c12-15 alkyl benzoate,95.5,1
+coco caprylate/caprate,coco caprylate caprate,95.5,5
+hydroxy ethyl cellulose,hydroxyethylcellulose,95.5,1
+3-o ethyl ascorbic acid,3-o-ethyl ascorbic acid,95.7,2
+tocotrienol,tocotrienols,95.7,4
 ceramide 6ii,ceramide 6 ii,96.0,2
-di sodium edta,disodium edta,96.3,1
+dimethysilanolhyaluronate,dimethylsilanol hyaluronate,96.2,1
+dipotassium glycyrrhizinate,dipotassium glycyrrhizate,96.2,1
+peg/ ppg-18/ 18 dimethicone,peg/ppg-18/18 dimethicone,96.2,1
+c15-c19 alkane,c15-19 alkane,96.3,1
+cocoglucoside,coco-glucoside,96.3,2
+di sodium edta,disodium edta,96.3,4
+polysorbate20,polysorbate 20,96.3,1
+caprilic capric triglyceride,caprylic capric triglyceride,96.4,1
 polyacrylate cross polymer -6,polyacrylate crosspolymer-6,96.4,1
 polyglycerine-3,polyglycerin-3,96.6,1
 butyl methoxy dibenzoyl methane,butyl methoxydibenzoylmethane,96.7,1
+hydroxyl propyl methylcellulose,hydroxypropyl methylcellulose,96.7,1
+oxo-thiazolidine,oxothiazolidine,96.8,1
+methypropanediol,methylpropanediol,97.0,1
+4-butyl resorcinol,4-butylresorcinol,97.1,1
+ethyhexylglycerin,ethylhexylglycerin,97.1,1
+ethylhexylgycerin,ethylhexylglycerin,97.1,1
+ethylhexyllycerin,ethylhexylglycerin,97.1,1
+methyl propanediol,methylpropanediol,97.1,1
 cetearyl alcohol and polysorbate 60,cetearyl alcohol (and) polysorbate 60,97.2,1
-ethylhexylglycerine,ethylhexylglycerin,97.3,1
+acrylate copolymer,acrylates copolymer,97.3,1
+aluminium hydroxide,aluminum hydroxide,97.3,1
+calendula officinalis {flower} extract,calendula officinalis flower extract,97.3,2
+ethylhexyl glycerin,ethylhexylglycerin,97.3,3
+ethylhexylglycerine,ethylhexylglycerin,97.3,2
 potassium asparate,potassium aspartate,97.3,1
+aminomethylpropanol,aminomethyl propanol,97.4,1
+diisostearyl maleate,diisostearyl malate,97.4,3
+ethyl hexyl triazone,ethylhexyl triazone,97.4,1
+hydroxy-acetophenone,hydroxyacetophenone,97.4,2
+microcrystaline wax,microcrystalline wax,97.4,1
 c12-15 alkyl benzoat,c12-15 alkyl benzoate,97.6,1
 dimethicone vinyl dimethicone crosspolymer,dimethicone/vinyl dimethicone crosspolymer,97.6,1
+4-t-butyl-cyclohexanol,4-t-butylcyclohexanol,97.7,1
 amp/hema crosspolymer,amps/hema crosspolymer,97.7,1
+c12-c15 alkyl benzoate,c12-15 alkyl benzoate,97.7,6
+capryl-hydroxamic acid,caprylhydroxamic acid,97.7,1
 fructooligosaccarides,fructooligosaccharides,97.7,1
+glycerl mono stearate,glyceryl mono stearate,97.7,1
 glyceryl mono sterate,glyceryl mono stearate,97.7,1
-hydroxyethyl cellulose,hydroxyethylcellulose,97.7,1
+hydroxyethyl cellulose,hydroxyethylcellulose,97.7,5
 aluminium chlorohydrate,aluminum chlorohydrate,97.8,1
-bis ethylhexyloxyphenol methoxyphenyl triazine,bis-ethylhexyloxyphenol methoxyphenyl triazine,97.8,1
+bis ethylhexyloxyphenol methoxyphenyl triazine,bis-ethylhexyloxyphenol methoxyphenyl triazine,97.8,5
 acrylates / steareth-20 methacrylate crosspolymer,acrylates/steareth-20 methacrylate crosspolymer,97.9,1
+polyhydroxy stearic acid,polyhydroxystearic acid,97.9,2
 shea butter ethyl ester,shea butter ethyl esters,97.9,1
 brassica campestris / aleurites fordi oil copolymer,brassica campestris aleurites fordi oil copolymer,98.0,1
 dimethicone cross polymer,dimethicone crosspolymer,98.0,1
+glyceryl sterate citrate,glyceryl stearate citrate,98.0,1
+hydrolyzedhyaluronic acid,hydrolyzed hyaluronic acid,98.0,1
 olea europaealeaf extract,olea europaea leaf extract,98.0,1
 sodium acrylate copolymer,sodium acrylates copolymer,98.0,2
+tetrahexyl decyl ascorbate,tetrahexyldecyl ascorbate,98.0,1
 ascorbyl tetra isopalmitate,ascorbyl tetraisopalmitate,98.1,1
-aluminium starch octenylsuccinate,aluminum starch octenylsuccinate,98.5,1
+dimethysilanol hyaluronate,dimethylsilanol hyaluronate,98.1,1
+pentaerythrityl tetra di-t-butyl hydroxyhydrocinnamate,pentaerythrityl tetra-di-t-butyl hydroxyhydrocinnamate,98.1,1
+caprylic/ capric triglyceride,caprylic capric triglyceride,98.2,1
+caprylic/capric triglycerides,caprylic/capric triglyceride,98.2,1
+methyl glucose sesquisterate,methyl glucose sesquistearate,98.2,1
+olive oil glycereth-8 ester,olive oil glycereth-8 esters,98.2,1
+polyacrylate cross polymer-6,polyacrylate crosspolymer-6,98.2,1
+butyl methoxy dibenzoylmethane,butyl methoxydibenzoylmethane,98.3,1
+curcuma longa rhizomes extract,curcuma longa rhizome extract,98.3,1
+hydroxy-methoxyphenyl decanone,hydroxymethoxyphenyl decanone,98.3,1
+polyglyceryl-4 diisostearate/ polyhydroxystearate/ sebacate,polyglyceryl-4 diisostearate/polyhydroxystearate/sebacate,98.3,1
+sodium lauroyl oat amino acid,sodium lauroyl oat amino acids,98.3,1
+aphanizomenon flos-aquae extract,aphanizomenon flosaquae extract,98.4,1
+sodium hyaluronate cross polymer,sodium hyaluronate crosspolymer,98.4,2
+aluminium starch octenylsuccinate,aluminum starch octenylsuccinate,98.5,2
 phellodendronamurense bark extract,phellodendron amurense bark extract,98.6,1
+sodium polyacryloyldi-methyl taurate,sodium polyacryloyldimethyl taurate,98.6,1
+ascorbyl propyl hydrolyzed hyaluronate,ascorbylpropyl hydrolyzed hyaluronate,98.7,1
+peg-150 penta-erythrityl tetrastearate,peg-150 pentaerythrityl tetrastearate,98.7,1
+acrylates/ c10-30 alkyl acrylate crosspolymer,acrylates/c10-30 alkyl acrylate crosspolymer,98.9,1
+methylene bis-benzotriazolyl tetra methylbutylphenol,methylene bis-benzotriazolyl tetramethylbutylphenol,99.0,2
+sodium acrylate/sodium acryloyldi methyl taurate copolymer,sodium acrylate/sodium acryloyldimethyl taurate copolymer,99.1,1
+hydroxyethyl acrylate/sodium acryloyl-dimethyl taurate copolymer,hydroxyethyl acrylate/sodium acryloyldimethyl taurate copolymer,99.2,1

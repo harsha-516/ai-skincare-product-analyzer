@@ -187,10 +187,14 @@ Fill in each brand the first time you open one of its products. Keep each note s
 - Read the element's `innerText` with JS (full text, not truncated). Collapse double spaces.
 
 ### 6.4 Pilgrim (discoverpilgrim.com)
-_to fill_
+- robots.txt: `Allow: /products/` for all agents.
+- Product page tabs: Details / Benefits / Reviews / Ingredients / FAQs. The "Ingredients" tab shows "Key Ingredients" marketing cards only. The "Details" tab shows description and "How to use" only.
+- Checked 3 products (niacinamide zinc PCA, niacinamide acne marks, vitamin C daily brightness): no full INCI list found on the page (no "Aqua," / "Water," list text). Log each with not_found, note "key ingredients only" after checking the page.
 
 ### 6.5 Hyphen (letshyphen.com)
-_to fill_
+- robots.txt: `Allow: /products/`.
+- Product page has a `FULL INGREDIENT LIST` (or `FULL INGREDIENTS LIST:`) button. The list is in the DOM even when collapsed. Read it with JS: find the smallest element whose text starts with `Aqua`/`Water`/`INGREDIENTS:`/`Ingredients:` and has 4+ commas. Strip the label and the trailing "Contains Natural Ingredients..." note.
+- Some product pages (e.g. some sunscreens) show only key ingredients; log not_found if no list is found. Some pages 404 (log page_error).
 
 ### 6.6 mCaffeine (mcaffeine.com)
 _to fill_

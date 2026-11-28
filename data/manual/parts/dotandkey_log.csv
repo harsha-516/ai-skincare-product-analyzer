@@ -1,0 +1,27 @@
+url,brand,status,note,checked_on
+https://dotandkey.com/products/barrier-repair-serum,Dot & Key,found,list in DOM under See Full Ingredients; initially misread as not_found,2026-11-28
+https://dotandkey.com/products/0-2-retinol-complex-face-serum,Dot & Key,found,,2026-11-28
+https://dotandkey.com/products/10-niacinamide-strawberry-brightening-face-serum,Dot & Key,found,,2026-11-28
+https://dotandkey.com/products/barrier-repair-intense-moisturizer,Dot & Key,found,,2026-11-28
+https://dotandkey.com/products/dragon-fruit-bounce-jelly-moisturizer,Dot & Key,found,,2026-11-28
+https://dotandkey.com/products/strawberry-moisturizer,Dot & Key,found,,2026-11-28
+https://dotandkey.com/products/watermelon-moisturizer-icy-gel,Dot & Key,found,list ends at Fragrance*; IFRA footnote dropped,2026-11-28
+https://dotandkey.com/products/cica-calming-mattifying-sunscreen-spf-50-pa,Dot & Key,found,,2026-11-28
+https://dotandkey.com/products/dot-key-dragon-fruit-bounce-sunscreen-in-vivo-tested-spf-50-pa-50g,Dot & Key,found,,2026-11-28
+https://dotandkey.com/products/mango-detan-gel-sunscreen-spf-50,Dot & Key,found,,2026-11-28
+https://dotandkey.com/products/strawberry-dew-sunscreen-mist-spf-50,Dot & Key,found,,2026-11-28
+https://dotandkey.com/products/strawberry-sunstick,Dot & Key,found,"list sits after See Full Ingredients, no leading label",2026-11-28
+https://dotandkey.com/products/vitamin-c-e-mineral-sunscreen,Dot & Key,found,,2026-11-28
+https://dotandkey.com/products/mango-face-wash,Dot & Key,found,,2026-11-28
+https://dotandkey.com/products/strawberry-bright-niacinamide-gel-face-wash,Dot & Key,found,,2026-11-28
+https://dotandkey.com/products/strawberry-micellar-facewash,Dot & Key,found,,2026-11-28
+https://dotandkey.com/products/hydrating-lip-balm,Dot & Key,not_found,"several lists, one per shade (Strawberry Red, Cocoa Nude...); unclear which",2026-11-28
+https://dotandkey.com/products/spf-50-barrier-repair-lip-balm,Dot & Key,not_found,three full lists on page (one per shade); unclear which,2026-11-28
+https://dotandkey.com/products/lip-plumping-sleeping-mask,Dot & Key,found,"oil-based list, no water first; single list",2026-11-28
+https://dotandkey.com/products/meltie-lipbalm,Dot & Key,found,,2026-11-28
+https://dotandkey.com/products/plushie-jelly-lip-balm,Dot & Key,found,,2026-11-28
+https://dotandkey.com/products/spf-30-vitamin-c-e-lip-balm,Dot & Key,not_found,several shade lists on page (e.g. Cherry Pop); unclear which,2026-11-28
+https://dotandkey.com/products/watermelon-cool-icy-plunge-clay-mask,Dot & Key,found,,2026-11-28
+https://dotandkey.com/products/blueberry-hydrate-barrier-repair-milky-toner-essence,Dot & Key,found,,2026-11-28
+https://dotandkey.com/products/rice-water-probiotics-hydrating-toner-alcohol-free-new,Dot & Key,found,,2026-11-28
+https://dotandkey.com/products/cica-calming-skin-clarifying-toner,Dot & Key,found,,2026-11-28

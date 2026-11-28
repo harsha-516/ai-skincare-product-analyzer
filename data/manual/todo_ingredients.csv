@@ -1,228 +1,62 @@
 url,brand,name,category,current_completeness
-https://beminimalist.co/products/alpha-arbutin-2,Minimalist,Alpha Arbutin 2% Face Serum,Serum,actives
-https://beminimalist.co/products/copper_peptide_pdrn_1-25_face_serum,Minimalist,Copper Peptide + PDRN 1.25% Face Serum,Serum,actives
-https://beminimalist.co/products/2-hyaluronic-acid,Minimalist,Hyaluronic + PGA 2% Face Serum,Serum,actives
-https://beminimalist.co/products/multi-repair-actives-15-face-serum,Minimalist,Multi Repair Actives 15% Face Serum,Serum,missing
-https://beminimalist.co/products/multi-peptide-serum-7-matrixyl-3000-3-bio-placenta,Minimalist,Multi-Peptides 10% Face Serum,Serum,actives
-https://beminimalist.co/products/niacinamide-10-with-matmarine,Minimalist,Niacinamide 10% Face Serum,Serum,actives
-https://beminimalist.co/products/niacinamide-5-face-serum-10ml,Minimalist,Niacinamide 5% Face Serum 10ml,Serum,actives
 https://beminimalist.co/products/retinal-0-1-face-serum,Minimalist,Retinal 0.1% Face Serum,Serum,actives
 https://beminimalist.co/products/retinol-0-3-q10,Minimalist,Retinol 0.3% Face Serum,Serum,actives
 https://beminimalist.co/products/retinol-0-6,Minimalist,Retinol 0.6% Face Serum,Serum,actives
-https://beminimalist.co/products/salicylic-acid-2,Minimalist,Salicylic Acid 2% Face Serum,Serum,actives
-https://beminimalist.co/products/tranexamic-3-hpa,Minimalist,Tranexamic 3% Face Serum,Serum,actives
-https://beminimalist.co/products/vitamin-c-e-ferulic-16,Minimalist,Vitamin C + E + Ferulic 16% Face Serum,Serum,actives
-https://beminimalist.co/products/vitamin-c-ethyl-ascorbic-acid-10-acetyl-glucosamine-1,Minimalist,Vitamin C 10% Face Serum,Serum,actives
-https://beminimalist.co/products/vitamin-b12-repair-complex-5-5-face-moisturizer,Minimalist,B12 + Repair Complex 5.5% Face Moisturizer,Moisturiser,actives
-https://beminimalist.co/products/ceramides-0-3-madecassoside,Minimalist,Ceramides 0.3% + Madecassoside Moisturizer,Moisturiser,actives
-https://beminimalist.co/products/retinoid-2,Minimalist,Granactive Retinoid 2% Face Cream,Moisturiser,missing
-https://beminimalist.co/products/marula-05-moisturizer,Minimalist,Marula Oil 5% Face Moisturizer,Moisturiser,missing
-https://beminimalist.co/products/vitamin-b5-10-moisturizer,Minimalist,Vitamin B5 10% Moisturizer,Moisturiser,actives
-https://beminimalist.co/products/light-fluid-spf-50-sunscreen,Minimalist,Light Fluid SPF 50 Sunscreen,Sunscreen,missing
-https://beminimalist.co/products/multi-vitamin-spf-50,Minimalist,SPF 50 Sunscreen,Sunscreen,missing
-https://beminimalist.co/products/spf-60-silymarin,Minimalist,SPF 60 Sunscreen,Sunscreen,missing
-https://beminimalist.co/products/alpha-lipoic-glycolic-07-cleanser,Minimalist,Alpha Lipoic + Glycolic 7% Cleanser,Cleanser,actives
-https://beminimalist.co/products/aquaporin-booster-05-cleanser,Minimalist,Aquaporin Booster 5% Cleanser,Cleanser,missing
-https://beminimalist.co/products/oat-extract-06-gentle-cleanser,Minimalist,B12 + Oat Extract 6.5% Gentle Cleanser,Cleanser,missing
-https://beminimalist.co/products/marula-oil-05-cleansing-oil,Minimalist,Marula Oil 05% Cleansing Oil,Cleanser,missing
-https://beminimalist.co/products/salicylic-lha-2-cleanser,Minimalist,Salicylic Acid + LHA 2% Cleanser,Cleanser,actives
-https://beminimalist.co/products/aha-bha-10,Minimalist,AHA BHA 10% Face Exfoliator,Exfoliator,missing
-https://beminimalist.co/products/aha-25-pha-5-bha-2,Minimalist,AHA PHA BHA 32% Face Peel,Exfoliator,missing
-https://beminimalist.co/products/glycolic-acid-08-exfoliating-liquid-toner,Minimalist,Glycolic Acid 8% Exfoliating Liquid,Exfoliator,actives
-https://beminimalist.co/products/vitamin-k-retinal-01-eye-cream,Minimalist,Vitamin K + Retinal 1% Eye Cream,Eye care,actives
 https://beminimalist.co/products/squalane-100,Minimalist,Squalane 100% Face Oil,Face oil,actives
-https://beminimalist.co/products/l-ascorbic-acid-08-lip-treatment-balm,Minimalist,L-Ascorbic Acid 8% Lip Treatment Balm,Lip care,actives
-https://beminimalist.co/products/lip-balm-spf-30,Minimalist,Lip Balm SPF 30,Lip care,missing
-https://beminimalist.co/products/pha-3-biotic-toner,Minimalist,Polyhydroxy Acid (PHA) 3% Face Toner,Toner,missing
-https://beminimalist.co/products/vitamin-b12-nmf-03-face-toner,Minimalist,Vitamin B12 + NMF 03% Face Toner,Toner,actives
-https://thedermaco.com/products/retinol-serum,The Derma Co,0.1% Retinol Serum - 30ml,Serum,actives
-https://thedermaco.com/products/0-3-retinol-serum,The Derma Co,0.3% Retinol Serum - 30ml,Serum,actives
-https://thedermaco.com/products/1-kojic-arbutin-night-repair-face-serum-gel-50g,The Derma Co,1% Kojic + Arbutin Night Repair Face Serum-Gel - 50g,Serum,actives
-https://thedermaco.com/products/10-cica-glow-face-serum-with-tranexamic-acid-kojic-acid-30ml,The Derma Co,10% Cica-Glow Face Serum with Tranexamic Acid & Kojic Acid - 30ml,Serum,actives
-https://thedermaco.com/products/10-niacinamide-face-serum-50ml,The Derma Co,10% Niacinamide Face Serum with 2% Zinc PCA - 50ml,Serum,actives
 https://thedermaco.com/products/10-niacinamide-serum-free-1,The Derma Co,10% Niacinamide Serum - 8ml,Serum,actives
 https://thedermaco.com/products/10-vitamin-c-face-serum-8ml,The Derma Co,10% Vitamin C Face Serum - 8ml,Serum,actives
-https://thedermaco.com/products/10-vitamin-c-face-serum-with-niacinamide-hyaluronic-acid-for-skin-radiance-30ml,The Derma Co,10% Vitamin C Face Serum with 5% Niacinamide & Hyaluronic Acid - 30ml,Serum,actives
-https://thedermaco.com/products/15-vitamin-c-face-serum-30ml,The Derma Co,15% Vitamin C Face Serum - 30ml,Serum,actives
-https://thedermaco.com/products/2-alpha-arbutin-face-serum,The Derma Co,2% Alpha Arbutin Face Serum - 30ml,Serum,actives
-https://thedermaco.com/products/2-glutathione-face-serum-with-glutathione-and-tranexamic-acid-30-ml,The Derma Co,2% Glutathione Face Serum With Glutathione and Tranexamic Acid - 30 ml,Serum,actives
 https://thedermaco.com/products/2-kojic-acid-face-serum-with-1-alpha-arbutin-niacinamide-for-dark-spots-and-pigmentation-10-ml,The Derma Co,2% Kojic Acid Face Serum for Dark Spots And Pigmentation - 10 ml,Serum,actives
 https://thedermaco.com/products/2-kojic-acid-face-serum-with-1-alpha-arbutin-niacinamide-8-ml,The Derma Co,2% Kojic Acid Face Serum with 1% Alpha Arbutin & Niacinamide - 8 ml,Serum,actives
-https://thedermaco.com/products/2-salicylic-acid-serum,The Derma Co,2% Salicylic Acid Face Serum for Active Acne - 30ml,Serum,actives
 https://thedermaco.com/products/2-salicylic-acid-serum-8ml-1,The Derma Co,2% Salicylic Acid Serum for Active Acne - 8ml,Serum,actives
-https://thedermaco.com/products/20-percent-vitamin-c-serum,The Derma Co,20% Vitamin C Face Serum - 20ml,Serum,actives
-https://thedermaco.com/products/20000-ppm-kojic-acid-microneedle-serum-shot-for-pigmentation-10-g,The Derma Co,20000 PPM Kojic Acid Microneedle Serum Shot for Pigmentation Correction & Skin Renewal - 10 g,Serum,actives
-https://thedermaco.com/products/3000-ppm-retinol-microneedle-serum-shot-for-skin-renewal-10-g,The Derma Co,"3000 PPM Retinol Microneedle Serum Shot with Squalene, Panthenol & Hyaluronic Acid for Skin Renewal - 10 g",Serum,actives
-https://thedermaco.com/products/5-niacinamide-daily-face-serum-with-alpha-arbutin-multivitamin-30ml,The Derma Co,5% Niacinamide Daily Face Serum with Alpha Arbutin & Multivitamin  - 30ml,Serum,actives
-https://thedermaco.com/products/5-vitamin-c-daily-face-serum-with-ferulic-acid-multivitamin-30ml,The Derma Co,5% Vitamin C Daily Face Serum with Ferulic Acid & Multivitamin - 30ml,Serum,actives
-https://thedermaco.com/products/50000-ppm-vitamin-c-microneedle-serum-shot-refill-pack-10-g,The Derma Co,50000 PPM Vitamin C Microneedle Serum Shot Refill Pack - 10g,Serum,actives
-https://thedermaco.com/products/50000-ppm-vitamin-c-microneedle-serum-shot-10-g,The Derma Co,"50000 PPM Vitamin C Microneedle Serum Shot with Glutathione, Panthenol & Hyaluronic Acid for Bright & Revitalized Skin - 10 g",Serum,actives
-https://thedermaco.com/products/c-cinamide-radiance-serum-with-10-vitamin-c-5-niacinamide-30ml,The Derma Co,C-Cinamide Radiance Serum With 10% Vitamin C & 5% Niacinamide - 30ml,Serum,actives
-https://thedermaco.com/products/nia-zelaic-oil-control-face-serum-30-ml,The Derma Co,Nia-Zelaic Oil Control Face Serum - 30 ml,Serum,actives
-https://thedermaco.com/products/pore-minimizing-face-serum-with-4-niacinamide-5-pha-and-p-refinylr-30-ml,The Derma Co,"Pore Minimizing Face Serum with 4% Niacinamide, 5% PHA and p-REFINYL® - 30 ml",Serum,actives
-https://thedermaco.com/products/sali-cinamide-anti-acne-serum-with-2-salicylic-acid-5-niacinamide-30ml,The Derma Co,Sali-Cinamide Anti-Acne Serum with 2% Salicylic Acid & 5% Niacinamide - 30ml,Serum,actives
-https://thedermaco.com/products/skin-renew-hyperpigmentation-peptide-serum-30ml,The Derma Co,Skin Renew Hyperpigmentation Peptide Serum - 30 ml,Serum,actives
-https://thedermaco.com/products/snail-peptide-96-hydrating-serum-with-snail-mucin-peptide-complex-for-smooth-moisturized-skin-30-ml,The Derma Co,Snail Peptide 96 Hydrating Serum with Snail Mucin & Peptide Complex for Smooth & Moisturized Skin - 30 ml,Serum,actives
-https://thedermaco.com/products/skin-renew-abc-peptide-exfoliator-serum-with-lactic-acid-salicylic-acid-and-peptides-30-ml,The Derma Co,"The Derma Co. X Dr V Skin Renew ABC Peptide Exfoliator Serum with Lactic Acid, Salicylic Acid, and Peptides - 30 ml",Serum,actives
-https://thedermaco.com/products/tran-zelaic-pigmentation-corrector-serum-with-tranexamic-acid-azelaic-acid-30-g,The Derma Co,Tran-Zelaic Pigmentation Corrector Serum with Tranexamic Acid & Azelaic Acid - 30ml,Serum,actives
-https://thedermaco.com/products/1-salicylic-acid-oil-free-moisturizer-for-face-with-oat-extract-50g,The Derma Co,1% Salicylic Acid Oil-Free Moisturizer For Face with Oat Extract  - 50g,Moisturiser,actives
-https://thedermaco.com/products/2-kojic-acid-advanced-face-cream-30g,The Derma Co,2% Kojic Acid Advanced Face Cream - 30g,Moisturiser,actives
-https://thedermaco.com/products/kojic-acid-cream,The Derma Co,2% Kojic Acid Cream - 30g,Moisturiser,actives
-https://thedermaco.com/products/1-hyaluronic-hydrating-bb-cream-with-2-niacinamide-1-hyaluronic-acid-complex-30-g,The Derma Co,2% Niacinamide Hydrating BB Cream with 1% Hyaluronic Acid Complex & Aquaxyl- 30 g |  02 - Nude,Moisturiser,actives
-https://thedermaco.com/products/2-niacinamide-hydrating-bb-cream-with-1-hyaluronic-acid-complex-aquaxyltm-30-g-03-warm-beige,The Derma Co,2% Niacinamide Hydrating BB Cream with 1% Hyaluronic Acid Complex & Aquaxyl™  - 30 g |  03 - Warm Beige,Moisturiser,actives
-https://thedermaco.com/products/2-niacinamide-hydrating-bb-cream-with-1-hyaluronic-acid-complex-aquaxyltm-30-g-01-ivory,The Derma Co,2% Niacinamide Hydrating BB Cream with 1% Hyaluronic Acid Complex & Aquaxyl™- 30 g | 01 - Ivory,Moisturiser,actives
-https://thedermaco.com/products/3-vitamin-e-face-moisturizer,The Derma Co,3% Vitamin E Face Moisturizer With Vitamin E & Lactic Acid - 100g,Moisturiser,actives
-https://thedermaco.com/products/4-ceramide-barrier-repair-moisturizer-with-ceramide-niacinamide-and-oxylance-100-gm,The Derma Co,"4% Ceramide Barrier Repair Moisturizer with Ceramide, Niacinamide, and Oxylance - 100gm",Moisturiser,actives
-https://thedermaco.com/products/4-urea-deep-moisturizing-cream-with-urea-lactic-acid-and-ceramide-complex-100-gm,The Derma Co,"4% Urea Deep Moisturizing Cream with Urea, Lactic Acid, and Ceramide Complex - 100 gm",Moisturiser,actives
-https://thedermaco.com/products/5-cica-glow-daily-face-moisturizer-with-alpha-arbutin-tranexamic-acid-50-g,The Derma Co,5% Cica-Glow Daily Face Moisturizer with Alpha Arbutin & Tranexamic Acid - 50 g,Moisturiser,actives
 https://thedermaco.com/products/5-nia-ceramide-daily-hydrating-moisturizer-10g,The Derma Co,5% Nia-Ceramide Daily Hydrating Moisturizer - 10g,Moisturiser,actives
-https://thedermaco.com/products/5-nia-ceramide-daily-hydrating-moisturizer-100g,The Derma Co,5% Nia-Ceramide Daily Hydrating Moisturizer with 5% Niacinamide & 2% Ceramide - 100g,Moisturiser,actives
-https://thedermaco.com/products/5-nia-ceramide-deep-moisturizing-cream-100g,The Derma Co,5% Nia-Ceramide Deep Moisturizing Cream with 5% Niacinamide & 1% Ceramide - 100g,Moisturiser,actives
-https://thedermaco.com/products/5-nia-ceramide-intense-moisturizing-cream-100g,The Derma Co,5% Nia-Ceramide Intense Moisturizing Cream - 100g,Moisturiser,actives
-https://thedermaco.com/products/5-nia-ceramide-mattifying-moisturizer-100g,The Derma Co,5% Nia-Ceramide Mattifying Moisturizer with 5% Niacinamide & 2% Ceramide - 100g,Moisturiser,actives
-https://thedermaco.com/products/5-propylene-oil-free-moisturizer-with-propylene-glycol-hyaluronic-acid-100-g,The Derma Co,5% Propylene Oil-Free Moisturizer with Propylene Glycol & Hyaluronic Acid  - 100 g,Moisturiser,actives
-https://thedermaco.com/products/5-vitamin-c-oil-free-daily-face-moisturizer-for-skin-radiance-100g,The Derma Co,5% Vitamin C Oil-Free Daily Face Moisturizer for Skin Radiance - 100g,Moisturiser,actives
-https://thedermaco.com/products/ceramide-ha-intense-moisturizer,The Derma Co,Ceramide + HA Intense Daily Face Moisturizer 50gm,Moisturiser,actives
 https://thedermaco.com/products/ceramide-ha-intense-moisturizer-1,The Derma Co,Ceramide + HA Intense Moisturizer,Moisturiser,actives
-https://thedermaco.com/products/oil-free-daily-face-moisturizer-with-hyaluronic-acid-ceramides-multivitamins-for-non-greasy-hydrated-skin-100g,The Derma Co,"Oil-Free Daily Face Moisturizer With Hyaluronic Acid, Ceramides & Multivitamins for Non-Greasy & Hydrated Skin - 100g",Moisturiser,actives
-https://thedermaco.com/products/pore-minimizing-daily-face-moisturizer-with-3-niacinamide-3-pha-and-p-refinylr-50-g,The Derma Co,Pore Minimizing Daily Face Moisturizer with 3% Niacinamide 3% PHA and p-REFINYL®  - 50 g,Moisturiser,actives
-https://thedermaco.com/products/snail-peptide-96-advanced-moisturizing-cream-100g,The Derma Co,Snail Peptide 96 Advanced Moisturizing Cream for Soft & Healthy Skin - 100g,Moisturiser,actives
 https://thedermaco.com/products/tdc-5-nia-ceramide-daily-hydrating-moisturizer-50g,The Derma Co,TDC 5% Nia-Ceramide Daily Hydrating Moisturizer 50g,Moisturiser,actives
 https://thedermaco.com/products/tdc-5-nia-ceramide-mattifying-moisturizer-50g,The Derma Co,TDC 5% Nia-Ceramide Mattifying Moisturizer 50g,Moisturiser,actives
-https://thedermaco.com/products/skin-renew-barrier-repair-peptide-moisturizer-with-peptide-vitamin-c-50-ml,The Derma Co,The Derma Co. X Dr V Skin Renew Barrier Repair Peptide Moisturizer with Peptide & Vitamin C - 50g,Moisturiser,actives
-https://thedermaco.com/products/skin-renew-peptide-retinol-serum-cream-with-peptide-retinol-30-ml,The Derma Co,The Derma Co. X Dr V Skin Renew Peptide Retinol Serum-Cream with Peptide & Retinol - 30 ml,Moisturiser,actives
-https://thedermaco.com/products/1-hyaluronic-acid-sunscreen-serum-with-spf-50-niacinamide-30ml,The Derma Co,1% Hyaluronic Acid Sunscreen Serum with SPF 50 & Niacinamide - 30ml,Sunscreen,actives
-https://thedermaco.com/products/vitamin-e-sunscreen-for-long-lasting-effect-50g,The Derma Co,"1% Hyaluronic Long Lasting Sunscreen SPF 50 & PA++++ with Hyaluronic Acid & Vitamin E  for Upto 6-Hour Sun Protection , Dewy Finish for All Skin Types- 50 g",Sunscreen,actives
 https://thedermaco.com/products/1-hyaluronic-long-lasting-sunscreen-spf-50-pa-with-hyaluronic-acid-vitamin-e-for-upto-6-hour-sun-protection-10-g,The Derma Co,"1% Hyaluronic Long Lasting Sunscreen SPF 50 & PA++++, Dewy Finish for All Skin Types - 10 g",Sunscreen,actives
-https://thedermaco.com/products/1-hyaluronic-quick-absorbing-sunscreen-spray-with-hyaluronic-acid-vitamin-e-100-ml,The Derma Co,1% Hyaluronic Quick-Absorbing Sunscreen Spray with Hyaluronic Acid & Vitamin E - 100 ml,Sunscreen,actives
-https://thedermaco.com/products/1-hyaluronic-sunscreen-aqua-gel-with-spf-50-pa-125-g,The Derma Co,"1% Hyaluronic Sunscreen Aqua Gel In Vivo Tested (ISO 24444:2019 Certified, CTRI/2025/02/080287) with SPF 50 & PA++++, Dewy Finish for All Skin Types - 125 g",Sunscreen,actives
-https://thedermaco.com/products/1-hyaluronic-sunscreen-aqua-gel-with-spf-50-pa-80g,The Derma Co,"1% Hyaluronic Sunscreen Aqua Gel In-Vivo Tested (ISO 24444:2019 Certified, CTRI/2025/02/080287), UVA: 39.984 (PA++++) (PPD 39) with SPF 50 & PA++++,Dewy Finish for All Skin Types - 80g",Sunscreen,actives
 https://thedermaco.com/products/1-hyaluronic-sunscreen-aqua-gel-with-spf-50-pa-10g-1,The Derma Co,1% Hyaluronic Sunscreen Aqua Gel with SPF 50 & PA++++ - 10g,Sunscreen,actives
-https://thedermaco.com/products/1-hyaluronic-sunscreen-hydrating-gel-50-g,The Derma Co,"1% Hyaluronic Sunscreen Hydrating Gel In Vivo Tested (ISO 24444:2019 Certified, CTRI/2025/01/079445) with SPF 50 PA++++, Dewy Finish for Dry & Sensitive Skin - 50 g",Sunscreen,actives
 https://thedermaco.com/products/1-hyaluronic-sunscreen-oil-free-gel-10-g-1,The Derma Co,1% Hyaluronic Sunscreen Oil-Free Gel - 10 g,Sunscreen,actives
-https://thedermaco.com/products/1-hyaluronic-sunscreen-oil-free-matte-gel-80-g,The Derma Co,"1% Hyaluronic Sunscreen Oil-Free Matte Gel for Oily & Acne-Prone Skin In Vivo Tested (ISO 24444:2019 Certified, CTRI/2025/02/079913) UVAPF: 44.56 (PA++++) (PPD 44) - 80 g",Sunscreen,actives
-https://thedermaco.com/products/1-hyaluronic-tinted-sunscreen-gel-for-broad-spectrum-protection-50g,The Derma Co,1% Hyaluronic Tinted Sunscreen Gel for Broad Spectrum Protection - 50g,Sunscreen,actives
-https://thedermaco.com/products/1-hyaluronic-tinted-sunscreen-gel-with-spf-60-pa-for-broad-spectrum-protection-30g,The Derma Co,1% Hyaluronic Tinted Sunscreen Gel with SPF 60 & PA++++ for Broad Spectrum Protection - 30g,Sunscreen,actives
-https://thedermaco.com/products/c-cinamide-radiance-sunscreen-aqua-gel-80g,The Derma Co,C-Cinamide Radiance Sunscreen Aqua Gel - 80g,Sunscreen,actives
-https://thedermaco.com/products/c-cinamide-radiance-sunscreen-aqua-gel-with-spf-50-pa-50g,The Derma Co,C-Cinamide Radiance Sunscreen Aqua Gel with SPF 50 & PA++++ - 50g,Sunscreen,actives
-https://thedermaco.com/products/hyaluronic-invisible-sunscreen-gel-with-hyaluronic-acid-vitamin-e-50g,The Derma Co,Hyaluronic Invisible Sunscreen Gel with Hyaluronic Acid & Vitamin E - 50g,Sunscreen,actives
-https://thedermaco.com/products/mattifying-100-mineral-powder-sunscreen-with-spf-50-for-on-the-go-broad-spectrum-protection-4g,The Derma Co,Mattifying 100% Mineral Powder Sunscreen with SPF 50 For On The Go Broad Spectrum Protection - 4g,Sunscreen,missing
-https://thedermaco.com/products/niacinamide-sunscreen-for-open-pores-80g,The Derma Co,Pore Minimizing Sunscreen Gel For Open Pores & UVA/UVB Protection - 80g,Sunscreen,actives
-https://thedermaco.com/products/pore-minimizing-priming-sunscreen-with-spf-50-pa-for-open-pores-uva-uvb-protection-50g,The Derma Co,Pore Minimizing Sunscreen Gel with SPF 50 & PA+++ For Open Pores & UVA/UVB Protection - 50 g,Sunscreen,actives
-https://thedermaco.com/products/ultra-light-zinc-mineral-sunscreen-with-spf-50-for-broad-spectrum-uva-uvb-blue-light-protection-50g,The Derma Co,"Ultra Light Zinc Mineral Sunscreen with SPF 50 For Broad Spectrum, UVA, UVB & Blue Light Protection - 50g",Sunscreen,missing
 https://thedermaco.com/products/ultra-matte-sunscreen-gel-1,The Derma Co,Ultra Matte Sunscreen Gel - 10g,Sunscreen,missing
-https://thedermaco.com/products/ultra-matte-sunscreen-gel,The Derma Co,Ultra Matte Sunscreen Gel for Oily & Acne-Prone Skin - 50g,Sunscreen,missing
 https://thedermaco.com/products/1-kojic-acid-face-wash-with-niacinamide-alpha-arbutin-for-dark-spots-pigmentation-10-ml-1,The Derma Co,1% Kojic Acid Face Wash For Dark Spots & Pigmentation - 10 ml,Cleanser,actives
-https://thedermaco.com/products/1-kojic-acid-face-wash-with-niacinamide-alpha-arbutin-for-dark-spots-pigmentation-100ml,The Derma Co,1% Kojic Acid Face Wash with Niacinamide & Alpha Arbutin For Dark Spots & Pigmentation - 100ml,Cleanser,actives
-https://thedermaco.com/products/1-salicylic-acid-foaming-daily-face-wash-with-salicylic-acid-zinc-pca-pha-100-ml,The Derma Co,"1% Salicylic Acid Foaming Daily Face Wash with Salicylic Acid, Zinc PCA & PHA  - 100 ml",Cleanser,actives
 https://thedermaco.com/products/1-salicylic-acid-gel-face-wash-the-dermaco-30ml,The Derma Co,1% Salicylic Acid Gel Face Wash - 30ml,Cleanser,actives
-https://thedermaco.com/products/1-salicylic-acid-gel-face-wash-the-dermaco-100ml,The Derma Co,1% Salicylic Acid Gel Face Wash with Salicylic Acid & Witch Hazel - 100ml,Cleanser,actives
-https://thedermaco.com/products/2-cica-glow-daily-face-wash-with-tranexamic-acid-licorice-extract-100ml,The Derma Co,2% Cica-Glow Daily Face Wash with Tranexamic Acid & Licorice Extract - 100ml,Cleanser,actives
-https://thedermaco.com/products/2-niacinamide-gentle-skin-cleanser-for-sensitive-dry-normal-skin-250-ml,The Derma Co,"2% Niacinamide Gentle Skin Cleanser for Sensitive, Dry & Normal Skin - 250 ml",Cleanser,actives
-https://thedermaco.com/products/2-niacinamide-oily-skin-cleanser-for-sensitive-oily-combination-skin-250-ml,The Derma Co,"2% Niacinamide Oily Skin Cleanser for Sensitive, Oily &  Combination Skin - 250 ml",Cleanser,actives
 https://thedermaco.com/products/sali-cinamide-anti-acne-face-wash-with-2-salicylic-acid-2-niacinamide-10ml-1,The Derma Co,2% Sali-Cinamide Anti-Acne Face Wash - 10 ml,Cleanser,actives
-https://thedermaco.com/products/2-sali-cinamide-anti-acne-face-wash-with-2-salicylic-acid-2-niacinamide-200ml,The Derma Co,2% Sali-Cinamide Anti-Acne Face Wash with 2% Salicylic Acid & 2% Niacinamide - 200ml,Cleanser,actives
-https://thedermaco.com/products/2-salicylic-acid-gel-daily-face-wash-80ml,The Derma Co,2% Salicylic Acid Gel Daily Face Wash - 80ml,Cleanser,actives
-https://thedermaco.com/products/2-salicylic-acid-gel-face-wash-the-dermaco-100ml,The Derma Co,2% Salicylic Acid Gel Face Wash with Salicylic Acid & Witch Hazel - 100ml,Cleanser,actives
-https://thedermaco.com/products/2-vitamin-c-gel-daily-face-wash-with-vitamin-c-rosehip-orange-peel-extract-for-glowing-skin-80ml,The Derma Co,"2% Vitamin C Gel Daily Face Wash with Vitamin C, Rosehip & Orange Peel Extract for Glowing Skin - 80ml",Cleanser,actives
-https://thedermaco.com/products/benzoyl-peroxide-gel-face-wash-100ml,The Derma Co,2.5% Benzoyl Peroxide Gel Face Wash with Glycerin & Allantoin for Active Acne - 100 ml,Cleanser,actives
-https://thedermaco.com/products/aha-bha-foaming-face-wash,The Derma Co,3% AHA+BHA Foaming Daily Face Wash 100ml,Cleanser,actives
 https://thedermaco.com/products/3-niacinamide-foaming-face-wash,The Derma Co,3% Niacinamide Foaming Face Wash - 100ml,Cleanser,actives
 https://thedermaco.com/products/creamy-cleanser-for-sensitive-skin-1,The Derma Co,Creamy Daily Face Cleanser- 30ml,Cleanser,missing
-https://thedermaco.com/products/nia-ceramide-barrier-repair-face-wash-80ml,The Derma Co,Nia-Ceramide Barrier Repair Face Wash with 2% Niacinamide and 1% Ceramide - 80ml,Cleanser,actives
-https://thedermaco.com/products/oil-free-daily-face-wash-with-hyaluronic-acid-glycolic-acid-multivitamins-for-clear-hydrated-skin-100ml,The Derma Co,"Oil-Free Daily Face Wash With Hyaluronic Acid, Glycolic Acid & Multivitamins for Clear & Hydrated Skin - 100ml",Cleanser,actives
-https://thedermaco.com/products/pore-minimizing-clay-daily-face-wash-with-1-niacinamide-2-pha-100-ml,The Derma Co,Pore Minimizing Clay Daily Face Wash with 1% Niacinamide & 2% PHA - 100 ml,Cleanser,actives
-https://thedermaco.com/products/snail-peptide-96-hydrating-face-wash-with-snail-mucin-peptide-complex-for-deep-hydration-80-ml,The Derma Co,Snail Peptide 96 Hydrating Face Wash with Snail Mucin & Peptide Complex for Deep Hydration - 80 ml,Cleanser,actives
-https://thedermaco.com/products/skin-renew-peptide-anti-pollution-face-wash-with-peptides-niacinamide-100-ml,The Derma Co,The Derma Co. X Dr V Skin Renew Peptide Anti-Pollution Face Wash with Peptides & Niacinamide - 100 ml,Cleanser,actives
-https://thedermaco.com/products/tran-zelaic-pigmentation-corrector-face-wash-with-tranexamic-acid-azelaic-acid-80-g,The Derma Co,Tran-Zelaic Pigmentation Corrector Face Wash with Tranexamic Acid & Azelaic Acid - 80 ml,Cleanser,actives
-https://thedermaco.com/products/15-aha-1-bha-beginner-face-peeling-solution,The Derma Co,15% AHA+1% BHA Beginner Face Peeling Solution - 30ml,Exfoliator,missing
-https://thedermaco.com/products/30-aha-2-bha-peeling-solution,The Derma Co,30% AHA + 2% BHA Peeling Solution - 30ml,Exfoliator,missing
-https://thedermaco.com/products/aha-bha-gel-for-active-acne,The Derma Co,5% AHA BHA Face Gel - 30g,Exfoliator,missing
-https://thedermaco.com/products/5-caffeine-under-eye-serum-for-dark-circles-puffiness,The Derma Co,5% Caffeine Under Eye Serum,Eye care,actives
 https://thedermaco.com/products/snail-peptide-96-under-eye-repair-cream-with-snail-mucin-peptide-complex-for-dark-circles-puffiness-15-g,The Derma Co,Snail Peptide 96 Under Eye Repair Cream with Snail Mucin & Peptide Complex For Dark Circles & Puffiness - 15 g,Eye care,actives
-https://thedermaco.com/products/skin-renew-peptide-under-eye-cream-15-ml,The Derma Co,The Derma Co. X Dr V Skin Renew Peptide Under Eye Cream - 15 ml,Eye care,actives
-https://thedermaco.com/products/1-ceramide-complex-lip-balm-with-ceramides-vitamin-e-for-dry-chapped-lips-4g,The Derma Co,"1% Ceramide Complex Lip Balm with Ceramides & Vitamin E, SPF 30 PA++ for Dry & Chapped Lips - 4g",Lip care,actives
-https://thedermaco.com/products/1-kojic-acid-lip-balm-with-alpha-arbutin-hyaluronic-acid-4g,The Derma Co,1% Kojic Acid Lip Balm With Alpha Arbutin & Hyaluronic Acid - 4.5g,Lip care,actives
 https://thedermaco.com/products/1-kojic-acid-lip-balm-with-alpha-arbutin-hyaluronic-acid-with-s-p-f-50-4-5g,The Derma Co,1% Kojic Acid Lip Balm with Alpha Arbutin & Hyaluronic Acid with SPF 50 - 4.5g,Lip care,actives
-https://thedermaco.com/products/1-vitamin-c-brightening-lip-balm-4-5-g,The Derma Co,1% Vitamin C Brightening Lip Balm - 4.5g,Lip care,actives
-https://thedermaco.com/products/1-salicylic-acid-face-serum-sheet-mask-with-salicylic-acid-allantoin-20g,The Derma Co,1% Salicylic Acid Sheet Mask With Salicylic Acid & Allantoin - 20g,Mask,actives
-https://thedermaco.com/products/2-salicylic-acid-mask,The Derma Co,2% Salicylic Acid Mask - 50g,Mask,actives
-https://thedermaco.com/products/2-sali-cinamide-hydrocolloid-acne-patches,The Derma Co,2% Sali-Cinamide Hydrocolloid Acne Patches - 36 Patches,Spot treatment,actives
-https://thedermaco.com/products/benzoyl-peroxide-spot-corrector-10g,The Derma Co,2.5% Benzoyl Peroxide Spot Corrector - 15g,Spot treatment,actives
-https://thedermaco.com/products/3-kojic-acid-dark-spot-corrector-gel-with-azelaic-tranexamic-acid-30g,The Derma Co,3% Kojic Acid Dark Spot Corrector Gel with Azelaic & Tranexamic Acid - 30g,Spot treatment,actives
-https://thedermaco.com/products/2-salicylic-bha-hydrating-toner-150-ml,The Derma Co,2% Salicylic BHA Hydrating Toner - 150ml,Toner,actives
-https://thedermaco.com/products/7-glycolic-acid-hydrating-toner-with-glycolic-acid-hyaluronic-acid-for-gentle-exfoliation-150-ml,The Derma Co,7% Glycolic Acid Hydrating Toner with Glycolic Acid & Hyaluronic Acid For Gentle Exfoliation - 150 ml,Toner,actives
-https://thedermaco.com/products/hypochlorous-anti-acne-hydrating-spray-200ml,The Derma Co,Hypochlorous Anti-Acne Hydrating Spray - 200ml,Toner,missing
-https://thedermaco.com/products/skin-renew-peptide-hydrating-toner-with-peptide-hyaluronic-acid-100-ml,The Derma Co,The Derma Co. X Dr V Skin Renew Peptide Hydrating Toner with Peptide & Hyaluronic Acid - 100 ml,Toner,actives
-https://foxtale.in/products/retinol-anti-ageing-night-serum-v3,Foxtale,0.15% Beginner-friendly Retinol Night Serum,Serum,actives
-https://foxtale.in/products/retinol-anti-ageing-night-serum-m,Foxtale,0.15% Retinol Night Serum,Serum,actives
-https://foxtale.in/products/retinol-and-ferulic-acid-serum,Foxtale,0.3% Retinol + Ferulic Acid Serum,Serum,actives
-https://foxtale.in/products/10-gluta-vit-c-advanced-brightening-serum-pf-v2,Foxtale,10% Vit C-Gluta Advanced Brightening Serum,Serum,missing
 https://foxtale.in/products/10-vit-c-gluta-advanced-brightening-serum-10-ml-glowbit,Foxtale,10% Vitamin C-Glutathione Advanced Brightening Serum 10ml,Serum,actives
 https://foxtale.in/products/12-niacinamide-clarifying-serum-10-ml-glowbit,Foxtale,12% Niacinamide Clarifying Serum 10ml,Serum,actives
-https://foxtale.in/products/niacinamide-brightening-serum-v2,Foxtale,7% Niacinamide Brightening Complex Serum,Serum,actives
-https://foxtale.in/products/aha-bha-exfoliating-serum-glowbit,Foxtale,AHA BHA Exfoliating Serum,Serum,missing
-https://foxtale.in/products/cell-renewal-collagen-pdrn-serum-v2,Foxtale,Collagen-PDRN Serum,Serum,actives
 https://foxtale.in/products/niacinamide-clarifying-serum-1,Foxtale,Niacinamide Clarifying Serum,Serum,actives
 https://foxtale.in/products/the-milky-way-rapid-spot-reduction-drops-glowbit,Foxtale,Rapid Spot Reduction Drops,Serum,missing
 https://foxtale.in/products/retinol-night-serum-10-ml,Foxtale,Retinol Night Serum 10 ml,Serum,actives
 https://foxtale.in/products/retinol-night-serum-2,Foxtale,Retinol Serum 10 ml,Serum,actives
 https://foxtale.in/products/vitamin-c-serum-glowbit,Foxtale,Vitamin C Serum 10 ml,Serum,actives
 https://foxtale.in/products/ceramide-moisturizer-copy,Foxtale,Ceramide Moisturizer,Moisturiser,actives
-https://foxtale.in/products/hydrating-moisturizer-with-ceramide-copy-1,Foxtale,Hydrating Moisturizer with Ceramide,Moisturiser,actives
 https://foxtale.in/products/limited-edition-nourishing-moisturizer-249,Foxtale,Limited Edition Nourishing Moisturizer,Moisturiser,missing
-https://foxtale.in/products/nourishing-moisturizer-with-kokum-butter-v2,Foxtale,Nourishing Ceramide Moisturizer,Moisturiser,actives
 https://foxtale.in/products/nourishing-moisturiser-10-ml-pocketfox,Foxtale,Nourishing Moisturiser 10 ml,Moisturiser,missing
 https://foxtale.in/products/nourishing-moisturizer-50-ml-99-new,Foxtale,Nourishing Moisturizer 50ml,Moisturiser,missing
 https://foxtale.in/products/oil-balancing-moisturizer-15-ml-v3-1,Foxtale,Oil Balancing Moisturizer 15 ml,Moisturiser,missing
-https://foxtale.in/products/oil-balancing-moisturizer-v4,Foxtale,Oil Balancing Moisturizer with Niacinamide & Cica,Moisturiser,actives
-https://foxtale.in/products/oil-free-moisturizer-glowbit,Foxtale,Oil Free Moisturizer,Moisturiser,missing
-https://foxtale.in/products/super-glow-moisturizer-v2,Foxtale,Super Glow Illuminating Moisturizer,Moisturiser,missing
 https://foxtale.in/products/super-glow-moisturizer-50-ml,Foxtale,Super Glow Moisturizer 50ml,Moisturiser,missing
-https://foxtale.in/products/nourishing-moisturizer-with-kokum-butter,Foxtale,Tri-Butter Nourishing Moisturizer,Moisturiser,missing
 https://foxtale.in/products/brightening-moisturizer-100-ml-amazon,Foxtale,Vitamin C & Papaya Enzyme Daily Brightening Moisturizer,Moisturiser,actives
-https://foxtale.in/products/brightening-moisturizer-v2,Foxtale,Vitamin C Brightening Moisturizer For Dark Spots,Moisturiser,actives
-https://foxtale.in/products/spf-50-dewy-finish-sunscreen,Foxtale,Dewy Finish Sunscreen SPF 50 PA ++++ SPF 50 for Dry Skin | In-Vivo Tested,Sunscreen,missing
 https://foxtale.in/products/dewy-sunscreen-copy-2-v3,Foxtale,Dewy Sunscreen 15 ml,Sunscreen,missing
 https://foxtale.in/products/spf-50-glow-sunscreen-copy-4-v3,Foxtale,Glow Sunscreen 12 ml,Sunscreen,missing
 https://foxtale.in/products/glow-sunscreen-50ml,Foxtale,Glow Sunscreen 50ml SPF 50 PA+++,Sunscreen,missing
-https://foxtale.in/products/glow-sunscreen-m-50-g,Foxtale,"Glow sunscreen SPF 50, In-Vivo Tested with PA++++",Sunscreen,missing
-https://foxtale.in/products/50-oil-control-water-gel-sunscreen,Foxtale,Ice-burst Cooling SPF 50 Matte Gel Sunscreen for Oily skin | In-Vivo Tested,Sunscreen,missing
 https://foxtale.in/products/matte-sunscreen-15-ml,Foxtale,Matte Sunscreen 15 ml,Sunscreen,missing
 https://foxtale.in/products/mini-glow-toner-sunscreen-spray,Foxtale,Mini Glow Toner + Sunscreen Spray,Sunscreen,missing
-https://foxtale.in/products/foxtale-cool-shade-oil-control-water-gel-sunscreen-v4,Foxtale,SPF 50 Cooling Gel Sunscreen for Oily & Sensitive Skin | Matte Finish | In-Vivo Tested,Sunscreen,missing
-https://foxtale.in/products/glow-sunscreen-v4,Foxtale,SPF 50 Glow Sunscreen,Sunscreen,missing
-https://foxtale.in/products/spf-50-tinted-fluid-sunscreen-with-niacinamide-249,Foxtale,SPF 50 Tinted Fluid Sunscreen with Niacinamide,Sunscreen,actives
-https://foxtale.in/products/matte-finish-sunscreen-v3,Foxtale,SPF 70 Matte Finish Sunscreen for Oily Skin,Sunscreen,missing
-https://foxtale.in/products/matte-finish-sunscreen,Foxtale,Ultra Matte Sunscreen SPF 50 PA ++++ for Oily Skin,Sunscreen,missing
 https://foxtale.in/products/the-daily-duet-gentle-cleanser-v3,Foxtale,Daily Duet Cleanser 30 ml,Cleanser,missing
 https://foxtale.in/products/foxtale-the-daily-duet-hydrating-cleanser-15-ml-copy,Foxtale,Foxtale The Daily Duet Hydrating Cleanser 15 ml,Cleanser,missing
-https://foxtale.in/products/the-daily-duet-cleanser,Foxtale,Hydrating Face Wash,Cleanser,missing
-https://foxtale.in/products/true-clarity-oil-acne-control-face-wash-v5,Foxtale,Oil & Acne Control Face Wash,Cleanser,missing
 https://foxtale.in/products/oil-and-acne-face-wash-pocketfox,Foxtale,Oil & Acne Face Wash 15ml,Cleanser,missing
 https://foxtale.in/products/daily-glow-face-wash-99,Foxtale,Refreshing Face Wash,Cleanser,missing
-https://foxtale.in/products/super-glow-face-wash-v5,Foxtale,Super Glow De-tan Face Wash,Cleanser,missing
 https://foxtale.in/products/super-glow-face-wash-50-ml,Foxtale,Super Glow Face Wash 50 ml,Cleanser,missing
-https://foxtale.in/products/32-aha-bha-pha-peeling-solution-v2,Foxtale,32% AHA BHA PHA Facial Peel,Exfoliator,missing
-https://foxtale.in/products/32-aha-bha-pha-peeling-solution,Foxtale,32% AHA BHA PHA Peeling Solution,Exfoliator,missing
 https://foxtale.in/products/de-tan-scrub-copy-1,Foxtale,De-Tan Scrub - R,Exfoliator,missing
-https://foxtale.in/products/brightening-under-eye-cream,Foxtale,Brightening Under Eye Cream,Eye care,missing
 https://foxtale.in/products/foxtale-glazed-lips-brightening-lip-balm-pink-glaze,Foxtale,Foxtale Glazed Lips Brightening Lip Balm Pink Glaze,Lip care,missing
 https://foxtale.in/products/lip-oil-pocketfox,Foxtale,Lip Oil,Lip care,missing
 https://foxtale.in/products/lip-sleeping-mask-with-maracuja-oil,Foxtale,Lip Sleeping Mask with Maracuja Oil,Lip care,missing
-https://foxtale.in/products/lip-up-plumping-lip-serum-v3,Foxtale,Lip Up Plumping Lip Balm,Lip care,missing
 https://foxtale.in/products/lip-up-plumping-lip-serum-v2,Foxtale,Lip Up Plumping Lip Balm For Glazed Lips,Lip care,missing
-https://foxtale.in/products/lip-up-plumping-lip-serum-freaky-rouge,Foxtale,Lip Up: Freaky Rouge,Lip care,missing
-https://foxtale.in/products/lip-up-plumping-lip-serum-thirsty-tiramisu,Foxtale,Lip Up: Thirsty Tiramisu,Lip care,missing
 https://foxtale.in/products/plumping-lip-mask-pocketfox,Foxtale,Pout Plumping Lip Mask,Lip care,missing
-https://foxtale.in/products/cherry-collagen-clay-mask-v2,Foxtale,Cherry-Collagen Clay Mask,Mask,actives
 https://foxtale.in/products/the-diva-overnight-glow-mask-99,Foxtale,Overnight Glow Mask,Mask,missing
 https://foxtale.in/products/pore-clarifying-swirl-mask-m,Foxtale,Pore Clarifying Swirl Mask,Mask,missing
 https://foxtale.in/products/skin-radiance-mask-30g,Foxtale,Skin Radiance De-Tan Mask,Mask,missing
 https://foxtale.in/products/skin-radiance-mask-1-v4,Foxtale,Skin Radiance Mask 12g,Mask,missing
-https://foxtale.in/products/acne-spot-corrector-gel,Foxtale,Acne Spot Corrector with Salicylic Acid,Spot treatment,actives
-https://foxtale.in/products/exfoliating-facial-toner,Foxtale,Exfoliating Facial Toner,Toner,missing
-https://foxtale.in/products/multivitamin-glow-toner,Foxtale,Glow Toner + Makeup Setting Spray,Toner,missing
 https://foxtale.in/products/the-dazzler-multivitamin-glow-toner-makeup-setting-spray-99,Foxtale,The Dazzler Multivitamin Glow Toner + Makeup Setting Spray,Toner,missing
 https://discoverpilgrim.com/products/10-niacinamide-face-serum-with-1-zinc-pca,Pilgrim,10% Niacinamide Face Serum With 1% Zinc PCA,Serum,actives
 https://discoverpilgrim.com/products/10-niacinamide-face-serum-for-acne-marks,Pilgrim,10% Niacinamide Face Serum With Kojic Acid & Korean Rice Water,Serum,actives
@@ -314,70 +148,19 @@ https://bareanatomy.com/products/vanilla-lip-jelly,Bare Anatomy,Ceramides + 2% K
 https://bareanatomy.com/products/cherry-lip-balm,Bare Anatomy,Cherry Lip Balm for Chapped Lips | SPF 50 PA++++ | Cherry - 4.5 gm,Lip care,actives
 https://bareanatomy.com/products/natural-lip-balm,Bare Anatomy,Natural Lip Balm for Chapped Lips | SPF 50 PA++++ | Natural - 4.5 gm,Lip care,actives
 https://bareanatomy.com/products/glycolic-acid-face-toner-for-gentle-exfoliation-skin-hydration,Bare Anatomy,7% AHA Exfoliating Toner with Niacinamide & Kombucha - 150 ml,Toner,actives
-https://thedeconstruct.in/products/vitamin-c-and-ferulic-acid-serum,Deconstruct,10% Vitamin C Serum for Glowing Skin with Liposomal Technology | Clinically Tested,Serum,actives
-https://thedeconstruct.in/products/oil-free-hydrating-face-serum,Deconstruct,2% Hyaluronic Acid Serum with 1% Niacinamide | Oil Free Hydrating Face serum,Serum,actives
-https://thedeconstruct.in/products/niacinamide-and-alpha-arbutin-brightening-serum,Deconstruct,Brightening Niacinamide Serum - 10% Niacinamide + 0.3% Alpha Arbutin,Serum,actives
-https://thedeconstruct.in/products/clearing-serum,Deconstruct,Dark Spot Clearing Serum with Liposomal Technology | 5% Niacinamide & 2% Alpha Arbutin | Clinically Tested,Serum,actives
-https://thedeconstruct.in/products/15-vitamin-c-serum-with-liposomal-technology,Deconstruct,Deconstruct Bright + Glow 15% Vitamin C Serum with Liposomal Technology,Serum,actives
-https://thedeconstruct.in/products/exfoliating-aha-bha-pha-serum-with-liposomal-technology,Deconstruct,Exfoliating AHA BHA PHA Serum with Liposomal Technology,Serum,missing
-https://thedeconstruct.in/products/pore-control-serum,Deconstruct,Oil Control Serum with 3% Niacinamide & 2% Salicylic Acid With Liposomal Technology,Serum,actives
-https://thedeconstruct.in/products/retinol-and-peptide-serum,Deconstruct,Retinol & Peptide Serum for Anti-aging - 0.2% Retinol + 1% Peptide,Serum,actives
-https://thedeconstruct.in/products/acne-control-moisturizer,Deconstruct,Acne Control Moisturizer with Ectoin & Ceramides,Moisturiser,actives
 https://thedeconstruct.in/products/ceramide-moisturizer,Deconstruct,Ceramide Barrier Repair Moisturizer – 3% Niacinamide + 0.5% Ceramide Complex,Moisturiser,actives
-https://thedeconstruct.in/products/hyaluronic-acid-squalane-moisturizer,Deconstruct,Hyaluronic Acid & Squalane Moisturizer - 0.2% Hyaluronic acid 1% Squalane,Moisturiser,actives
-https://thedeconstruct.in/products/oil-free-moisturizer-for-oily-skin,Deconstruct,Oil-Free Moisturizer for Oily Skin - 3% NMF Complex + 0.2% Panthenol,Moisturiser,actives
-https://thedeconstruct.in/products/retinol-cream,Deconstruct,Retinol night cream - 0.1% Retinol + 1% Beta-Glucan Complex,Moisturiser,actives
-https://thedeconstruct.in/products/brightening-moisturizer,Deconstruct,Vitamin C Brightening Moisturizer – 2% Vitamin C and 0.5% Tri-Ceramide Complex,Moisturiser,actives
 https://thedeconstruct.in/products/2-in-1-formula-moisturizer-with-spf-50-pa,Deconstruct,2 in 1 Moisturizer & Sunscreen | SPF 50 PA++++,Sunscreen,actives
-https://thedeconstruct.in/products/vitamin-c-sunscreen-30gm,Deconstruct,5% Vitamin C Gel Sunscreen for Oily Skin - SPF 50 PA++++ | In-Vivo Tested 30gm,Sunscreen,actives
-https://thedeconstruct.in/products/fluid-brightening-sunscreen-with-spf50,Deconstruct,Fluid Brightening Sunscreen SPF 50 PA++++ | 5% Niacinamide | In Vivo Tested | All Skin Types,Sunscreen,actives
-https://thedeconstruct.in/products/gel-sunscreen-for-oily-skin-30gm,Deconstruct,Gel Sunscreen for Oily Skin - SPF 50 PA++++(30gm) | In-Vivo Tested,Sunscreen,missing
-https://thedeconstruct.in/products/invisible-water-sunscreen-spf-50-with-encapsulated-uv-filter-technology,Deconstruct,Invisible Cooling Sunscreen SPF 50 PA++++ | In-Vivo Tested,Sunscreen,missing
-https://thedeconstruct.in/products/oat-ceramide-gel-sunscreen,Deconstruct,Oats & Ceramide Gel Sunscreen SPF 50 PA++++ for Sensitive Skin | In-Vivo Tested,Sunscreen,actives
-https://thedeconstruct.in/products/salicylic-acid-gel-sunscreen,Deconstruct,Salicylic Acid Gel Sunscreen,Sunscreen,actives
-https://thedeconstruct.in/products/sunscreen-spray-spf-50,Deconstruct,Sunscreen Spray SPF 50,Sunscreen,actives
 https://thedeconstruct.in/products/hyaluronic-acid-hydrating-face-wash,Deconstruct,Hyaluronic Acid Hydrating Face Wash - 0.5% Amino Acids + 0.1% Hyaluronic acid,Cleanser,actives
-https://thedeconstruct.in/products/salicylic-acid-face-wash,Deconstruct,Salicylic Acid Oil Control Face Wash | 2% Salicylic acid + 1.5% Niacinamide,Cleanser,actives
-https://thedeconstruct.in/products/soothing-cleansing-balm,Deconstruct,Soothing Cleansing Balm with 0.1% Bisabolol & 1% Avena Sativa (Oats) Oil - Moisturizing makeup remover,Cleanser,missing
-https://thedeconstruct.in/products/vitamin-c-brightening-face-wash,Deconstruct,Vitamin C Brightening Face Wash | Brightens Dull Skin & Reduce dark spots,Cleanser,actives
-https://thedeconstruct.in/products/lip-balm-spf-30,Deconstruct,Brightening Lip Balm with SPF 50 - 1% Vitamin C + 0.1% Resorcinol,Lip care,actives
-https://thedeconstruct.in/products/brightening-tinted-lip-balm-with-1-vitamin-c-0-1-resorcinol-spf-30-pa,Deconstruct,"Brightening Tinted Lip Balm with 1% Vitamin C & 0.1 Resorcinol SPF 50, PA++",Lip care,actives
-https://thedeconstruct.in/products/moisture-locking-lip-sleeping-mask-with-collagen-and-peptide,Deconstruct,Collagen & Peptide Lip Sleeping Mask,Lip care,actives
 https://thedeconstruct.in/products/acne-pimple-patch,Deconstruct,"Hydrocolloid Acne Pimple Patch with 2% Salicylic Acid & 0.2% Tea Tree Oil | 36 Patches, 3 Sizes",Spot treatment,actives
-https://thedeconstruct.in/products/exfoliating-glycolic-acid-toner,Deconstruct,Exfoliating 7% Glycolic Acid Toner with Niacinamide,Toner,actives
-https://dotandkey.com/products/barrier-repair-serum,Dot & Key,12% Barrier Boost Serum (Hyaluronic + Ceramides),Serum,actives
-https://dotandkey.com/products/0-2-retinol-complex-face-serum,Dot & Key,Pomegranate Youth 0.2% Retinol Complex Face Serum,Serum,actives
-https://dotandkey.com/products/10-niacinamide-strawberry-brightening-face-serum,Dot & Key,Strawberry Bright 10% Niacinamide Face Serum,Serum,actives
-https://dotandkey.com/products/barrier-repair-intense-moisturizer,Dot & Key,Barrier Repair Intense Moisturizer With Ceramides,Moisturiser,actives
-https://dotandkey.com/products/dragon-fruit-bounce-jelly-moisturizer,Dot & Key,Dragon Fruit Bounce Jelly Moisturizer With Plant PDRN,Moisturiser,missing
-https://dotandkey.com/products/strawberry-moisturizer,Dot & Key,Strawberry + Niacinamide Moisturizer,Moisturiser,actives
-https://dotandkey.com/products/watermelon-moisturizer-icy-gel,Dot & Key,Watermelon Gel Moisturizer With Hyaluronic,Moisturiser,actives
-https://dotandkey.com/products/cica-calming-mattifying-sunscreen-spf-50-pa,Dot & Key,"Cica + Niacinamide Sunscreen, In-Vivo Tested SPF 50+ PA++++",Sunscreen,actives
-https://dotandkey.com/products/dot-key-dragon-fruit-bounce-sunscreen-in-vivo-tested-spf-50-pa-50g,Dot & Key,"Dragon Fruit Bounce Gel Sunscreen SPF 50+ PA++++, With New-Age UV Filters",Sunscreen,missing
-https://dotandkey.com/products/mango-detan-gel-sunscreen-spf-50,Dot & Key,"Mango Detan Gel Sunscreen, In-Vivo Tested SPF 50+ PA++++",Sunscreen,missing
-https://dotandkey.com/products/strawberry-dew-sunscreen-mist-spf-50,Dot & Key,Strawberry Sunscreen Face Mist In-Vivo Tested SPF 50+ PA+++,Sunscreen,missing
-https://dotandkey.com/products/strawberry-sunstick,Dot & Key,"Strawberry Sunscreen Stick, In-Vivo Tested SPF 50+ PA++++",Sunscreen,actives
-https://dotandkey.com/products/vitamin-c-e-mineral-sunscreen,Dot & Key,"Vitamin C + E 100% Mineral Sunscreen IN-VIVO tested SPF 50+, PA++++",Sunscreen,actives
-https://dotandkey.com/products/mango-face-wash,Dot & Key,Mango Detan Gel Face Wash,Cleanser,actives
-https://dotandkey.com/products/strawberry-bright-niacinamide-gel-face-wash,Dot & Key,Strawberry Bright Niacinamide Gel Face Wash,Cleanser,actives
-https://dotandkey.com/products/strawberry-micellar-facewash,Dot & Key,Strawberry Dew Micellar Face Wash,Cleanser,missing
 https://dotandkey.com/products/hydrating-lip-balm,Dot & Key,Barrier Repair Hydrating Lip Balm In-Vivo Tested SPF 50+ PA+++,Lip care,actives
 https://dotandkey.com/products/spf-50-barrier-repair-lip-balm,Dot & Key,Ceramide + Peptide Lip Balm In-Vivo Tested SPF 50+ PA+++,Lip care,actives
-https://dotandkey.com/products/lip-plumping-sleeping-mask,Dot & Key,Lip Plumping Mask with Vitamin C + E,Lip care,actives
-https://dotandkey.com/products/meltie-lipbalm,Dot & Key,Meltie Lip Balm In-Vivo Tested SPF 50 PA+++,Lip care,missing
-https://dotandkey.com/products/plushie-jelly-lip-balm,Dot & Key,Plushie Jelly Lip Balm SPF 50+,Lip care,missing
 https://dotandkey.com/products/spf-30-vitamin-c-e-lip-balm,Dot & Key,Vitamin C + E Gloss Boss Lip Balm In-Vivo Tested SPF 50+ PA+++,Lip care,actives
-https://dotandkey.com/products/watermelon-cool-icy-plunge-clay-mask,Dot & Key,Watermelon Clay Mask,Mask,actives
-https://dotandkey.com/products/blueberry-hydrate-barrier-repair-milky-toner-essence,Dot & Key,Blueberry Hydrate Barrier Repair Milk Face Toner,Toner,missing
-https://dotandkey.com/products/rice-water-probiotics-hydrating-toner-alcohol-free-new,Dot & Key,Blueberry Hydrate Barrier Repair Rice Water Toner,Toner,actives
-https://dotandkey.com/products/cica-calming-skin-clarifying-toner,Dot & Key,Cica + Niacinamide Toner with Green Tea,Toner,actives
 https://drsheths.com/products/argireline-copper-peptide-b-tox-serum,Dr. Sheth's,Argireline® Peptide & Copper Peptide B'tox Serum - 30ml,Serum,actives
 https://drsheths.com/products/bakuchiol-pdrn-serum-30ml,Dr. Sheth's,Bakuchiol & Pdrn Ampoule Serum - 30ml,Serum,actives
 https://drsheths.com/products/centella-10-niacinamide-ampoule-serum-30ml,Dr. Sheth's,Centella & 10% Niacinamide Ampoule Serum - 30ml,Serum,actives
 https://drsheths.com/products/cica-exosomes-vitamin-c-glow-serum-30ml,Dr. Sheth's,Cica Exosomes & Vitamin C Glow Serum - 30ml,Serum,actives
 https://drsheths.com/products/kesar-and-2-kojic-acid-ampoule-serum-10ml,Dr. Sheth's,Kesar and 2% Kojic Acid Ampoule Serum - 10ml,Serum,actives
 https://drsheths.com/products/lipo-gluta-alpha-arbutin-pigmentation-serum-30ml,Dr. Sheth's,Lipo-Gluta & Alpha Arbutin Pigmentation Serum - 30ml,Serum,actives
-https://drsheths.com/products/ceramide-15-vitamin-c-ampoule-serum-30ml,Dr. Sheth's,Non-Irritating Ceramide & 15% Vitamin C Ampoule Serum - 30ml,Serum,actives
 https://drsheths.com/products/oats-ceramide-sensitive-skin-moisturizer-100g,Dr. Sheth's,Oats & Ceramide Sensitive Skin Moisturizer - 100g,Moisturiser,actives
 https://drsheths.com/products/mineral-fluid-sunscreen-50g,Dr. Sheth's,100% Mineral Invisible Fluid Sunscreen - 50g,Sunscreen,missing
 https://drsheths.com/products/centella-niacinamide-oil-free-matte-sunscreen-50g,Dr. Sheth's,Centella & Niacinamide Oil-Free Matte Sunscreen - 50g,Sunscreen,actives
@@ -387,86 +170,22 @@ https://drsheths.com/products/oats-ceramide-sensitive-skin-sunscreen-50g,Dr. She
 https://drsheths.com/products/oats-ceramide-sensitive-skin-cleanser-125ml,Dr. Sheth's,Oats & Ceramide Sensitive Skin Cleanser - 125ml,Cleanser,actives
 https://drsheths.com/products/copper-argireline-peptide-btox-eye-cream-15g,Dr. Sheth's,Copper & Argireline® Peptide B'tox Eye Cream - 15g,Eye care,actives
 https://drsheths.com/products/collagen-vitamin-c-overnight-moisture-wrapping-mask-50ml,Dr. Sheth's,Collagen & Vitamin C Overnight Moisture Wrapping Mask - 50ml,Mask,actives
-https://letshyphen.com/products/0-05-retinal-reset-serum-beginner-friendly,Hyphen,0.05% RETINAL RESET SERUM 30ML,Serum,actives
-https://letshyphen.com/products/0-1-retinal-reset-serum-pro-advanced,Hyphen,0.1% RETINAL RESET SERUM PRO 30ML,Serum,actives
 https://letshyphen.com/products/10-peptide-with-2-copper-peptide-face-serum-18ml,Hyphen,10% Peptide with 2% Copper Peptide Face Serum - 18ml,Serum,actives
-https://letshyphen.com/products/10-vitamin-c-serum-with-1-vitamin-e-ferulic-acid-clinically-tested,Hyphen,10% Vitamin C Serum with 1% [Vit E + Ferulic acid] - 20ml,Serum,actives
-https://letshyphen.com/products/advanced-de-pigmentation-serum,Hyphen,Advanced Glow Serum With 3% Tranexamic Acid & 2% Kojic Acid - 30 ml,Serum,actives
-https://letshyphen.com/products/acne-defence-daily-serum,Hyphen,Anti Acne Face Serum with 10% Azelaic Acid & 2% Salicylic Acid - 30 ml,Serum,actives
-https://letshyphen.com/products/44-rice-water-brightening-serum-pads,Hyphen,Brightening Serum Pads with 44% Rice Water - 50 pads,Serum,missing
-https://letshyphen.com/products/double-shot-radiance-lift-serum,Hyphen,Double Shot Radiance Lift Face Serum- 50 ml,Serum,missing
-https://letshyphen.com/products/dual-phasic-advance-de-pigmentation-serum-30ml,Hyphen,Dual Phase De-pigmentation Serum | 4% Tranexamic Acid- 30ml,Serum,actives
 https://letshyphen.com/products/golden-hour-glow-face-serum,Hyphen,"Golden Hour Glow Serum | 5% niacinamide, 1% alpha arbutin- 30 ml",Serum,actives
-https://letshyphen.com/products/2-cica-exosomes-oil-free-moisturizer-100ml,Hyphen,2% Cica Exosomes Oil-Free Moisturizer - 100ml,Moisturiser,actives
-https://letshyphen.com/products/ceramide-rich-pillow-cream,Hyphen,7% Ceramides-NMF Face Moisturizer Rich Pillow Cream - 50 ml,Moisturiser,actives
-https://letshyphen.com/products/barrier-repair-moisturizer-with-2-ceramide-peptide-complex-100-ml,Hyphen,Barrier Repair Moisturizer with 2% Ceramide-Peptide Complex - 100ml,Moisturiser,actives
-https://letshyphen.com/products/melanoclear-brightening-moisturizer-50-gm,Hyphen,Brightening Moisturizer - 50gm,Moisturiser,missing
-https://letshyphen.com/products/golden-hour-glow-moisturizer,Hyphen,Brightening Moisturizer with 20% Kakadu Plum (Vit C) - 50 ml,Moisturiser,missing
 https://letshyphen.com/products/all-i-need-sunscreen-spf-50,Hyphen,All I Need Sunscreen SPF 50 PA++++ | 50 ml,Sunscreen,missing
-https://letshyphen.com/products/filter-shield-max-defence-sunscreen-spf-50-pa-40ml,Hyphen,Filter Shield Sunscreen Max Defence SPF 50 PA++++ | 40ml,Sunscreen,missing
-https://letshyphen.com/products/cooling-sunscreen,Hyphen,Fluid Cooling Sunscreen SPF 50 PA++++ | 50 ml,Sunscreen,missing
-https://letshyphen.com/products/matte-max-velvet-touch-sunscreen-spf-70-pa,Hyphen,Matte Max Velvet Touch Sunscreen SPF 70+ PA++++,Sunscreen,missing
-https://letshyphen.com/products/sun-milk-100-mineral-sunscreen-spf-50-pa,Hyphen,Sun milk 100% mineral sunscreen SPF 50 PA++++ | 50 ml,Sunscreen,missing
-https://letshyphen.com/products/ultra-light-water-sunscreen-spf-50-pa,Hyphen,ULTRA LIGHT WATER SUNSCREEN SPF 50 PA ++++ | 50 ml,Sunscreen,missing
-https://letshyphen.com/products/10-fermented-rice-water-brightening-cleanser-1-vitamin-c-0-5-glycolic-acid-200-ml,Hyphen,10% FERMENTED RICE WATER CLEANSER - 1% VIT C & 0.5% GLYCOLIC ACID,Cleanser,actives
-https://letshyphen.com/products/hyphen-clarifying-acne-cleanser,Hyphen,Clarifying Acne Cleanser with 2% Salicylic Acid - 100 ml,Cleanser,actives
-https://letshyphen.com/products/moisturizing-creamy-cleanser-mildly-cleanses-non-drying-100ml,Hyphen,Moisturizing Cream Cleanser With Ceramides For Dry Skin - 100 ml,Cleanser,actives
 https://letshyphen.com/products/oil-control-exfoliating-cleanser-with-2-aha-bha-100-ml,Hyphen,Oil Control & Exfoliating Cleanser with 2% AHA BHA - 100 ml,Cleanser,missing
-https://letshyphen.com/products/rice-water-brightening-daily-cleanser,Hyphen,Rice Water Cleanser for Brightening,Cleanser,missing
 https://letshyphen.com/products/charms-lip-balm-charms-hazel,Hyphen,Charms - Lip Balm Charms (Hazel),Lip care,missing
 https://letshyphen.com/products/charms-lip-balm-charms-jelly-glaze,Hyphen,Charms - Lip Balm Charms (Jelly Glaze),Lip care,missing
 https://letshyphen.com/products/charms-lip-balm-charms-marshmallow,Hyphen,Charms - Lip Balm Charms (Marshmallow),Lip care,missing
 https://letshyphen.com/products/charms-lip-balm-charms-orchid,Hyphen,Charms - Lip balm charms (Orchid),Lip care,missing
 https://letshyphen.com/products/mango-lipscreen-with-spf-50-pa,Hyphen,MANGO LIP SCREEN SPF 50 PA++++ WITH 2% KOJIC ACID,Lip care,actives
-https://letshyphen.com/products/hyphen-vitamin-infused-peptide-lip-balm-hazel-peachy-nude,Hyphen,"VIP HAZEL LIP BALM WITH 1% VIT E, 2% SQUALANE & PEPTIDES - 10G",Lip care,actives
-https://letshyphen.com/products/vip-jelly-glaze-lip-balm-1-vit-e-peptides-10g,Hyphen,"VIP Jelly Glaze Lip Balm, 1% Vit E & Peptides- 10g",Lip care,actives
-https://letshyphen.com/products/hyphen-vitamin-infused-peptide-lip-balm-marshmallow-natural-pink,Hyphen,"VIP MARSHMALLOW LIP BALM WITH 1% VIT E, 2% SQUALANE & PEPTIDES - 10G",Lip care,actives
-https://letshyphen.com/products/vip-orchid-lip-balm-1-vit-e-peptides-10g,Hyphen,"VIP Orchid Lip Balm, 1% Vit E & Peptides- 10g",Lip care,actives
 https://letshyphen.com/products/vip-vintage-lip-balm-with-1-vit-e-2-squalane-peptides-10g,Hyphen,"VIP VINTAGE LIP BALM WITH 1% VIT E, 2% SQUALANE & PEPTIDES - 10G",Lip care,actives
-https://letshyphen.com/products/vitamin-infused-peptide-lip-balm-peach-10g,Hyphen,VITAMIN INFUSED PEPTIDE LIP BALM - PEACH 10G,Lip care,actives
-https://letshyphen.com/products/vitamin-infused-peptide-lip-balm-vanilla-10g,Hyphen,VITAMIN INFUSED PEPTIDE LIP BALM - VANILLA 10G,Lip care,actives
-https://letshyphen.com/products/ice-dunk-face-mask,Hyphen,ICE DUNK COOLING FACE MASK 31% COOLING ACTIVES - 50GM,Mask,missing
-https://letshyphen.com/products/triple-clay-pore-detox-brightening-face-mask-50-gm,Hyphen,Triple Clay Brightening Face Mask - 50gm,Mask,actives
-https://letshyphen.com/products/hydrating-ceramide-toner-essence,Hyphen,Ceramides Milky Toner Essence With 5% Rice Water Blend - 100 ml,Toner,actives
-https://plumgoodness.com/products/plum-black-rice-niacinamide-txa-10-night-clarity-jelly-serum,Plum,Jelly Serum for Dark Spots & Pigmentation | with 10% Niacinamide - TXA & Black Rice Extract,Serum,actives
-https://plumgoodness.com/products/plum-retisync-skin-firming-0-05-retinal-night-serum,Plum,RetiSync Skin-Firming 0.05% Retinal Night Serum,Serum,actives
-https://plumgoodness.com/products/green-tea-oil-free-moisturizer-for-oily-skin,Plum,Green Tea Oil-Free Moisturizer For Oily & Acne-Prone Skin,Moisturiser,missing
-https://plumgoodness.com/products/cica-hyaluronic-acid-spf-50-pa-sunscreen,Plum,Cica & Hyaluronic Acid Aqua-Light SPF 50 PA++++,Sunscreen,actives
-https://plumgoodness.com/products/green-tea-zinc-super-matte-spf-50-sunscreen-gel-for-oily-acne-prone-skin-copy,Plum,Green Tea & Zinc Super-Matte SPF 50 Sunscreen Gel For Oily & Acne-Prone Skin New,Sunscreen,missing
-https://plumgoodness.com/products/plum-oat-ceramide-complex-100-mineral-sunscreen,Plum,Oat & Ceramide Complex 100% Mineral Sunscreen 50 PA+++,Sunscreen,actives
-https://plumgoodness.com/products/squalane-vitamin-e-spf-50-pa-dewy-bright-sunscreen,Plum,Squalane & Vitamin E Dewy-Bright Sunscreen SPF 50 PA+++,Sunscreen,actives
-https://plumgoodness.com/products/1-salicylic-acid-clearly-gentle-gel-face-wash-for-acne-prone-skin,Plum,1% Salicylic Acid Clearly Gentle Gel Face Wash For Acne-Prone Skin,Cleanser,actives
 https://plumgoodness.com/products/2-niacinamide-rice-water-face-wash-for-clear-bright-skin-50-ml-copy,Plum,2% Niacinamide & Rice Water Face Wash For Clear & Bright Skin | 50 ml,Cleanser,actives
 https://plumgoodness.com/products/cerasense-barrier-care-face-wash-with-acai-1-nmf-copy,Plum,CeraSense™ Barrier Care Face Wash with Acai & 1% NMF | 50 ml,Cleanser,actives
-https://plumgoodness.com/products/vitamin-c-eye-cream-with-mandarin,Plum,"3% Vitamin C, 3% Peptide & 3% Caffeine Under Eye Cream with Mandarin",Eye care,actives
 https://plumgoodness.com/products/rice-water-niacinamide-3-under-eye-creme-with-peptides-ceramides-caffeine,Plum,"Rice Water & Niacinamide 3% Under-Eye Crème with Peptides, Ceramides & Caffeine",Eye care,actives
 https://plumgoodness.com/products/plum-candy-melts-red-velvet-love-tinted-lip-balm-moisturizes-nourishes-hydrates-dry-chapped-lips-natural-flavour-100-vegan,Plum,Candy Melts Red Velvet Love Tinted Lip Balm,Lip care,missing
-https://plumgoodness.com/products/plum-candy-melts-strawberry-sorbet-tinted-lip-balm-moisturizes-nourishes-hydrates-dry-chapped-lips-natural-flavour-100-vegan,Plum,Candy Melts Strawberry Sorbet Tinted Lip Balm,Lip care,missing
 https://plumgoodness.com/products/kaapi-tiramisu-glassic-lip-balm-by-bodylovin,Plum,Kaapi Tiramisu Glassic Lip Balm by BodyLovin',Lip care,actives
-https://plumgoodness.com/products/popcorn-n-pilates-glassic-lip-balm-by-bodylovin,Plum,Popcorn N' Pilates Glassic Lip Balm by BodyLovin',Lip care,actives
-https://plumgoodness.com/products/green-tea-alcohol-free-pore-tightening-face-toner-for-oily-acne-prone-skin-1,Plum,Green Tea Alcohol-Free Pore Tightening Face Toner For Oily & Acne-Prone Skin,Toner,missing
-https://reequil.com/products/retinol-night-cream,Re'equil,0.1% Retinol Night Cream,Moisturiser,actives
-https://reequil.com/products/retinol-night-cream-0-3,Re'equil,0.3% Retinol Night Cream,Moisturiser,actives
-https://reequil.com/products/retinol-night-cream-0-5,Re'equil,0.5% Retinol Night Cream,Moisturiser,actives
-https://reequil.com/products/ceramide-hyaluronic-acid-moisturiser-for-normal-to-dry-skin,Re'equil,Ceramide & Hyaluronic Acid Moisturiser,Moisturiser,actives
-https://reequil.com/products/oil-free-mattifying-moisturiser,Re'equil,Oil Free Mattifying Gel Moisturiser,Moisturiser,missing
-https://reequil.com/products/skin-radiance-cream-for-hyperpigmentation-dark-spots,Re'equil,Skin Radiance Cream,Moisturiser,actives
-https://reequil.com/products/oil-free-moisturiser🎁,Re'equil,🎁Oil Free Moisturiser,Moisturiser,missing
-https://reequil.com/products/oil-free-aqua-gel-sunscreen,Re'equil,Oil-Free Aquagel Sunscreen,Sunscreen,missing
-https://reequil.com/products/oil-free-aquagel-sunscreen-copy,Re'equil,Oil-Free Aquagel Sunscreen Mini,Sunscreen,missing
-https://reequil.com/products/oxybenzone-free-sunscreen-spf-50-for-oily-acne-prone-skin,Re'equil,Oxybenzone & OMC Free Sunscreen,Sunscreen,missing
-https://reequil.com/products/zinc-mineral-tinted-sunscreen,Re'equil,Sheer Zinc Tinted Sunscreen,Sunscreen,missing
-https://reequil.com/products/ultra-matte-dry-touch-sunscreen-mini,Re'equil,Ultra Matte Dry Touch Sunscreen Mini,Sunscreen,missing
-https://reequil.com/products/reequil-ultra-uv-hydrating-sunscreen,Re'equil,Ultra UV Hydrating Sunscreen,Sunscreen,missing
-https://reequil.com/products/ultra-uv-hydrating-sunscreen-mini,Re'equil,Ultra UV Hydrating Sunscreen Mini,Sunscreen,missing
 https://reequil.com/products/🎁-ultra-matte-dry-touch-sunscreen-6gm-6g,Re'equil,🎁 Ultra Matte Dry Touch Sunscreen- 6gm - 6g,Sunscreen,missing
-https://reequil.com/products/calming-purifying-gentle-cleanser,Re'equil,Calming & Purifying Gentle Cleanser,Cleanser,actives
-https://reequil.com/products/calming-purifying-gentle-cleanser-mini-copy,Re'equil,Calming & Purifying Gentle Cleanser Mini🎁,Cleanser,actives
-https://reequil.com/products/fruit-aha-face-wash-for-hyperpigmentation-skin-brightening,Re'equil,Fruit AHA Face Wash,Cleanser,missing
-https://reequil.com/products/hydrating-soothing-gentle-cleanser,Re'equil,Hydrating & Soothing Gentle Cleanser,Cleanser,actives
-https://reequil.com/products/oil-control-anti-acne-face-wash,Re'equil,Oil Control Face Wash,Cleanser,actives
-https://reequil.com/products/hydrating-soothing-gentle-cleanser-mini-copy,Re'equil,🎁 Hydrating & Soothing Gentle Cleanser Mini,Cleanser,actives
-https://reequil.com/products/acne-clarifying-gel-for-acne-pimple-treatment,Re'equil,Acne Clarifying Gel with AHA & BHA,Exfoliator,missing
 https://mcaffeine.com/products/2-salicylic-acid-serum-acne-pads-with-matcha-tea-40-n-1,mCaffeine,2% Salicylic Acid Serum-Acne Pads with Matcha Tea - 40 N,Serum,actives
 https://mcaffeine.com/products/green-tea-15-vitamin-c-face-serum-for-glowing-skin-reduces-dark-spots-30-ml,mCaffeine,Green Tea & 15% Vitamin C Face Serum - 30 ml,Serum,actives
 https://mcaffeine.com/products/anti-ageing-night-cream-with-black-tea-complex-50-ml,mCaffeine,Anti-Ageing Night Cream with Black Tea Complex - 50 ml,Moisturiser,missing

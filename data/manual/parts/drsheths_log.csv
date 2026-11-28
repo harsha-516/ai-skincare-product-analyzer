@@ -1,0 +1,17 @@
+url,brand,status,note,checked_on
+https://drsheths.com/products/argireline-copper-peptide-b-tox-serum,Dr. Sheth's,not_found,no INCI list anywhere on page (no Phenoxyethanol/Aqua text in HTML),2026-11-28
+https://drsheths.com/products/bakuchiol-pdrn-serum-30ml,Dr. Sheth's,not_found,no INCI list in HTML or text,2026-11-28
+https://drsheths.com/products/centella-10-niacinamide-ampoule-serum-30ml,Dr. Sheth's,not_found,no INCI list in HTML or text,2026-11-28
+https://drsheths.com/products/cica-exosomes-vitamin-c-glow-serum-30ml,Dr. Sheth's,not_found,no INCI list in HTML or text,2026-11-28
+https://drsheths.com/products/kesar-and-2-kojic-acid-ampoule-serum-10ml,Dr. Sheth's,not_found,no INCI list in HTML or text,2026-11-28
+https://drsheths.com/products/lipo-gluta-alpha-arbutin-pigmentation-serum-30ml,Dr. Sheth's,not_found,no INCI list in HTML or text,2026-11-28
+https://drsheths.com/products/ceramide-15-vitamin-c-ampoule-serum-30ml,Dr. Sheth's,found,"list in collapsed Ingredients section (HTML only, not innerText)",2026-11-28
+https://drsheths.com/products/oats-ceramide-sensitive-skin-moisturizer-100g,Dr. Sheth's,not_found,no INCI list in HTML,2026-11-28
+https://drsheths.com/products/mineral-fluid-sunscreen-50g,Dr. Sheth's,not_found,no INCI list in HTML,2026-11-28
+https://drsheths.com/products/centella-niacinamide-oil-free-matte-sunscreen-50g,Dr. Sheth's,not_found,no INCI list in HTML,2026-11-28
+https://drsheths.com/products/kesar-kojic-acid-oil-free-sunscreen-30g,Dr. Sheth's,not_found,no INCI list in HTML,2026-11-28
+https://drsheths.com/products/kesar-kojic-acid-oil-free-sunscreen-50g,Dr. Sheth's,not_found,no INCI list in HTML,2026-11-28
+https://drsheths.com/products/oats-ceramide-sensitive-skin-sunscreen-50g,Dr. Sheth's,not_found,no INCI list in HTML,2026-11-28
+https://drsheths.com/products/oats-ceramide-sensitive-skin-cleanser-125ml,Dr. Sheth's,not_found,no INCI list in HTML,2026-11-28
+https://drsheths.com/products/copper-argireline-peptide-btox-eye-cream-15g,Dr. Sheth's,not_found,no INCI list in HTML,2026-11-28
+https://drsheths.com/products/collagen-vitamin-c-overnight-moisture-wrapping-mask-50ml,Dr. Sheth's,not_found,no INCI list in HTML,2026-11-29
