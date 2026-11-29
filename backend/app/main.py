@@ -4,7 +4,7 @@ SkinAnalyzer API.
 Run from the repository root:
     uvicorn backend.app.main:app --reload
 
-The API lives under /api; everything else is the frontend in frontend/.
+The API lives under /api; everything else is the React app built into frontend/dist.
 Interactive docs: /api/docs
 """
 
@@ -19,14 +19,13 @@ from urllib.parse import quote, quote_plus
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
-from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
 from pydantic import BaseModel, Field
 
 from .catalogue import ROOT, Catalogue, Product, get_catalogue
 from .recommender import Profile, recommend, validate
 
-FRONTEND = ROOT / "frontend"
+FRONTEND = ROOT / "frontend" / "dist"
 
 
 @asynccontextmanager
@@ -40,15 +39,16 @@ app = FastAPI(title="SkinAnalyzer API", version="1.0.0", lifespan=lifespan,
 
 MAX_BODY = 20_000  # bytes; a full analysis profile is well under 2 KB
 
-# The site loads code only from itself and jsDelivr (transformers.js, MediaPipe and their wasm),
-# fonts from Google Fonts, product photos from Shopify's CDN and the MediaPipe face model from
-# Google Cloud Storage. Inline style attributes are used throughout; inline scripts are not.
+# Everything is served from our own origin: scripts, wasm (MediaPipe, ONNX Runtime), the face and skin
+# models, and the self-hosted Archivo font. Only product photos come from Shopify's CDN.
+# 'wasm-unsafe-eval' is needed to compile WebAssembly; style-src keeps 'unsafe-inline' because React
+# style={{...}} props and the design's inline widths are inline style attributes. No inline scripts.
 CSP = ("default-src 'self'; "
-       "script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; "
-       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
-       "font-src https://fonts.gstatic.com; "
+       "script-src 'self' 'wasm-unsafe-eval'; "
+       "style-src 'self' 'unsafe-inline'; "
+       "font-src 'self'; "
        "img-src 'self' data: blob: https://cdn.shopify.com; "
-       "connect-src 'self' https://cdn.jsdelivr.net https://storage.googleapis.com; "
+       "connect-src 'self'; "
        "worker-src 'self' blob:; "
        "object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'")
 SECURITY_HEADERS = {
@@ -74,9 +74,13 @@ async def headers_and_limits(request, call_next):
     # The Swagger UI at /api/docs needs an inline script, so it gets no CSP.
     if not request.url.path.startswith(("/api/docs", "/api/openapi")):
         response.headers.setdefault("Content-Security-Policy", CSP)
-    # Browsers revalidate frontend files (cheap 304 via ETag) so updates show up immediately.
+    # Vite's hashed files never change, so they are cached for a year; everything else
+    # (index.html, models, wasm) is revalidated (cheap 304 via ETag) so updates show up immediately.
     if not request.url.path.startswith("/api"):
-        response.headers.setdefault("Cache-Control", "no-cache")
+        immutable = request.url.path.startswith("/assets/") and response.status_code == 200
+        response.headers.setdefault(
+            "Cache-Control",
+            "public, max-age=31536000, immutable" if immutable else "no-cache")
     return response
 
 
@@ -305,5 +309,21 @@ def api_not_found(rest: str):
     raise HTTPException(404, "Not found")
 
 
-if FRONTEND.exists():
-    app.mount("/", StaticFiles(directory=FRONTEND, html=True), name="frontend")
+# --------------------------------------------------------------------------- frontend (SPA)
+@app.get("/{path:path}", include_in_schema=False)
+def frontend(path: str):
+    """Real files from frontend/dist (assets, models, wasm), else index.html so client-side
+    routes such as /products/abc work on refresh. Unknown /api paths are handled above (JSON 404)."""
+    index = FRONTEND / "index.html"
+    if not index.is_file():
+        return PlainTextResponse(
+            "Frontend not built: cd frontend && npm ci && npm run build", status_code=503)
+    if path:
+        root = FRONTEND.resolve()
+        target = (FRONTEND / path).resolve()
+        if target.is_file() and target.is_relative_to(root):
+            return FileResponse(target)
+        # A missing file with an extension is a real 404, not an app route.
+        if "." in path.rsplit("/", 1)[-1] and path.startswith(("assets/", "models/", "mediapipe/", "ort/")):
+            raise HTTPException(404, "Not found")
+    return FileResponse(index)

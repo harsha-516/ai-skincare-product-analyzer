@@ -36,3 +36,11 @@ Downloaded 2026-11-29 through the Kaggle MCP server:
 Both are individual uploads with no stated photo origin. Images are git-ignored under `data/raw/ml_eval/`. Not checked: whether they overlap the models' training data. No skin-tone labels.
 
 The `huynhnhu213/acne` set is now used only for the conversion parity check (it is confounded: close-ups vs portraits).
+
+## Face detector (browser photo check)
+
+| File | Source | Licence | SHA-256 |
+|---|---|---|---|
+| `frontend/public/mediapipe/blaze_face_short_range.tflite` | Google MediaPipe BlazeFace short-range, float16 v1 (https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite), downloaded 2026-11-29 | Apache-2.0 | `b4578f35940bf5a1a655214a1cce5cab13eba73c1297cd78e1a04c2380b0152f` |
+
+Served from our own origin so the site no longer loads it from Google Cloud Storage. It is read as data by MediaPipe in the browser; nothing downloaded is executed by our tooling.

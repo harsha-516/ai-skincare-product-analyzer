@@ -17,3 +17,11 @@ data/raw/kaggle_ecommerce_2024/
 ml/cache/
 data/raw/ml_eval/
 .venv-ml/
+
+# React frontend (frontend/): dependencies, build output and files copied from node_modules at build
+frontend/node_modules/
+frontend/dist/
+frontend/public/mediapipe/wasm/
+frontend/public/ort/
+frontend/test-results/
+frontend/playwright-report/
