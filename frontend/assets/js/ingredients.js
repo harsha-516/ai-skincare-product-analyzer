@@ -60,7 +60,7 @@ async function load(append = false) {
     const r = await api.ingredients({ q: $("#q").value.trim(), family: $("#family").value, limit: LIMIT, offset });
     if (mine !== seq) return;
     const rows = r.items.map((i) => `<tr>
-      <td><a href="ingredient.html?key=${encodeURIComponent(i.key)}"><b>${esc(i.name)}</b></a>${i.eu_restriction ? `<div class="xs subtle">EU restricted · Annex ${esc(i.eu_restriction)}</div>` : ""}</td>
+      <td><a href="ingredient.html?key=${encodeURIComponent(i.key)}"><b>${esc(i.name)}</b></a>${i.eu_restriction ? `<div class="xs subtle">EU restricted, Annex ${esc(i.eu_restriction)}</div>` : ""}</td>
       <td class="small muted">${esc(i.cureskin_function || i.function || "—")}</td>
       <td><div class="tags">${i.families.map(familyTag).join("") || '<span class="subtle small">—</span>'}</div></td>
       <td>${meter(i.comedogenic)}</td>

@@ -276,8 +276,8 @@ function aiResultsLine(u) {
   return `<p class="small subtle" style="margin-top:12px">${what} suggested from your photo (AI) and confirmed by you.</p>`;
 }
 const PART = { c: ["Concern match", "35%"], i: ["Preferred ingredients", "25%"], k: ["Skin-type fit", "20%"], b: ["Budget fit", "20%"] };
-const FUNNEL = [["category", "Other categories", "#d8ccbf"], ["budget", "Outside budget", "#c7b6a6"],
-  ["restricted", "Contain something you avoid", "#a85a3f"], ["incomplete", "Brand doesn't publish the full ingredient list", "#e2c1b1"]];
+const FUNNEL = [["category", "Other categories", "#c9d4cf"], ["budget", "Outside budget", "#7f9592"],
+  ["restricted", "Contain something you avoid", "#b42318"], ["incomplete", "Brand doesn't publish the full ingredient list", "#e0a100"]];
 let limit = 5;
 let lastProfile;
 
@@ -290,14 +290,14 @@ function resultCard(r, i, u) {
       <div class="result-top">
         <div><span class="rank-label">${i === 0 ? "Best match" : `Match #${i + 1}`}</span>
           <h3><a href="product.html?id=${encodeURIComponent(p.id)}">${esc(p.name)}</a></h3>
-          <div class="row small muted" style="margin-top:6px;gap:10px">${esc(p.brand)}${p.size ? ` · ${esc(p.size)}` : ""}</div>
+          <div class="row small muted" style="margin-top:6px;gap:10px">${esc(p.brand)}${p.size ? `, ${esc(p.size)}` : ""}</div>
           <div class="row" style="margin-top:8px;gap:8px">${priceHTML(p)}</div></div>
         <div class="ring" style="--v:${score};--size:72px"><div><b>${score}</b><small>match</small></div></div>
       </div>
       <ul class="reasons">${r.reasons.map((t) => `<li>${icon("check")}<span>${esc(t)}</span></li>`).join("")}
         ${r.warnings.map((t) => `<li class="warn">${icon("alert")}<span>${esc(t)}</span></li>`).join("")}</ul>
       <div class="bars">${Object.entries(r.parts).map(([k, v]) => `<div><div class="bar-label"><span>${PART[k][0]}</span><b>${Math.round(v * 100)}%</b></div><div class="bar"><i style="width:${v * 100}%"></i></div></div>`).join("")}</div>
-      <div class="row" style="margin-top:18px;align-items:flex-start;gap:16px">
+      <div class="row result-actions" style="align-items:flex-start;gap:16px">
         ${shopLinks(p, { compact: true })}
         <a class="btn btn-sm" href="product.html?id=${encodeURIComponent(p.id)}">View details</a>
       </div>
@@ -333,10 +333,10 @@ async function submit(more = false) {
       </div>
       <div class="card funnel" style="margin-bottom:28px">
         <div class="row" style="justify-content:space-between"><h4>From ${num(r.total)} products to your shortlist</h4><span class="small muted">${num(removed)} removed by your rules</span></div>
-        <div class="funnel-bar">${FUNNEL.map(([k, , c]) => r.excluded[k] ? `<span style="width:${(r.excluded[k] / r.total) * 100}%;background:${c}" title="${num(r.excluded[k])}"></span>` : "").join("")}
-          <span style="width:${(r.eligible / r.total) * 100}%;background:var(--sage)"></span></div>
-        <div class="funnel-legend">${FUNNEL.filter(([k]) => r.excluded[k]).map(([k, l, c]) => `<span><i style="background:${c}"></i>${num(r.excluded[k])} ${l.toLowerCase()}</span>`).join("")}
-          <span><i style="background:var(--sage)"></i>${num(r.eligible)} eligible</span></div>
+        <div class="funnel-bar" aria-hidden="true">${r.eligible ? `<span style="width:${(r.eligible / r.total) * 100}%;background:var(--green)"></span>` : ""}
+          ${FUNNEL.map(([k, , c]) => r.excluded[k] ? `<span style="width:${(r.excluded[k] / r.total) * 100}%;background:${c}" title="${num(r.excluded[k])}"></span>` : "").join("")}</div>
+        <div class="funnel-legend">${r.eligible ? `<span class="pass"><i style="background:var(--green)"></i><b>${num(r.eligible)}</b> eligible, ranked below</span>` : ""}
+          ${FUNNEL.filter(([k]) => r.excluded[k]).map(([k, l, c]) => `<span><i style="background:${c}"></i><b>${num(r.excluded[k])}</b> ${l.toLowerCase()}</span>`).join("")}</div>
       </div>
       ${r.eligible === 0 ? `<div class="card empty"><div class="icon-badge">${icon("filter")}</div><h3>Try loosening a rule</h3><p class="muted small" style="margin-top:6px">Widen your budget, choose “Any type”, or avoid fewer ingredient groups. Avoid rules only keep products whose brand publishes the full ingredient list.</p></div>` : ""}
       <div id="result-list">${r.results.map((x, i) => resultCard(x, i, u)).join("")}</div>

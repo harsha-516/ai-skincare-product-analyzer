@@ -50,7 +50,7 @@ async function main() {
         <span class="eyebrow">${esc(p.brand)}</span>
         <h1>${esc(p.name)}</h1>
         <div class="row" style="gap:12px;align-items:baseline">${priceHTML(p).replace('class="price"', 'class="price" style="font-size:1.6rem"')}
-          <span class="xs subtle">on ${esc(p.store)}${fetchedText ? ` · checked ${fetchedText}` : ""}</span></div>
+          <span class="xs subtle">on ${esc(p.store)}${fetchedText ? `, checked ${fetchedText}` : ""}</span></div>
         ${p.variants.length > 1 ? `<div class="variants">${p.variants.map((v) => `<span class="variant">${esc(v.title)}<b>${money(v.price)}</b></span>`).join("")}</div>` : ""}
         <div class="tags" style="margin-top:16px">
           <span class="tag">${esc(p.category)}</span>
@@ -76,7 +76,7 @@ async function main() {
 
     ${p.concerns.length ? `<section class="section" style="padding:24px 0 48px">
       <div class="grid grid-2" style="align-items:start">
-        <div><span class="eyebrow">What it targets</span><h2 style="margin-top:12px">Matched to concerns by its ingredients</h2>
+        <div><h2>Matched to concerns by its ingredients</h2>
           <p class="muted" style="margin-top:12px;max-width:440px">A full bar means a targeted active (for example niacinamide or salicylic acid). A half bar means a supporting ingredient such as glycerin or aloe.</p>
           ${p.description ? `<p class="small muted" style="margin-top:16px;max-width:460px">${esc(p.description.slice(0, 320))}${p.description.length > 320 ? "…" : ""}</p>` : ""}</div>
         <div class="card">${p.concerns.map((c) => `<div class="concern-row">
@@ -86,7 +86,7 @@ async function main() {
       </div></section>` : ""}
 
     <section style="padding-bottom:48px">
-      <div class="section-head" style="margin-bottom:20px"><div><span class="eyebrow">Full ingredient list</span><h2 style="margin-top:12px">${p.has_full_list ? `${p.ingredient_count} ingredients, decoded` : "Ingredients"}</h2></div>
+      <div class="section-head" style="margin-bottom:20px"><div><h2>${p.has_full_list ? `${p.ingredient_count} ingredients, decoded` : "Ingredients"}</h2></div>
         ${p.unmatched_count ? `<span class="tag tag-amber">${p.unmatched_count} could not be matched</span>` : ""}</div>
       ${!p.has_full_list ? `<div class="notice" style="margin-bottom:16px">${icon("info")}<span>${esc(p.brand)} does not publish the full ingredient list for this product online.
         ${p.key_actives.length ? `The key actives it names are ${esc(p.key_actives.map((a) => a.ingredient).join(", "))}.` : ""} Check the pack before use, especially if you avoid any ingredient.</span></div>` : ""}
@@ -101,7 +101,7 @@ async function main() {
     </section>
 
     ${p.similar.length ? `<section style="padding-bottom:24px">
-      <div class="section-head" style="margin-bottom:20px"><div><span class="eyebrow">Similar formulas</span><h2 style="margin-top:12px">Products with a similar ingredient list</h2></div></div>
+      <div class="section-head" style="margin-bottom:20px"><div><h2>Products with a similar ingredient list</h2></div></div>
       <div class="product-grid">${p.similar.map((s) => productCard(s, { extra: `<span class="xs subtle">${Math.round(s.similarity * 100)}% ingredient overlap</span>` })).join("")}</div>
     </section>` : ""}`;
 }
