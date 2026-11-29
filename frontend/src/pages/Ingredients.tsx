@@ -1,11 +1,28 @@
+import { Icon } from "../components/Icon";
+import { useMeta } from "../hooks/useMeta";
 import { usePageTitle } from "../hooks/usePageTitle";
+import { num } from "../lib/format";
+import { GuideCards } from "./ingredients/GuideCards";
+import { LookupTable } from "./ingredients/LookupTable";
 
-// Phase-1 stub: replaced by the page agents.
 export default function Ingredients() {
   usePageTitle("Ingredient dictionary — SkinAnalyzer");
+  const meta = useMeta();
   return (
     <main className="container" id="main">
-      <h1>Ingredient dictionary</h1>
+      <section className="page-hero">
+        <h1>Know what's in the bottle</h1>
+        <p className="lead">
+          Plain-English guides to the actives that matter, and a searchable reference for every one of the{" "}
+          <b>{meta.data ? num(meta.data.ingredients) : "3,626"}</b> ingredients in our catalogue.
+        </p>
+      </section>
+      <GuideCards />
+      <LookupTable />
+      <div className="notice" style={{ marginTop: 24 }}>
+        <Icon name="info" />
+        <span>General information about how ingredients are commonly used. Not medical advice, and no guarantee that a product will suit you. Patch-test anything new.</span>
+      </div>
     </main>
   );
 }
