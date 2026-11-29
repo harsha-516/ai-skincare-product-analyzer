@@ -24,7 +24,6 @@ async function main() {
   $("#root").innerHTML = `
     <nav class="crumbs" aria-label="Breadcrumb"><a href="ingredients.html">Ingredients</a>${icon("chevron")}<span>${esc(i.name)}</span></nav>
     <section class="page-hero" style="padding-top:24px">
-      <span class="eyebrow">Ingredient</span>
       <h1>${esc(i.name)}</h1>
       <p class="lead">${esc(guide ? guide.body : i.cureskin_function || i.function || "A cosmetic ingredient listed in the EU CosIng inventory.")}</p>
       <div class="tags" style="margin-top:18px">${i.families.map(familyTag).join("")}
@@ -44,11 +43,11 @@ async function main() {
     </section>
 
     ${guide ? `<section class="card card-soft" style="margin-bottom:48px"><div class="grid grid-2">
-      <div><span class="eyebrow">How to use it</span><h2 style="margin-top:10px;font-size:2rem">${esc(guide.name)}</h2><p class="muted" style="margin-top:8px">${esc(guide.sub)}</p></div>
+      <div><h2>How to use it</h2><p class="muted" style="margin-top:8px">${esc(guide.name)}: ${esc(guide.sub.charAt(0).toLowerCase() + guide.sub.slice(1))}</p></div>
       <div class="stack"><p><b>Suits:</b> <span class="muted">${esc(guide.suits)}</span></p><p class="muted">${esc(guide.how)}</p></div></div></section>` : ""}
 
     ${i.top_products.length ? `<section>
-      <div class="section-head" style="margin-bottom:20px"><div><span class="eyebrow">Most loved products with ${esc(i.name)}</span><h2 style="margin-top:12px">Where you'll find it</h2></div>
+      <div class="section-head" style="margin-bottom:20px"><div><h2>Products with ${esc(i.name)}</h2></div>
         <a class="link" href="products.html?q=${encodeURIComponent(i.name)}">See all ${num(i.product_count)} ${icon("arrow")}</a></div>
       <div class="product-grid">${i.top_products.map((p) => productCard(p)).join("")}</div></section>` : ""}`;
 }

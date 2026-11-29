@@ -168,7 +168,7 @@ export const priceHTML = (p) =>
 export function productCard(p, { extra = "" } = {}) {
   const badge = !p.in_stock ? `<span class="tag tag-ink">Out of stock</span>`
     : p.fragrance_free ? `<span class="tag tag-float">Fragrance-free</span>` : "";
-  const actives = (p.key_actives || []).slice(0, 2).map((a) => a.ingredient).join(" · ");
+  const actives = (p.key_actives || []).slice(0, 2).map((a) => a.ingredient).join(", ");
   return `<a class="product-card" href="product.html?id=${encodeURIComponent(p.id)}">
     ${productVisual(p, { badge, width: 400 })}
     <div class="body">
@@ -187,7 +187,7 @@ export function shopLinks(p, { compact = false } = {}) {
   const official = links.find((l) => l.exact);
   const others = links.filter((l) => !l.exact);
   return `<div class="shop">
-    ${official ? `<a class="btn btn-primary${compact ? " btn-sm" : ""}" href="${esc(official.url)}" target="_blank" rel="noopener">Buy on ${esc(p.brand)} · ${money(p.price)} ${icon("external")}</a>` : ""}
+    ${official ? `<a class="btn btn-primary${compact ? " btn-sm" : ""}" href="${esc(official.url)}" target="_blank" rel="noopener">Buy on ${esc(p.brand)} for ${money(p.price)} ${icon("external")}</a>` : ""}
     ${others.length ? `<div class="compare"><span class="xs subtle">Compare on</span>${others.map((l) =>
       `<a class="store-chip" href="${esc(l.url)}" target="_blank" rel="noopener" title="Search ${esc(l.label)} for this product">${esc(l.label)}</a>`).join("")}</div>` : ""}
   </div>`;
@@ -197,7 +197,7 @@ export const skeletonCards = (n = 8) => Array.from({ length: n }, () => `<div cl
 
 // ----------------------------------------------------------------------- chrome
 const NAV = [["analyze.html", "Skin analysis"], ["products.html", "Products"], ["ingredients.html", "Ingredients"]];
-const LOGO = `<svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#1d1916"/><path d="M16 7c4 4.6 6.5 8.2 6.5 11.4a6.5 6.5 0 0 1-13 0C9.5 15.2 12 11.6 16 7Z" fill="#e9b9a2"/><path d="M13.2 18.6a2.9 2.9 0 0 0 2.8 2.9" stroke="#1d1916" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`;
+const LOGO = `<svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect class="lm-box" width="32" height="32" rx="5" fill="#0f3b3d"/><path d="M16 7c4 4.6 6.5 8.2 6.5 11.4a6.5 6.5 0 0 1-13 0C9.5 15.2 12 11.6 16 7Z" fill="#e0a100"/><path class="lm-shine" d="M13.2 18.6a2.9 2.9 0 0 0 2.8 2.9" stroke="#0f3b3d" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`;
 
 export function mountChrome() {
   const here = location.pathname.split("/").pop() || "index.html";
@@ -237,7 +237,7 @@ export function mountChrome() {
     </div>
     <div class="footer-bottom">
       <span>© ${new Date().getFullYear()} SkinAnalyzer. Guidance only, not a medical diagnosis.</span>
-      <span>Prices and products from brands' official Indian stores · Ingredient data: EU CosIng, CureSkin (CC BY 4.0)</span>
+      <span>Prices and products from brands' official Indian stores. Ingredient data: EU CosIng, CureSkin (CC BY 4.0).</span>
     </div></div>`;
   document.body.append(footer);
   hydrateIcons();

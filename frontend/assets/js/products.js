@@ -70,7 +70,7 @@ async function load() {
     const r = await api.products({ ...state, page_size: PAGE_SIZE });
     if (mine !== seq) return;
     $("#count").innerHTML = `${num(r.total)} product${r.total === 1 ? "" : "s"}` +
-      (r.corrected_to ? ` · no exact match for “${esc(state.q)}”, showing <b>${esc(r.corrected_to)}</b>` : "");
+      (r.corrected_to ? `. No exact match for “${esc(state.q)}”, showing <b>${esc(r.corrected_to)}</b>` : "");
     $("#grid").innerHTML = r.items.length ? r.items.map((x) => productCard(x)).join("")
       : `<div class="card empty" style="grid-column:1/-1"><div class="icon-badge">${icon("search")}</div><h3>No products match</h3><p class="muted small" style="margin-top:6px">Try removing a filter or searching for something broader.</p></div>`;
     renderPagination(r.total);
