@@ -13,7 +13,7 @@ export const SUGGEST_THRESHOLD_SKIN = null;
 export const SUGGEST_THRESHOLD_ACNE = 0.89;
 
 const MODEL_MB = 89; // per model, downloaded once then cached by the browser
-const useSkin = SUGGEST_THRESHOLD_SKIN !== null; // an unevaluated model is not even downloaded
+const useSkin = SUGGEST_THRESHOLD_SKIN !== null; // a model with no suggestions is not even downloaded
 export const MODEL_SIZE_MB = MODEL_MB * (useSkin ? 2 : 1);
 
 const ACNE_NAMES = { "level -1": "Clear skin", "level 0": "Almost clear", "level 1": "Mild acne",

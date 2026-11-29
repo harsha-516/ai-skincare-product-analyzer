@@ -196,7 +196,7 @@ function aiCard(ai) {
   const sg = suggestionsFrom(ai);
   const unsure = "Not sure from this photo — your answers are used.";
   const skinLine = sg.skin ? `Looks ${sg.skin} (${pct(ai.skinType.score)})`
-    : !ai.skinType ? "Not suggested yet: this model has not been tested, so your answer is used." : unsure;
+    : !ai.skinType ? "Not suggested: this model was too unreliable in our tests, so your answer is used." : unsure;
   const acneLine = sg.acneText ? sg.acneText : "No breakouts suggested from this photo — your answers are used.";
   const can = sg.skin || sg.acne;
   return { sg, html: `<div class="card" style="padding:18px;margin-top:14px" id="ai-card"><h3>AI suggestion</h3>
