@@ -126,11 +126,18 @@ const SHAPES = {
 const CATEGORY_SHAPE = { Serum: "dropper", "Face oil": "dropper", Moisturiser: "jar", Mask: "jar", Cleanser: "pump",
   Sunscreen: "tube", "Eye care": "small", "Lip care": "small", Toner: "tall", Exfoliator: "tall", "Spot treatment": "small" };
 
+// Broken product photos fall back to the drawn visual. One capture listener instead of inline
+// onerror attributes, which the Content-Security-Policy does not allow.
+document.addEventListener("error", (e) => {
+  const img = e.target;
+  const box = img instanceof HTMLImageElement ? img.closest(".pvis") : null;
+  if (box) { box.classList.add("img-failed"); img.remove(); }
+}, true);
+
 export function productVisual(p, { badge = "", width = 480 } = {}) {
   if (p.image) {
     return `<div class="pvis pvis-photo">${badge ? `<div class="badge-corner">${badge}</div>` : ""}
-      <img src="${esc(sized(p.image, width))}" alt="${esc(p.name)} by ${esc(p.brand)}" loading="lazy" decoding="async"
-        onerror="this.closest('.pvis').classList.add('img-failed');this.remove()"></div>`;
+      <img src="${esc(sized(p.image, width))}" alt="${esc(p.name)} by ${esc(p.brand)}" loading="lazy" decoding="async"></div>`;
   }
   return drawnVisual(p, badge);
 }
@@ -226,12 +233,12 @@ export function mountChrome() {
         <a class="logo" href="index.html">${LOGO}SkinAnalyzer</a>
         <p class="small" style="max-width:340px">Ingredient-aware skincare recommendations that respect your skin, your budget and the ingredients you avoid.</p>
       </div>
-      <div><h4>Explore</h4><ul>
+      <div><h3>Explore</h3><ul>
         <li><a href="analyze.html">Skin analysis</a></li><li><a href="products.html">Products</a></li><li><a href="ingredients.html">Ingredient dictionary</a></li></ul></div>
-      <div><h4>Shop by concern</h4><ul>
+      <div><h3>Shop by concern</h3><ul>
         <li><a href="products.html?concern=acne">Breakouts</a></li><li><a href="products.html?concern=dark_spots">Dark spots</a></li>
         <li><a href="products.html?concern=dryness">Dryness</a></li><li><a href="products.html?concern=sun">Sun protection</a></li></ul></div>
-      <div><h4>Information</h4><ul>
+      <div><h3>Information</h3><ul>
         <li><a href="index.html#how">How it works</a></li><li><a href="index.html#faq">FAQ</a></li>
         <li><a href="index.html#data">Data sources</a></li><li><a href="/api/docs">Developer API</a></li></ul></div>
     </div>

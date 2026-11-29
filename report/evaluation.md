@@ -40,8 +40,8 @@ earlier report did. NDCG uses gain 2^rel − 1.
 | Random among eligible products (mean of 30 seeds) | 0.474 | 0.216 | 0.490 | 0.483 |
 | Ablation: without concern match C | 0.632 | 0.265 | 0.653 | 0.664 |
 | Ablation: without preferred-ingredient match I | 0.632 | 0.252 | 0.644 | 0.654 |
-| Ablation: without skin-type fit K | 0.568 | 0.242 | 0.581 | 0.567 |
-| Ablation: without budget fit B | 0.632 | 0.246 | 0.644 | 0.636 |
+| Ablation: without skin-type fit K | 0.558 | 0.240 | 0.570 | 0.560 |
+| Ablation: without budget fit B | 0.621 | 0.245 | 0.633 | 0.627 |
 
 Paired comparison of NDCG@5 per persona, this project minus each method (two-sided sign-flip permutation test):
 
@@ -52,8 +52,8 @@ Paired comparison of NDCG@5 per persona, this project minus each method (two-sid
 | Random among eligible products (mean of 30 seeds) | +0.176 | 14 / 1 / 4 | 0.010 |
 | Ablation: without concern match C | -0.005 | 5 / 10 / 4 | 0.969 |
 | Ablation: without preferred-ingredient match I | +0.005 | 3 / 14 / 2 | 0.688 |
-| Ablation: without skin-type fit K | +0.092 | 10 / 6 / 3 | 0.059 |
-| Ablation: without budget fit B | +0.023 | 5 / 11 / 3 | 0.477 |
+| Ablation: without skin-type fit K | +0.099 | 10 / 6 / 3 | 0.059 |
+| Ablation: without budget fit B | +0.031 | 5 / 11 / 3 | 0.266 |
 
 Weight sensitivity: moving any one weight by ±0.1 keeps a mean top-5 Jaccard overlap
 of **0.981** with the default ranking.
@@ -82,10 +82,10 @@ With fewer than K eligible products every method returns nearly the same set, an
 
 - concern match C makes no measurable difference (p = 0.969; NDCG@5 changes for 9 of 19 personas).
 - preferred-ingredient match I makes no measurable difference (p = 0.688; NDCG@5 changes for 5 of 19 personas).
-- skin-type fit K helps: removing it lowers NDCG by 0.092 (p = 0.059; NDCG@5 changes for 13 of 19 personas).
-- budget fit B helps: removing it lowers NDCG by 0.023 (p = 0.477; NDCG@5 changes for 8 of 19 personas).
+- skin-type fit K helps: removing it lowers NDCG by 0.099 (p = 0.059; NDCG@5 changes for 13 of 19 personas).
+- budget fit B helps: removing it lowers NDCG by 0.031 (p = 0.266; NDCG@5 changes for 8 of 19 personas).
 
-The largest drop comes from removing skin-type fit K (NDCG -0.092, p = 0.059): a hint that it matters, but not significant with 19 personas.
+The largest drop comes from removing skin-type fit K (NDCG -0.099, p = 0.059): a hint that it matters, but not significant with 19 personas.
 
 **Weight sensitivity.** Moving any one weight by ±0.1 keeps a mean top-5 Jaccard overlap of 0.981. The ranking is driven mainly by the hard filters and by which components are present; the exact weights matter little at this scale.
 

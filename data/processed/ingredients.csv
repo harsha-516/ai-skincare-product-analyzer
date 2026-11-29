@@ -12,7 +12,7 @@ abies sibirica oil,Abies Sibirica Oil,"Fragrance, Perfuming, Tonic",Fragrance/es
 abyssinian oil,Abyssinian Oil,Emollient / occlusive oil,Emollient / occlusive oil,,,,fungal_acne,{},0
 acacia senegal gum,Acacia Senegal Gum,"Film Forming, Fragrance",,,54244,,,{},6
 acai oil,Acai Oil,Emollient/antioxidant,Emollient/antioxidant,,,,fungal_acne,{},0
-acer saccharum extract,Acer Saccharum Extract,Skin Conditioning,,,54249,,,{},2
+acer saccharum extract,Acer Saccharum Extract,Skin Conditioning,,,54249,,,{},3
 acetamidoethoxyethanol,Acetamidoethoxyethanol,Humectant,,,94862,,,{},1
 acetyl glucosamine,Acetyl Glucosamine,Skin Conditioning,,,31576,,,{},7
 acetyl glutamine,Acetyl Glutamine,Skin Conditioning,,,73982,,,{},2
@@ -200,7 +200,7 @@ beta-glucan,Beta-Glucan,"Bulking, Skin Conditioning - Miscellaneous",,,54744,,,"
 betaine,Betaine,"Hair Conditioning, Humectant, Skin Conditioning - Humectant",,,74520,,,"{""dryness"": 0.5}",62
 betula alba juice,Betula Alba Juice,"Astringent, Tonic",,,54753,,,{},1
 bha,Bha,"Antioxidant, Fragrance",,,32184,,,{},9
-bht,Bht,"Antioxidant, Fragrance",,,32185,,,{},13
+bht,Bht,"Antioxidant, Fragrance",,,32185,,,{},14
 bidens pilosa extract,Bidens Pilosa Extract,"Humectant, Skin Conditioning",,,54761,,,{},4
 bifida ferment filtrate,Bifida Ferment Filtrate,Skin Conditioning,Skin-conditioning / probiotic-derived active,,54764,,fungal_acne,{},0
 bifida ferment lysate,Bifida Ferment Lysate,Skin Conditioning,Probiotic-derived skin conditioning agent,,54765,,fungal_acne,{},1
@@ -249,7 +249,7 @@ butyl methoxydibenzoylmethane,Butyl Methoxydibenzoylmethane,"Light Stabilizer, U
 butylene glycol,Butylene Glycol,"Fragrance, Humectant, Skin Conditioning, Solvent, Viscosity Controlling",Humectant / solvent,,74756,,,"{""dryness"": 0.5}",117
 butylene glycol cocoate,Butylene Glycol Cocoate,"Emulsion Stabilising, Surfactant - Emulsifying, Viscosity Controlling",Emollient/skin-conditioning agent,,55010,,fungal_acne,{},0
 butylene glycol dicaprylate dicaprate,Butylene Glycol Dicaprylate/Dicaprate,Emollient/skin-conditioning agent,Emollient/skin-conditioning agent,,,,fungal_acne,{},0
-butylene/ethylene/styrene copolymer,Butylene/Ethylene/Styrene Copolymer,Viscosity Controlling,,,55019,,,{},8
+butylene/ethylene/styrene copolymer,Butylene/Ethylene/Styrene Copolymer,Viscosity Controlling,,,55019,,,{},9
 butyleneglycol dicaprylate dicaprate,Butyleneglycol Dicaprylate/Dicaprate,Emollient/skin-conditioning agent,Emollient/skin-conditioning agent,,,,fungal_acne,{},0
 butyloctyl salicylate,Butyloctyl Salicylate,"Hair Conditioning, Skin Conditioning, Solvent",,,31733,,,{},5
 butylphenyl methylpropional,Butylphenyl Methylpropional,"Fragrance, Perfuming",Fragrance/synthetic fragrance ingredient,II/1666,31735,,fragrance; fragrance_allergens,{},0
@@ -363,11 +363,11 @@ ceramide 2,Ceramide 2,"Hair Conditioning, Skin Conditioning",,,96262,,,"{""dryne
 ceramide 4,Ceramide 4,"Hair Conditioning, Skin Conditioning",,,96264,,,"{""dryness"": 1.0, ""redness"": 1.0}",18
 ceramide 6 ii,Ceramide 6 Ii,"Hair Conditioning, Skin Conditioning",,,96266,,,"{""dryness"": 1.0, ""redness"": 1.0}",2
 ceramide 6ii and glyceryl glucoside,Ceramide 6Ii And Glyceryl Glucoside,Skin barrier repair / hydration,Skin barrier repair / hydration,,,,fungal_acne,"{""dryness"": 1.0, ""redness"": 1.0}",0
-ceramide ap,Ceramide Ap,"Hair Conditioning, Skin Conditioning",,,32501,,,"{""dryness"": 1.0, ""redness"": 1.0}",40
+ceramide ap,Ceramide Ap,"Hair Conditioning, Skin Conditioning",,,32501,,,"{""dryness"": 1.0, ""redness"": 1.0}",41
 ceramide as,Ceramide As,"Hair Conditioning, Skin Conditioning",,,92565,,,"{""dryness"": 1.0, ""redness"": 1.0}",12
-ceramide eop,Ceramide Eop,"Hair Conditioning, Skin Conditioning",,,92562,,,"{""dryness"": 1.0, ""redness"": 1.0}",52
+ceramide eop,Ceramide Eop,"Hair Conditioning, Skin Conditioning",,,92562,,,"{""dryness"": 1.0, ""redness"": 1.0}",53
 ceramide ng,Ceramide Ng,Skin Conditioning - Miscellaneous,,,92227,,,"{""dryness"": 1.0, ""redness"": 1.0}",12
-ceramide np,Ceramide Np,"Hair Conditioning, Skin Conditioning - Miscellaneous",,,92555,,,"{""dryness"": 1.0, ""redness"": 1.0}",52
+ceramide np,Ceramide Np,"Hair Conditioning, Skin Conditioning - Miscellaneous",,,92555,,,"{""dryness"": 1.0, ""redness"": 1.0}",53
 ceramide ns,Ceramide Ns,"Hair Conditioning, Skin Conditioning - Miscellaneous",,,92564,,,"{""dryness"": 1.0, ""redness"": 1.0}",7
 ceresin,Ceresin,"Antistatic, Binding, Emulsion Stabilising, Hair Conditioning, Opacifying, Viscosity Controlling",,,75087,,,{},1
 ceteareth 6 olivate,Ceteareth-6 Olivate,Emulsifier / surfactant,Emulsifier / surfactant,,,,fungal_acne,{},0
@@ -404,7 +404,7 @@ cetyl pg hydroxyethyl palmitate,Cetyl-PG Hydroxyethyl Palmitate,Emollient/co-emu
 cetyl ricinoleate,Cetyl Ricinoleate,"Skin Conditioning, Skin Conditioning - Emollient",Emollient/Skin-conditioning agent,,75045,,fungal_acne,{},0
 cetyl stearate,Cetyl Stearate,Skin Conditioning - Emollient,Emollient/Thickener,,32620,,fungal_acne,{},0
 cetyl stearyl alcohol,Cetyl Stearyl Alcohol,Emollient / emulsifier,Emollient / emulsifier,,,,,{},1
-cetyl-pg hydroxyethyl palmitamide,Cetyl-Pg Hydroxyethyl Palmitamide,Skin Conditioning,,III/60,32625,,,{},50
+cetyl-pg hydroxyethyl palmitamide,Cetyl-Pg Hydroxyethyl Palmitamide,Skin Conditioning,,III/60,32625,,,{},51
 cetylricinoleate,Cetylricinoleate,Emollient/skin-conditioning agent,Emollient/skin-conditioning agent,,,,fungal_acne,{},0
 chamomile flower oil,Chamomile Flower Oil,Soothing/anti-inflammatory botanical,Soothing/anti-inflammatory botanical,,,,essential_oils; fungal_acne,{},0
 chamomile oil,Chamomile Oil,Soothing/anti-inflammatory botanical,Soothing/anti-inflammatory botanical,,,,essential_oils; fungal_acne,{},0
@@ -503,7 +503,7 @@ citrus junos fruit extract,Citrus Junos Fruit Extract,Skin Conditioning,,,55384,
 citrus junos seed extract,Citrus Junos Seed Extract,Antioxidant,,,55415,,,{},2
 citrus limon (lemon) fruit oil,Citrus Limon (Lemon) Fruit Oil,Fragrance/astringent,Fragrance/astringent,,,,fungal_acne,{},0
 citrus limon (lemon) peel oil,Citrus Limon (Lemon) Peel Oil,Fragrance/astringent,Fragrance/astringent,,,,essential_oils; fungal_acne,{},0
-citrus limon fruit extract,Citrus Limon Fruit Extract,"Fragrance, Skin Conditioning - Miscellaneous, Skin Conditioning - Occlusive",,II/358,85114,,,{},2
+citrus limon fruit extract,Citrus Limon Fruit Extract,"Fragrance, Skin Conditioning - Miscellaneous, Skin Conditioning - Occlusive",,II/358,85114,,,{},3
 citrus limon oil,Citrus Limon Oil,Fragrance / antimicrobial,Fragrance / antimicrobial,,,,essential_oils; fungal_acne,{},0
 citrus limon peel oil,Citrus Limon Peel Oil,"Fragrance, Perfuming, Skin Conditioning",Fragrance/skin conditioning,II/358,85124,,essential_oils; fungal_acne,{},0
 citrus limon seed oil,Citrus Limon Seed Oil,"Fragrance, Perfuming, Skin Conditioning",Emollient / skin-conditioning oil,II/358,84775,,fungal_acne,{},0
@@ -732,7 +732,7 @@ ethyl palmitate,Ethyl Palmitate,"Perfuming, Skin Conditioning - Emollient",Emoll
 ethyl stearate,Ethyl Stearate,"Perfuming, Skin Conditioning - Emollient",Emollient/Skin-conditioning,,33849,,fungal_acne,{},0
 ethylene glycol distearate,Ethylene Glycol Distearate,Opacifier/pearlescent agent,Opacifier/pearlescent agent,,,,fungal_acne,{},1
 ethylene glycol monostearate,Ethylene Glycol Monostearate,"Opacifier/pearlescent agent, emulsifier","Opacifier/pearlescent agent, emulsifier",,,,fungal_acne,{},0
-ethylene/propylene/styrene copolymer,Ethylene/Propylene/Styrene Copolymer,Viscosity Controlling,,,56078,,,{},9
+ethylene/propylene/styrene copolymer,Ethylene/Propylene/Styrene Copolymer,Viscosity Controlling,,,56078,,,{},10
 ethylhexyl cocoate,Ethylhexyl Cocoate,Skin Conditioning - Emollient,Emollient/skin-conditioning ester,,33873,,fungal_acne,{},0
 ethylhexyl hydroxystearate,Ethylhexyl Hydroxystearate,Skin Conditioning - Emollient,Emollient/ester,,76027,,fungal_acne,{},0
 ethylhexyl methoxycinnamate,Ethylhexyl Methoxycinnamate,"Light Stabilizer, Uv Absorber, Uv Filter",,VI/12,33886,,chemical_filters,"{""sun"": 1.0}",43
@@ -743,7 +743,7 @@ ethylhexyl polyhydroxystearate,Ethylhexyl Polyhydroxystearate,"Skin Conditioning
 ethylhexyl salicylate,Ethylhexyl Salicylate,"Light Stabilizer, Uv Absorber, Uv Filter",,VI/20,33893,,chemical_filters,"{""sun"": 1.0}",14
 ethylhexyl stearate,Ethylhexyl Stearate,Skin Conditioning - Emollient,Emollient,,33894,,fungal_acne,{},4
 ethylhexyl triazone,Ethylhexyl Triazone,"Light Stabilizer, Uv Absorber, Uv Filter",,VI/15,33895,,chemical_filters,"{""sun"": 1.0}",32
-ethylhexylglycerin,Ethylhexylglycerin,"Deodorant, Skin Conditioning",,,33896,,,{},253
+ethylhexylglycerin,Ethylhexylglycerin,"Deodorant, Skin Conditioning",,,33896,,,{},256
 eucalyptus globulus (eucalyptus) leaf oil,Eucalyptus Globulus (Eucalyptus) Leaf Oil,Fragrance/essential oil,Fragrance/essential oil,,,,essential_oils; fungal_acne,{},0
 eucalyptus globulus leaf oil,Eucalyptus Globulus Leaf Oil,"Perfuming, Skin Conditioning","Fragrance/essential oil (aromatic, antimicrobial)",,76052,,essential_oils; fungal_acne,{},1
 eugenia caryophyllus (clove) bud oil,Eugenia Caryophyllus (Clove) Bud Oil,Fragrance/antimicrobial,Fragrance/antimicrobial,,,,essential_oils; fungal_acne,{},0
@@ -880,7 +880,7 @@ glycol distearate (texture enhancing),Glycol Distearate (Texture-Enhancing),Opac
 glycol distearate decyl glucoside glyceryl stearate,Glycol Distearate Decyl Glucoside Glyceryl Stearate,Emulsifier / opacifier blend,Emulsifier / opacifier blend,,,,fungal_acne,{},0
 glycol montanate,Glycol Montanate,"Opacifying, Skin Conditioning, Surfactant - Emulsifying",,,34138,,,{},4
 glycol palmitate,Glycol Palmitate,"Opacifying, Skin Conditioning, Surfactant - Emulsifying",Emulsifier / emollient,,34140,,fungal_acne,{},0
-glycol stearate,Glycol Stearate,"Opacifying, Skin Conditioning - Emollient, Surfactant - Cleansing, Surfactant - Emulsifying",Emollient / opacifying agent,,34143,,fungal_acne,{},3
+glycol stearate,Glycol Stearate,"Opacifying, Skin Conditioning - Emollient, Surfactant - Cleansing, Surfactant - Emulsifying",Emollient / opacifying agent,,34143,,fungal_acne,{},4
 glycol stearate & stearamide amp,Glycol Stearate & Stearamide Amp,Emulsifier / pearlescent agent,Emulsifier / pearlescent agent,,,,fungal_acne,{},0
 glycol stearate (and) stearamide amp,Glycol Stearate (and) Stearamide AMP,Pearlescent/opacifying agent,Pearlescent/opacifying agent,,,,fungal_acne,{},0
 glycolic acid,Glycolic Acid,Buffering,,,34147,,strong_actives,"{""dullness"": 1.0, ""pores"": 1.0}",43
@@ -948,7 +948,7 @@ hydrogenated cocos nucifera oil,Hydrogenated Cocos Nucifera Oil,Emollient / skin
 hydrogenated cottonseed oil,Hydrogenated Cottonseed Oil,"Skin Conditioning, Skin Conditioning - Emollient",Emollient / thickener,,34342,,fungal_acne,{},0
 hydrogenated ethylhexyl olivate,Hydrogenated Ethylhexyl Olivate,"Skin Conditioning, Skin Conditioning - Emollient",Emollient / skin-conditioning agent,,56639,,fungal_acne,{},4
 hydrogenated jojoba oil,Hydrogenated Jojoba Oil,"Abrasive, Skin Conditioning, Skin Conditioning - Emollient",Emollient / thickener,,76610,,fungal_acne,{},0
-hydrogenated lecithin,Hydrogenated Lecithin,"Skin Conditioning, Surfactant - Emulsifying",,,34357,,,{},31
+hydrogenated lecithin,Hydrogenated Lecithin,"Skin Conditioning, Surfactant - Emulsifying",,,34357,,,{},32
 hydrogenated olive oil,Hydrogenated Olive Oil,"Skin Conditioning, Viscosity Controlling",Emollient/Skin-conditioning agent,,34365,,fungal_acne,{},0
 hydrogenated olive oil decyl esters,Hydrogenated Olive Oil Decyl Esters,"Emulsion Stabilising, Film Forming, Hair Conditioning",Emollient / skin-conditioning,,84670,,fungal_acne,{},0
 hydrogenated olive oil myristyl esters,Hydrogenated Olive Oil Myristyl Esters,"Emulsion Stabilising, Film Forming, Hair Conditioning",Emollient / skin-conditioning agent,,84668,,fungal_acne,{},0
@@ -998,7 +998,7 @@ hydroxypropyl methylcellulose,Hydroxypropyl Methylcellulose,"Antistatic, Binding
 hydroxypropyl starch phosphate,Hydroxypropyl Starch Phosphate,"Bulking, Viscosity Controlling",,,76871,,,{},1
 hydroxypropylcellulose,Hydroxypropylcellulose,"Binding, Emulsion Stabilising, Film Forming, Surfactant - Emulsifying, Viscosity Controlling",,,34539,,,{},3
 hydroxypropyltrimonium hyaluronate,Hydroxypropyltrimonium Hyaluronate,Film Forming,,,56838,,,{},3
-hylocereus undatus fruit extract,Hylocereus Undatus Fruit Extract,"Skin Conditioning, Skin Protecting",,,82481,,,{},1
+hylocereus undatus fruit extract,Hylocereus Undatus Fruit Extract,"Skin Conditioning, Skin Protecting",,,82481,,,{},2
 hypochlorous acid,Hypochlorous Acid,"Anti-Sebum, Antimicrobial, Deodorant, Oxidising",,,90748,,,{},1
 ifra certified fragrance,Ifra Certified Fragrance,Fragrance/masking agent,Fragrance/masking agent,,,,fragrance,{},0
 ifra certified fragrance & sodium gluconate,Ifra Certified Fragrance & Sodium Gluconate,Fragrance & chelating agent,Fragrance & chelating agent,,,,fragrance,{},0
@@ -1230,7 +1230,7 @@ methylsilanol mannuronate,Methylsilanol Mannuronate,"Antistatic, Skin Conditioni
 mica,Mica,"Anticaking, Bulking, Colorant, Opacifying",,,35360,,,{},8
 microcrystalline cellulose,Microcrystalline Cellulose,"Abrasive, Absorbent, Anticaking, Bulking, Emulsion Stabilising, Light Stabilizer, Opacifying, Viscosity Controlling",,,78508,,,{},1
 microcrystalline wax,Microcrystalline Wax,"Binding, Bulking, Emulsion Stabilising, Viscosity Controlling",,,92425,,,{},9
-mineral oil,Mineral Oil,Occlusive emollient,Occlusive emollient,,,2.0,,{},0
+mineral oil,Mineral Oil,Occlusive emollient,Occlusive emollient,,,2.0,,{},1
 mineral oil (paraffinum liquidum),Mineral Oil (Paraffinum Liquidum),Occlusive emollient,Occlusive emollient,,,,fungal_acne,{},0
 monascus rice ferment,Monascus/Rice Ferment,Conditioning/antioxidant ferment,Conditioning/antioxidant ferment,,,,fungal_acne,{},0
 montmorillonite,Montmorillonite,"Absorbent, Bulking, Emulsion Stabilising, Light Stabilizer, Viscosity Controlling",,,35396,,,"{""oiliness"": 1.0, ""pores"": 1.0}",1
@@ -1250,7 +1250,7 @@ myristic acid,Myristic Acid,"Cleansing, Perfuming, Surfactant - Emulsifying",Sur
 "myristic acid, glycerin, aqua, potassium hydroxide, propylene glycol, stearic acid, decyl glucoside, lauric acid, glycol distearate, cocamidopropyl betaine, xylitol, glucose, anhydroxylitol, phoenix dactylifera (date palm) extract, kojic acid dipalmitate, niacinamide, sodium pca, glyceryl stearate, phenoxyethanol, polyquaternium 7, titanium dioxide, sodium metabisulfite, butylated hydroxytoluene, vitamin e, pentaerythrityl tetra di t butyl hydroxyhydrocinnamate, disodium edta, glyceryl glucoside, alpha arbutin, purified water, kojic acid, propandiol, curcuma longa (turmeric) root extract, phenoxyethanol","Myristic Acid, Glycerin, Aqua, Potassium Hydroxide, Propylene Glycol, Stearic Acid, Decyl Glucoside, Lauric Acid, Glycol Distearate, Cocamidopropyl Betaine, Xylitol, Glucose, Anhydroxylitol, Phoenix Dactylifera (Date Palm) Extract, Kojic Acid Dipalmitate, Niacinamide, Sodium Pca, Glyceryl Stearate, Phenoxyethanol, Polyquaternium 7, Titanium Dioxide, Sodium Metabisulfite, Butylated Hydroxytoluene, Vitamin E, Pentaerythrityl Tetra Di T Butyl Hydroxyhydrocinnamate, Disodium Edta, Glyceryl Glucoside, Alpha Arbutin, Purified Water, Kojic Acid, Propandiol, Curcuma Longa (Turmeric) Root Extract, Phenoxyethanol",Brightening cleanser/wash blend,Brightening cleanser/wash blend,,,,fungal_acne; pregnancy_caution,{},0
 myristica fragrans fruit oil,Myristica Fragrans Fruit Oil,Perfuming,Emollient / fragrance,,40847,,fungal_acne,{},0
 myristyl alcohol,Myristyl Alcohol,"Emulsion Stabilising, Skin Conditioning, Skin Conditioning - Emollient, Surfactant - Foam Boosting, Viscosity Controlling",Emollient/emulsifier,,77246,,,{},0
-myristyl glucoside,Myristyl Glucoside,Cleansing,,,57196,,,{},1
+myristyl glucoside,Myristyl Glucoside,Cleansing,,,57196,,,{},2
 myristyl laurate,Myristyl Laurate,Surfactant - Cleansing,Emollient / thickener,,57197,,fungal_acne,{},0
 myristyl myristate,Myristyl Myristate,"Opacifying, Skin Conditioning, Skin Conditioning - Emollient",Emollient / thickener,,35459,5.0,comedogenic; fungal_acne,{},1
 n butyl alcohol,N-Butyl Alcohol,Solvent,Solvent,,,,drying_alcohol,{},0
@@ -1279,7 +1279,7 @@ octenidine hcl,Octenidine Hcl,Antimicrobial,,,57559,,,{},29
 octocrylene,Octocrylene,"Light Stabilizer, Uv Absorber, Uv Filter",,VI/10,35585,,chemical_filters,"{""sun"": 1.0}",16
 octyl palmitate,Octyl Palmitate,Emollient / skin-conditioning agent,Emollient / skin-conditioning agent,,,,fungal_acne,{},0
 octyldodecanol,Octyldodecanol,"Fragrance, Perfuming, Skin Conditioning - Emollient, Solvent",,,35610,,,{},23
-octyldodeceth-25,Octyldodeceth-25,"Cleansing, Surfactant - Cleansing, Surfactant - Emulsifying",,,77693,,,{},1
+octyldodeceth-25,Octyldodeceth-25,"Cleansing, Surfactant - Cleansing, Surfactant - Emulsifying",,,77693,,,{},2
 octyldodecyl myristate,Octyldodecyl Myristate,Skin Conditioning - Emollient,Emollient / skin-conditioning agent,,35627,,fungal_acne,{},1
 octyldodecyl stearoyl stearate,Octyldodecyl Stearoyl Stearate,"Skin Conditioning - Emollient, Viscosity Controlling",Emollient/skin-conditioning agent,,35635,,fungal_acne,{},0
 octyldodecyl xyloside,Octyldodecyl Xyloside,"Surfactant - Cleansing, Surfactant - Emulsifying",,,85158,,,{},4
@@ -1440,11 +1440,12 @@ peg-32 stearate,Peg-32 Stearate,"Surfactant - Cleansing, Surfactant - Emulsifyin
 peg-40 hydrogenated castor oil,Peg-40 Hydrogenated Castor Oil,"Surfactant - Cleansing, Surfactant - Emulsifying",,,78452,,,{},23
 peg-45m,Peg-45M,Humectant,,,76914,,,{},1
 peg-6 caprylic/capric glycerides,Peg-6 Caprylic/Capric Glycerides,Surfactant - Emulsifying,,,77121,,,{},2
+peg-6 stearate,Peg-6 Stearate,Surfactant - Emulsifying,,,77211,,,{},1
 peg-60 hydrogenated castor oil,Peg-60 Hydrogenated Castor Oil,"Surfactant - Cleansing, Surfactant - Emulsifying",,,77219,,,{},2
 peg-7 glyceryl cocoate,Peg-7 Glyceryl Cocoate,"Surfactant - Cleansing, Surfactant - Emulsifying",,,77274,,,{},9
 peg-75 stearate,Peg-75 Stearate,Surfactant - Cleansing,,,77300,,,{},1
 peg-8,Peg-8,"Humectant, Solvent",,,77303,,,{},6
-peg-8 caprylic/capric glycerides,Peg-8 Caprylic/Capric Glycerides,Surfactant - Emulsifying,,,77371,,,{},1
+peg-8 caprylic/capric glycerides,Peg-8 Caprylic/Capric Glycerides,Surfactant - Emulsifying,,,77371,,,{},2
 peg-9 dimethicone,Peg-9 Dimethicone,"Hair Conditioning, Skin Conditioning",,,57447,,silicones,{},1
 peg/ppg-17/6 copolymer,Peg/Ppg-17/6 Copolymer,Solvent,,,77203,,,{},7
 peg/ppg-18/18 dimethicone,Peg/Ppg-18/18 Dimethicone,Surfactant - Emulsifying,,,57121,,silicones,{},11
@@ -1470,7 +1471,7 @@ pentaerythrityl tetra-di-t-butyl hydroxyhydrocinnamate,Pentaerythrityl Tetra-Di-
 pentaerythrityl tetrabehenate,Pentaerythrityl Tetrabehenate,"Skin Conditioning - Emollient, Viscosity Controlling",Emollient/Texture enhancer,,36467,,fungal_acne,{},0
 pentaerythrityl tetraisostearate,Pentaerythrityl Tetraisostearate,"Skin Conditioning - Emollient, Surfactant - Cleansing, Surfactant - Emulsifying",Emollient/skin-conditioning agent,,36473,,fungal_acne,{},3
 pentaerythrityltetraisostearate,Pentaerythrityltetraisostearate,Emollient/skin-conditioning agent,Emollient/skin-conditioning agent,,,,fungal_acne,{},0
-pentylene glycol,Pentylene Glycol,"Skin Conditioning, Solvent",,,58983,,,{},80
+pentylene glycol,Pentylene Glycol,"Skin Conditioning, Solvent",,,58983,,,{},81
 peppermint oil,Peppermint Oil,Fragrance/cooling agent,Fragrance/cooling agent,,,,essential_oils; fungal_acne,{},0
 perfume fragrance,Perfume/Fragrance,Fragrance/masking agent,Fragrance/masking agent,,,,fragrance,{},0
 persea americana (avacado oil),Persea Americana (Avacado Oil),Emollient / skin-conditioning oil,Emollient / skin-conditioning oil,,,,fungal_acne,{},0
@@ -1481,7 +1482,7 @@ phellodendron amurense bark extract,Phellodendron Amurense Bark Extract,"Skin Co
 phenethyl alcohol,Phenethyl Alcohol,Fragrance,Preservative / fragrance,,36519,,,{},5
 phenoxy ethanol,Phenoxy Ethanol,Preservative,Preservative,,,,,{},2
 phenoxy peg 4 laurate palmitate,Phenoxy PEG-4 Laurate/Palmitate,Surfactant/emulsifier,Surfactant/emulsifier,,,,fungal_acne,{},0
-phenoxyethanol,Phenoxyethanol,"Antimicrobial, Preservative",,V/29,36522,,,{},264
+phenoxyethanol,Phenoxyethanol,"Antimicrobial, Preservative",,V/29,36522,,,{},266
 phenyl trimethicone,Phenyl Trimethicone,"Antifoaming, Hair Conditioning, Skin Conditioning",,,79701,,silicones,{},15
 phenylalanine,Phenylalanine,"Fragrance, Hair Conditioning, Skin Conditioning",,,79702,,,{},8
 phenylbenzimidazole sulfonic acid,Phenylbenzimidazole Sulfonic Acid,"Light Stabilizer, Uv Absorber, Uv Filter",,VI/6,36535,,,{},5
@@ -1497,7 +1498,7 @@ physalis angulata extract,Physalis Angulata Extract,Skin Protecting,,,82580,,,{}
 phytic acid,Phytic Acid,Chelating,,,36555,,,{},3
 phyto nutrient herb infused oil,Phyto-nutrient Herb Infused Oil,Emollient / botanical-infused carrier oil,Emollient / botanical-infused carrier oil,,,,fungal_acne,{},0
 phytonadione epoxide,Phytonadione Epoxide,Astringent,,,82371,,,{},1
-phytosphingosine,Phytosphingosine,"Hair Conditioning, Skin Conditioning",,,36557,,,"{""dryness"": 1.0, ""redness"": 1.0}",11
+phytosphingosine,Phytosphingosine,"Hair Conditioning, Skin Conditioning",,,36557,,,"{""dryness"": 1.0, ""redness"": 1.0}",12
 phytosterols,Phytosterols,Skin Conditioning,,,59386,,,{},5
 phytosteryl isostearyl cetyl stearyl behenyl dimer dilinoleate,Phytosteryl/Isostearyl/Cetyl/Stearyl/Behenyl Dimer Dilinoleate,Emollient/skin-conditioning agent,Emollient/skin-conditioning agent,,,,fungal_acne,{},0
 phytosteryl macadamiate,Phytosteryl Macadamiate,"Hair Conditioning, Skin Conditioning",,,36558,,,{},1
@@ -1598,7 +1599,7 @@ polyglyceryl-4 diisostearate/polyhydroxystearate/sebacate,Polyglyceryl-4 Diisost
 polyglyceryl-4 oleate,Polyglyceryl-4 Oleate,Surfactant - Emulsifying,,,78913,,,{},1
 polyglyceryl-6 behenate,Polyglyceryl-6 Behenate,Emulsion Stabilising,,,58563,,,{},1
 polyglyceryl-6 distearate,Polyglyceryl-6 Distearate,Surfactant - Emulsifying,,,78925,,,{},3
-polyglyceryl-6 laurate,Polyglyceryl-6 Laurate,Surfactant - Emulsifying,,,78993,,,{},1
+polyglyceryl-6 laurate,Polyglyceryl-6 Laurate,Surfactant - Emulsifying,,,78993,,,{},2
 polyglyceryl-6 pentaoleate,Polyglyceryl-6 Pentaoleate,Surfactant - Emulsifying,,,78996,,,{},1
 polyglyceryl_x001d_10 stearate,Polyglyceryl_X001D_10 Stearate,Emulsifier / surfactant,Emulsifier / surfactant,,,,fungal_acne,{},0
 polyglyceryl_x001d_6 laurate,Polyglyceryl_X001D_6 Laurate,Emulsifier/surfactant,Emulsifier/surfactant,,,,fungal_acne,{},0
@@ -1899,7 +1900,7 @@ sodium cocoyl isethionate,Sodium Cocoyl Isethionate,"Cleansing, Hair Conditionin
 sodium dna,Sodium Dna,Skin Conditioning,,,79472,,,{},6
 sodium gluconate,Sodium Gluconate,"Chelating, Skin Conditioning",,,79485,,,{},78
 sodium glycolate,Sodium Glycolate,Buffering,,,59079,,,{},1
-sodium hyaluronate,Sodium Hyaluronate,"Humectant, Skin Conditioning",Humectant / hydrator,,79556,0.0,,"{""dryness"": 1.0}",156
+sodium hyaluronate,Sodium Hyaluronate,"Humectant, Skin Conditioning",Humectant / hydrator,,79556,0.0,,"{""dryness"": 1.0}",157
 sodium hyaluronate crosspolymer,Sodium Hyaluronate Crosspolymer,"Humectant, Skin Conditioning",,,79557,,,{},22
 sodium hydroxide,Sodium Hydroxide,"Buffering, Denaturant",,III/15a,37890,,,{},106
 sodium lactate,Sodium Lactate,"Buffering, Humectant, Keratolytic",,,79577,,,{},22

@@ -25,6 +25,7 @@ def connect(path: Path = DB_PATH) -> sqlite3.Connection:
     con = sqlite3.connect(":memory:", check_same_thread=False)
     disk.backup(con)
     disk.close()
+    con.execute("PRAGMA query_only = ON")  # the in-memory copy is read-only too
     con.row_factory = sqlite3.Row
     return con
 
@@ -152,6 +153,9 @@ class Catalogue:
         """Full-text search over name, brand (with aliases) and ingredient names, prefix match
         per word."""
         words = [w for w in "".join(ch if ch.isalnum() else " " for ch in q.lower()).split() if w]
+        # Every word is an ANDed prefix term and the cost grows fast with their number, so a long
+        # query could tie up the shared connection. Real searches use a few short words.
+        words = [w[:32] for w in words[:8]]
         if not words:
             return []
         expr = " ".join(f'"{w}"*' for w in words)

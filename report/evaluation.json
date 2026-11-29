@@ -2,7 +2,7 @@
  "label_vs_components": {
   "c": {
    "relevant": 0.7246835443037974,
-   "not_relevant": 0.5707964601769911
+   "not_relevant": 0.5737463126843658
   },
   "b": {
    "relevant": 0.6507428786004136,
@@ -84,16 +84,16 @@
    "ndcg": 0.6541878400362651
   },
   "noK": {
-   "p": 0.5684210526315789,
-   "r": 0.24174827580400338,
-   "r_capped": 0.5807017543859649,
-   "ndcg": 0.5666903797089474
+   "p": 0.5578947368421052,
+   "r": 0.2402002881879043,
+   "r_capped": 0.5701754385964912,
+   "ndcg": 0.559784849313561
   },
   "noB": {
-   "p": 0.631578947368421,
-   "r": 0.24560417222955924,
-   "r_capped": 0.643859649122807,
-   "ndcg": 0.6363373029166011
+   "p": 0.6210526315789474,
+   "r": 0.2447269792471031,
+   "r_capped": 0.6333333333333333,
+   "ndcg": 0.6274120343567691
   }
  },
  "paired_vs_ours_ndcg": {
@@ -139,7 +139,7 @@
   },
   "noK": {
    "n": 19,
-   "mean_diff": 0.09217179317970921,
+   "mean_diff": 0.09907732357509562,
    "wins": 10,
    "ties": 6,
    "losses": 3,
@@ -147,11 +147,11 @@
   },
   "noB": {
    "n": 19,
-   "mean_diff": 0.022524869972055533,
+   "mean_diff": 0.031450138531887536,
    "wins": 5,
    "ties": 11,
    "losses": 3,
-   "p_value": 0.4765625
+   "p_value": 0.265625
   }
  },
  "violation_rate": 0.0,
@@ -764,10 +764,10 @@
      "ndcg": 1.0
     },
     "noK": {
-     "p": 0.4,
-     "r": 0.058823529411764705,
-     "r_capped": 0.4,
-     "ndcg": 0.34519134224686937
+     "p": 0.2,
+     "r": 0.029411764705882353,
+     "r_capped": 0.2,
+     "ndcg": 0.21398626473452756
     },
     "noB": {
      "p": 1.0,
@@ -1239,10 +1239,10 @@
      "ndcg": 0.21398626473452756
     },
     "noB": {
-     "p": 0.6,
-     "r": 0.05,
-     "r_capped": 0.6,
-     "ndcg": 0.4468535299918563
+     "p": 0.4,
+     "r": 0.03333333333333333,
+     "r_capped": 0.4,
+     "ndcg": 0.27727342735504823
     }
    },
    "top": [
@@ -1314,10 +1314,10 @@
    },
    "top": [
     "Deconstruct — Collagen & Peptide Lip Sleeping Mask",
+    "Plum — Popcorn N' Pilates Glassic Lip Balm by BodyLovin'",
     "Minimalist — Lip Balm SPF 30",
     "Foxtale — Lip Up: Freaky Rouge",
-    "Foxtale — Lip Up: Thirsty Tiramisu",
-    "Foxtale — Lip Up Plumping Lip Balm"
+    "Foxtale — Lip Up: Thirsty Tiramisu"
    ]
   },
   {

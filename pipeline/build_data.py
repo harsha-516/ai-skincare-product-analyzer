@@ -181,7 +181,7 @@ PROSE_START = re.compile(
     r"^(and|or|which|that|this|these|the|it|its|of|with|like|such as|including|ensuring|leaving|"
     r"making|all|for|to|in|our|your|is|are|helps?|reduces?|boosts?|makes?|lock|deeply|clearer|"
     r"promoting|removing|improves?|absorption|texture)\b")
-COMPOUND_SPLIT = re.compile(r"\s+(?:\(and\)|\[and\]|&)\s+")
+COMPOUND_SPLIT = re.compile(r"\s*(?:\(and\)|\[and\]|\(&\)|\[&\])\s*|\s+&\s+")
 
 
 def is_prose(t: str) -> bool:

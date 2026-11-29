@@ -13,6 +13,7 @@ import html
 import json
 import re
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from fetch_brands import extract_ingredient_blocks  # same parser as the collector
 
@@ -24,6 +25,13 @@ MANUAL_INGREDIENTS = ROOT / "data" / "manual" / "ingredients.csv"
 # Product pages found removed when the lists were collected (the page redirects to the store's
 # home page). Columns: url, reason, checked_on. These products are left out of the catalogue.
 DISCONTINUED = ROOT / "data" / "manual" / "discontinued.csv"
+
+
+def safe_image(src: str, domain: str) -> str:
+    """Keep a product photo only if it is https on the store's own CDN."""
+    parts = urlsplit(src or "")
+    ok_host = parts.hostname in {"cdn.shopify.com", domain, f"www.{domain}"}
+    return src if parts.scheme == "https" and ok_host else ""
 
 
 def load_discontinued() -> set[str]:
@@ -250,6 +258,8 @@ def load_brand_products() -> tuple[list[dict], dict]:
             tags = tags_of(p)
             skin, concerns, claims = labels_from_tags(tags)
             body = plain(p.get("body_html"))
+            # Handles are kept as the store writes them (some contain emoji); the URL is always
+            # https on the store's own domain and the frontend escapes it.
             url = f"https://{domain}/products/{p['handle']}"
             manual_text = manual.get(url)
             if manual_text:
@@ -267,7 +277,7 @@ def load_brand_products() -> tuple[list[dict], dict]:
                 "name": title, "brand": brand, "category": cat, "source_category": ptype,
                 "price": price, "mrp": mrp, "size": size_of(title, v.get("title", "")),
                 "url": url,
-                "image": images[0]["src"] if images else "",
+                "image": safe_image(images[0].get("src", "") if images else "", domain),
                 "store": domain, "in_stock": any(x.get("available", True) for x in variants),
                 "variants": [{"title": x.get("title"), "price": float(x["price"])} for x in variants][:8],
                 "skin_types": [s for s in skin if s != "sensitive"],

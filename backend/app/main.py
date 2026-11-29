@@ -19,6 +19,7 @@ from urllib.parse import quote, quote_plus
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -37,10 +38,43 @@ async def lifespan(_: FastAPI):
 app = FastAPI(title="SkinAnalyzer API", version="1.0.0", lifespan=lifespan,
               docs_url="/api/docs", redoc_url=None, openapi_url="/api/openapi.json")
 
+MAX_BODY = 20_000  # bytes; a full analysis profile is well under 2 KB
+
+# The site loads code only from itself and jsDelivr (transformers.js, MediaPipe and their wasm),
+# fonts from Google Fonts, product photos from Shopify's CDN and the MediaPipe face model from
+# Google Cloud Storage. Inline style attributes are used throughout; inline scripts are not.
+CSP = ("default-src 'self'; "
+       "script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; "
+       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+       "font-src https://fonts.gstatic.com; "
+       "img-src 'self' data: blob: https://cdn.shopify.com; "
+       "connect-src 'self' https://cdn.jsdelivr.net https://storage.googleapis.com; "
+       "worker-src 'self' blob:; "
+       "object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'")
+SECURITY_HEADERS = {
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+}
+
+
 @app.middleware("http")
-async def revalidate_frontend(request, call_next):
-    # Browsers revalidate frontend files (cheap 304 via ETag) so updates show up immediately.
+async def headers_and_limits(request, call_next):
+    if request.method == "POST":
+        try:
+            size = int(request.headers.get("content-length") or 0)
+        except ValueError:
+            size = MAX_BODY + 1
+        if size > MAX_BODY:
+            return JSONResponse({"detail": "Request body too large"}, status_code=413)
     response = await call_next(request)
+    for k, v in SECURITY_HEADERS.items():
+        response.headers.setdefault(k, v)
+    # The Swagger UI at /api/docs needs an inline script, so it gets no CSP.
+    if not request.url.path.startswith(("/api/docs", "/api/openapi")):
+        response.headers.setdefault("Content-Security-Policy", CSP)
+    # Browsers revalidate frontend files (cheap 304 via ETag) so updates show up immediately.
     if not request.url.path.startswith("/api"):
         response.headers.setdefault("Cache-Control", "no-cache")
     return response
@@ -54,6 +88,11 @@ if origins:
 
 
 # --------------------------------------------------------------------------- serialisers
+def https_only(url: str) -> str:
+    """Links and images reach the page only as https URLs (never javascript: or data:)."""
+    return url if isinstance(url, str) and url.startswith("https://") else ""
+
+
 def key_actives(p: Product, cat: Catalogue) -> list[dict]:
     """Strongest ingredient behind each fully matched concern, grouped by ingredient."""
     by_ing: dict[str, list[str]] = {}
@@ -71,7 +110,8 @@ def shop_links(p: Product) -> list[dict]:
     q = f"{p.brand} {q}".strip()
     slug = re.sub(r"[^a-z0-9]+", "-", q.lower()).strip("-")
     return [
-        {"store": "official", "label": f"{p.brand} official store", "url": p.url, "exact": True},
+        {"store": "official", "label": f"{p.brand} official store", "url": https_only(p.url),
+         "exact": True},
         {"store": "amazon", "label": "Amazon", "url": f"https://www.amazon.in/s?k={quote_plus(q)}", "exact": False},
         {"store": "flipkart", "label": "Flipkart", "url": f"https://www.flipkart.com/search?q={quote_plus(q)}", "exact": False},
         {"store": "nykaa", "label": "Nykaa", "url": f"https://www.nykaa.com/search/result/?q={quote_plus(q)}", "exact": False},
@@ -86,7 +126,8 @@ def product_summary(p: Product, cat: Catalogue) -> dict:
         "id": p.id, "name": p.name, "brand": p.brand, "category": p.category,
         "price": p.price, "mrp": p.mrp, "effective_price": p.effective_price,
         "discount_pct": round(100 * (1 - p.price / p.mrp)) if p.mrp else 0,
-        "size": p.size, "url": p.url, "image": p.image_url, "store": p.store,
+        "size": p.size, "url": https_only(p.url), "image": https_only(p.image_url),
+        "store": p.store,
         "in_stock": p.in_stock, "rating": p.rating, "reviews": p.reviews,
         "skin_types": p.skin_types, "families": sorted(p.families),
         "completeness": p.completeness, "has_full_list": p.has_full_list,
@@ -137,9 +178,14 @@ SORTS = {
 
 @app.get("/api/products")
 def list_products(
-    q: str = "", category: str | None = None, max_price: float | None = Query(None, ge=0),
-    concern: str | None = None, skin_type: str | None = None, brand: list[str] = Query(default=[]),
-    avoid: list[str] = Query(default=[], description="Ingredient families to exclude"),
+    q: str = Query("", max_length=100),
+    category: str | None = Query(None, max_length=40),
+    max_price: float | None = Query(None, ge=0),
+    concern: str | None = Query(None, max_length=40),
+    skin_type: str | None = Query(None, max_length=40),
+    brand: list[str] = Query(default=[], max_length=20),
+    avoid: list[str] = Query(default=[], max_length=20,
+                             description="Ingredient families to exclude"),
     sort: Literal["featured", "price_asc", "price_desc", "discount", "relevance"] = "featured",
     page: int = Query(1, ge=1), page_size: int = Query(24, ge=1, le=100),
 ):
@@ -223,15 +269,16 @@ def get_ingredient(key: str):
 
 
 class ProfileIn(BaseModel):
-    skin_type: str
+    # Size caps keep one request cheap; the real form sends far less than these.
+    skin_type: str = Field(max_length=20)
     sensitivity: Literal["low", "high"] = "low"
-    concerns: list[str] = Field(default_factory=list)
-    category: str = "any"
+    concerns: list[str] = Field(default_factory=list, max_length=10)
+    category: str = Field("any", max_length=40)
     budget_min: float = 0
     budget_max: float = 1000
-    avoid_families: list[str] = Field(default_factory=list)
-    avoid_ingredients: list[str] = Field(default_factory=list)
-    prefer_ingredients: list[str] = Field(default_factory=list)
+    avoid_families: list[str] = Field(default_factory=list, max_length=20)
+    avoid_ingredients: list[str] = Field(default_factory=list, max_length=50)
+    prefer_ingredients: list[str] = Field(default_factory=list, max_length=50)
     limit: int = Field(5, ge=1, le=50)
 
 

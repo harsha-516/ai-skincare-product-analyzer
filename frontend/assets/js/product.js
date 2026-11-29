@@ -64,12 +64,12 @@ async function main() {
           <div><span>Ingredient list</span><b>${LIST_QUALITY[p.completeness]}</b></div>
         </div>
         <div class="card card-soft" style="padding:20px">
-          <h4 style="margin-bottom:12px">Where to buy</h4>
+          <h3 class="h-sm" style="margin-bottom:12px">Where to buy</h3>
           ${shopLinks(p)}
           <p class="xs subtle" style="margin-top:12px">The brand link opens this exact product. Marketplace buttons search that store for it; their prices are not collected automatically.</p>
         </div>
         <div class="row" style="margin-top:16px"><a class="btn" href="analyze.html">Check if it suits me</a></div>
-        ${flags.length ? `<div class="stack" style="margin-top:28px;--gap:8px"><h4>Worth knowing</h4>
+        ${flags.length ? `<div class="stack" style="margin-top:28px;--gap:8px"><h3 class="h-sm">Worth knowing</h3>
           ${flags.map((f) => `<div class="notice" style="padding:12px 14px">${icon("alert")}<span><b style="color:var(--ink)">${esc(FAMILY_SHORT[f])}.</b> ${esc(FLAG_NOTE[f])}</span></div>`).join("")}</div>` : ""}
       </div>
     </section>

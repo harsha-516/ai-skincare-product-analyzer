@@ -47,6 +47,9 @@ ML only (Python 3.12, `requirements-ml.txt`, not needed by the site or CI):
   refuses cross-domain redirects. Copy ingredient lists exactly as written; when unsure, log `not_found`.
 - `data/manual/todo_ingredients.csv`, `data/processed/`, `data/skincare.db` and `report/*` are generated: rebuild,
   don't hand-edit. Hand-copied lists in `data/manual/ingredients.csv` are trusted as full lists (`ingredients_source = manual`).
+- **Security headers / CSP** are set in `backend/app/main.py` (`CSP`, `SECURITY_HEADERS`). No inline scripts or
+  `on...=` attributes in HTML/JS (a test enforces it); add new external hosts to the CSP deliberately. Inputs are
+  size-capped (search 100 chars / 8 words, list fields, 20 KB POST bodies). Links and images go out https-only.
 - Server requirements stay light: ML packages only in `requirements-ml.txt`. Line length 100 (ruff E, F, I).
 
 ## Git and GitHub (owner's preferences)
@@ -60,7 +63,9 @@ ML only (Python 3.12, `requirements-ml.txt`, not needed by the site or CI):
 
 ## Status (2026-11-29)
 
-- Catalogue: 500 products, 11 brands; 357 (71%) with full lists, token match 94.95%. Bare Anatomy retired (store moved).
+- Catalogue: 500 products, 11 brands; 357 (71%) with full lists, token match 95.06%. Bare Anatomy retired (store moved).
+- Tests: 544 (pytest) incl. QA suites `test_qa_*.py` (API, recommender invariants on 400 random profiles, data
+  integrity, frontend wiring, HTML/CSS accessibility, photo models) and `test_security.py`.
 - Evaluation: 0% rule violations in top 5; P@5 0.632, NDCG@5 0.659 vs best baseline ~0.5; default weights kept.
 - Open: human labels for `eval/labels_todo.csv` → `eval/labels.csv`; reviewer columns in
   `report/manual_check_sample.csv`; better photo-model test data with skin-tone labels and real selfies (see

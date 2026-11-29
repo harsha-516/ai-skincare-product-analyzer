@@ -26,6 +26,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import urllib.robotparser
+import zlib
 from datetime import date
 from pathlib import Path
 
@@ -63,8 +64,22 @@ class MovedStore(Exception):
 
 
 def same_store(url: str, final: str) -> bool:
-    host = lambda u: urllib.parse.urlsplit(u).hostname.removeprefix("www.")  # noqa: E731
-    return host(url) == host(final)
+    host = lambda u: (urllib.parse.urlsplit(u).hostname or "").removeprefix("www.")  # noqa: E731
+    return bool(host(url)) and host(url) == host(final)
+
+
+class _SameStoreRedirects(urllib.request.HTTPRedirectHandler):
+    """Follow a redirect only to https on the same store, so a moved or hijacked store can
+    never make the script request another host (checked before the request, not after)."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not newurl.startswith("https://") or not same_store(req.full_url, newurl):
+            raise MovedStore(newurl)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+_OPENER = urllib.request.build_opener(_SameStoreRedirects)
+MAX_BYTES = 30_000_000  # one feed page is well under 5 MB
 
 
 def get(url: str, timeout: int = 30, retries: int = 4) -> tuple[int, bytes]:
@@ -75,12 +90,17 @@ def get(url: str, timeout: int = 30, retries: int = 4) -> tuple[int, bytes]:
     for attempt in range(retries + 1):
         req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Encoding": "gzip"})
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as r:
+            with _OPENER.open(req, timeout=timeout) as r:
                 if not same_store(url, r.geturl()):
                     raise MovedStore(r.geturl())
-                body = r.read()
+                body = r.read(MAX_BYTES + 1)
+                if len(body) > MAX_BYTES:
+                    return 0, b""
                 if r.headers.get("Content-Encoding") == "gzip":
-                    body = gzip.decompress(body)
+                    d = zlib.decompressobj(31)  # gzip, with a cap against decompression bombs
+                    body = d.decompress(body, MAX_BYTES * 4)
+                    if d.unconsumed_tail:
+                        return 0, b""
                 return r.status, body
         except MovedStore:
             raise

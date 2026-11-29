@@ -82,6 +82,10 @@ def validate(u: Profile, cat: Catalogue) -> list[str]:
     return errors
 
 
+def _squash(text: str) -> str:
+    return "".join(ch for ch in text.lower() if ch.isalnum())
+
+
 def exclusion_reason(p: Product, u: Profile, cat: Catalogue) -> str | None:
     if u.category != "any" and p.category != u.category:
         return "category"
@@ -97,6 +101,12 @@ def exclusion_reason(p: Product, u: Profile, cat: Catalogue) -> str | None:
         avoid_ids = {cat.by_key[k].id for k in u.avoid_ingredients if k in cat.by_key}
         if avoid_ids & p.ingredient_id_set:
             return "restricted"
+        # The same ingredient written on the label but not matched to its entry is still on it.
+        if p.unmatched:
+            avoided = {_squash(n) for k in u.avoid_ingredients if k in cat.by_key
+                       for n in (k, cat.by_key[k].name)}
+            if avoided & {_squash(t) for t in p.unmatched}:
+                return "restricted"
     return None
 
 

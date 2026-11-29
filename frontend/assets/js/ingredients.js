@@ -44,7 +44,7 @@ renderGuides();
 guideCounts();
 
 // ----------------------------------------------------------------------- lookup table
-$("#family").innerHTML += Object.keys(meta.families).map((f) => `<option value="${f}">Flagged: ${esc(FAMILY_SHORT[f])}</option>`).join("");
+$("#family").innerHTML += Object.keys(meta.families).map((f) => `<option value="${esc(f)}">Flagged:${esc(FAMILY_SHORT[f])}</option>`).join("");
 export function meter(v) {
   if (v == null) return '<span class="xs subtle">Not rated</span>';
   const cls = v <= 1 ? "low" : v <= 2 ? "mid" : "";

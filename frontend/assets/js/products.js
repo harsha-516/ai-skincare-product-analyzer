@@ -14,6 +14,10 @@ const state = {
   brand: p.getAll("brand"), avoid: p.getAll("avoid"), sort: p.get("sort") || "featured",
   page: Number(p.get("page")) || 1,
 };
+// Unknown values in a hand-edited or old link would crash the chip labels below.
+if (!(state.concern in CONCERN_SHORT)) state.concern = "";
+if (!(state.skin_type in SKIN)) state.skin_type = "";
+state.avoid = state.avoid.filter((f) => f in FAMILY_SHORT);
 
 const radio = (name, value, label, extra = "") =>
   `<label><input type="radio" name="${name}" value="${esc(value)}"${state[name] === value ? " checked" : ""}> ${esc(label)}${extra}</label>`;

@@ -31,7 +31,7 @@ async function hero() {
         <p class="xs subtle" style="margin-top:8px">${num(r.total - r.eligible)} of ${num(r.total)} products filtered out by these rules</p>
       </div>`;
     if (top.warnings.length) {
-      $("#pv-warn").innerHTML = `<h4 class="is-warn">Worth knowing</h4><ul class="check-list">${top.warnings.map((t) => `<li>${icon("alert")}<span>${esc(t)}</span></li>`).join("")}</ul>`;
+      $("#pv-warn").innerHTML = `<h3 class="is-warn">Worth knowing</h3><ul class="check-list">${top.warnings.map((t) => `<li>${icon("alert")}<span>${esc(t)}</span></li>`).join("")}</ul>`;
       $("#pv-warn").classList.remove("hidden");
     }
     carton(p.id);
@@ -76,7 +76,7 @@ async function concernsAndStats() {
     <a class="brand-tile reveal" href="products.html?brand=${encodeURIComponent(b)}"><span><strong>${esc(b)}</strong>
       <span class="xs subtle" style="display:block">${num(n)} products</span><span class="xs subtle" style="display:block">${esc(m.stores[b]?.domain || "")}</span></span>${icon("arrow")}</a>`).join("");
   $("#concerns").innerHTML = Object.entries(m.concerns).map(([k, label], i) => `
-    <a class="tile reveal" href="products.html?concern=${k}" style="--tile:${TILE_TINTS[i % TILE_TINTS.length]}">
+    <a class="tile reveal" href="products.html?concern=${encodeURIComponent(k)}" style="--tile:${TILE_TINTS[i % TILE_TINTS.length]}">
       <div class="icon-badge">${icon(CONCERN_ICON[k])}</div>
       <div><h3>${esc(CONCERN_SHORT[k] || label)}</h3><p class="small muted" style="margin-top:4px">${num(m.concern_counts[k])} products with a targeted active</p></div>
     </a>`).join("");
@@ -84,10 +84,13 @@ async function concernsAndStats() {
 }
 
 const FAV_CATS = ["Serum", "Sunscreen", "Moisturiser", "Cleanser"];
+let favSeq = 0;
 async function favourites(cat) {
+  const mine = ++favSeq; // a slow response for an earlier tab must not overwrite the current one
   $$("#fav-tabs .chip").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.c === cat)));
   $("#favourites").innerHTML = skeletonCards(4);
   const r = await api.products({ category: cat, sort: "featured", page_size: 4 });
+  if (mine !== favSeq) return;
   $("#favourites").innerHTML = r.items.map((p) => productCard(p)).join("");
 }
 $("#fav-tabs").innerHTML = FAV_CATS.map((c) => `<button type="button" class="chip" data-c="${c}">${c}</button>`).join("");

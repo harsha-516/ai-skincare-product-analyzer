@@ -215,7 +215,7 @@ function applySuggestions(sg) {
   }
   if (sg.acne) {
     const box = $('input[name="concern"][value="acne"]');
-    if (box.checked) done.acne = true;
+    if (box.checked) { /* the user already chose it: do not claim it was suggested */ }
     else if (all("concern").length >= 4) notes.push("Breakouts was not added because four concerns are already ticked.");
     else { box.checked = true; box.dispatchEvent(new Event("change", { bubbles: true })); done.acne = true; }
   }
@@ -226,24 +226,32 @@ function applySuggestions(sg) {
   $("#ai-note").textContent = notes.join(" ");
 }
 
+let aiRun = 0; // bumped when the photo changes, so a slow result never lands in a newer photo's card
+
 async function runAI(res) {
+  const my = ++aiRun;
   const box = $("#ai-out");
+  if (!box) return;
   box.innerHTML = `<div class="notice">${icon("camera")}<span>Loading the AI model (about ${MODEL_SIZE_MB} MB, first time only)…</span></div>`;
   try {
     await preload();
+    if (my !== aiRun || !box.isConnected) return;
     box.innerHTML = `<div class="notice">${icon("camera")}<span>Analysing your photo on this device…</span></div>`;
     const ai = await analyseSkin(res.faceCanvas);
+    if (my !== aiRun || !box.isConnected) return;
     const card = aiCard(ai);
     box.innerHTML = card.html;
     $("#ai-apply")?.addEventListener("click", () => applySuggestions(card.sg));
   } catch (err) {
     console.warn("AI model failed", err);
+    if (my !== aiRun || !box.isConnected) return;
     box.innerHTML = `<div class="notice">${icon("info")}<span>The AI model could not load, so your answers are used.</span></div>`;
   }
 }
 
 async function handleFile(file) {
   if (!file || !file.type.startsWith("image/")) return;
+  aiRun++;
   const out = $("#photo-out");
   out.innerHTML = `<div class="notice">${icon("camera")}<span>Checking your photo…</span></div>`;
   try {
@@ -253,13 +261,20 @@ async function handleFile(file) {
       <ul class="checks">${res.checks.map((c) => `<li>${icon(c.ok === null ? "info" : c.ok ? "check" : "x", c.ok === null ? "na" : c.ok ? "ok" : "bad")}<span>${esc(c.label)}</span></li>`).join("")}</ul>
       <button type="button" class="btn btn-sm" id="photo-clear">${icon("x")} Remove photo</button></div></div><div id="ai-out"></div>`;
     $("#photo-canvas").append(res.canvas);
-    $("#photo-clear").addEventListener("click", () => { out.innerHTML = ""; $("#photo").value = ""; });
+    $("#photo-clear").addEventListener("click", () => {
+      aiRun++;
+      out.innerHTML = ""; $("#photo").value = "";
+      applied = null;
+      try { sessionStorage.removeItem(AI_KEY); } catch {}
+      onChange();
+    });
     if (res.faceCanvas) runAI(res);
   } catch {
     out.innerHTML = `<div class="alert">${icon("alert")}<span>That file could not be read as an image.</span></div>`;
   }
 }
 $("#photo").addEventListener("change", (e) => handleFile(e.target.files[0]));
+$("#accuracy-link")?.addEventListener("click", () => { $("#accuracy").open = true; });
 const drop = $("#drop");
 drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("drag"); });
 drop.addEventListener("dragleave", () => drop.classList.remove("drag"));
@@ -327,12 +342,12 @@ async function submit(more = false) {
     const removed = r.total - r.eligible;
     res.innerHTML = `
       <div class="results-head">
-        <div><span class="eyebrow">Your shortlist</span><h1 style="font-size:clamp(2.2rem,4.5vw,3.4rem);margin-top:12px">${r.eligible ? `${num(r.eligible)} products fit your rules` : "Nothing fits every rule yet"}</h1>
+        <div><span class="eyebrow">Your shortlist</span><h2 style="font-size:clamp(2.2rem,4.5vw,3.4rem);margin-top:12px">${r.eligible ? `${num(r.eligible)} products fit your rules` : "Nothing fits every rule yet"}</h2>
           <div class="tags" style="margin-top:16px">${summaryTags(u)}</div>${aiResultsLine(u)}</div>
         <button class="btn" id="edit">${icon("back")} Edit answers</button>
       </div>
       <div class="card funnel" style="margin-bottom:28px">
-        <div class="row" style="justify-content:space-between"><h4>From ${num(r.total)} products to your shortlist</h4><span class="small muted">${num(removed)} removed by your rules</span></div>
+        <div class="row" style="justify-content:space-between"><h3>From ${num(r.total)} products to your shortlist</h3><span class="small muted">${num(removed)} removed by your rules</span></div>
         <div class="funnel-bar" aria-hidden="true">${r.eligible ? `<span style="width:${(r.eligible / r.total) * 100}%;background:var(--green)"></span>` : ""}
           ${FUNNEL.map(([k, , c]) => r.excluded[k] ? `<span style="width:${(r.excluded[k] / r.total) * 100}%;background:${c}" title="${num(r.excluded[k])}"></span>` : "").join("")}</div>
         <div class="funnel-legend">${r.eligible ? `<span class="pass"><i style="background:var(--green)"></i><b>${num(r.eligible)}</b> eligible, ranked below</span>` : ""}

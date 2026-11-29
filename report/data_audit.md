@@ -34,8 +34,8 @@ Target: at least 1,000 products retained → **not met** (500). Indian brand sto
 
 | Ingredient information | Products | Share |
 |---|---|---|
-| Full INCI list, complete | 344 | 68.8% |
-| Full INCI list, partly matched | 13 | 2.6% |
+| Full INCI list, complete | 345 | 69.0% |
+| Full INCI list, partly matched | 12 | 2.4% |
 | Key actives from name/description only | 103 | 20.6% |
 | No ingredient information | 40 | 8.0% |
 
@@ -61,12 +61,12 @@ Reference vocabulary: 30,079 EU CosIng INCI entries plus 1,298 CureSkin flagged 
 
 | Match method | Tokens | Share |
 |---|---|---|
-| exact | 9,115 | 85.87% |
-| variant | 831 | 7.83% |
+| exact | 9,143 | 85.98% |
+| variant | 833 | 7.83% |
 | fuzzy | 133 | 1.25% |
-| unmatched | 536 | 5.05% |
+| unmatched | 525 | 4.94% |
 
-Tokens mapped to a reference entry: **94.95%**.
+Tokens mapped to a reference entry: **95.06%**.
 
 Before matching, the parser removes text that is not an ingredient: **47 claims** ("paraben free", "IFRA certified", "more details") and **76 prose fragments removed** (sentences pasted into the ingredient field). Compound tokens such as `a (and) b` or `a & b` are split and each part is matched. Prose fragments and unmatched tokens are still scanned with keyword rules (`family_of_unmatched`), so a restricted ingredient outside the vocabulary, such as "rose oil", still triggers the restriction filter.
 
