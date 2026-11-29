@@ -13,3 +13,4 @@ Robots (mcaffeine.com/robots.txt): User-agent * allows / and /products/ (only ca
 
 ## Progress
 2026-11-28 mCaffeine: found 0, image_only 0, not_found 35, page_error 0, blocked 0, out_of_scope 0, left 0. Brand done; caveat: no list anywhere on site as checked, a person should eyeball 2-3 pages.
+merge_chrome_parts: added 0 lists, 0 log rows; total lists 286, logged 478, left 0; left per brand none; status found 286, page_error 50, not_found 142; duplicates none; short lists squalane-100 (checked, real)

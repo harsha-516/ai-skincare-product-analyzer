@@ -7,3 +7,5 @@
 
 ## Progress
 2026-11-28 Re'equil: found 21, page_error 1 (gift 6gm sunscreen URL redirects to home), left 0. Mini and gift variants show the same list as full size. Acne gel list starts with Neopentyl Glycol Diheptanoate (no Aqua first on page).
+
+2026-11-29 merge_chrome_parts.py: added 0 lists, 0 log rows; total lists 286, logged 478, left 0; status found 286, page_error 50, not_found 142; duplicates none; short 1 (https://beminimalist.co/products/squalane-100).
