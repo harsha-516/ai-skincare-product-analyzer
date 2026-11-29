@@ -1,0 +1,262 @@
+{
+  "skin_type": {
+    "n": 1945,
+    "classes": [
+      "dry",
+      "normal",
+      "oily"
+    ],
+    "class_counts": [
+      625,
+      698,
+      622
+    ],
+    "accuracy": 0.5125964010282776,
+    "macro_f1": 0.5009371755230903,
+    "majority_baseline": 0.3588688946015424,
+    "per_class": {
+      "dry": {
+        "precision": 0.5114873035066505,
+        "recall": 0.6768
+      },
+      "normal": {
+        "precision": 0.6622516556291391,
+        "recall": 0.28653295128939826
+      },
+      "oily": {
+        "precision": 0.4583333333333333,
+        "recall": 0.6012861736334405
+      }
+    },
+    "confusion_matrix": [
+      [
+        423,
+        52,
+        150
+      ],
+      [
+        206,
+        200,
+        292
+      ],
+      [
+        198,
+        50,
+        374
+      ]
+    ],
+    "dataset": "FaceSkinType, oily / dry / normal folders",
+    "calibration": [
+      {
+        "bucket": "0.4-0.5",
+        "n": 1295,
+        "accuracy": 0.5258687258687259,
+        "mean_confidence": 0.4418906569480896
+      },
+      {
+        "bucket": "0.5-0.6",
+        "n": 190,
+        "accuracy": 0.8210526315789474,
+        "mean_confidence": 0.5271464586257935
+      },
+      {
+        "bucket": "0.6-0.7",
+        "n": 1,
+        "accuracy": 1.0,
+        "mean_confidence": 0.6155101656913757
+      },
+      {
+        "bucket": "0.7-0.8",
+        "n": 0,
+        "accuracy": null,
+        "mean_confidence": null
+      },
+      {
+        "bucket": "0.8-0.9",
+        "n": 0,
+        "accuracy": null,
+        "mean_confidence": null
+      },
+      {
+        "bucket": "0.9-1.0",
+        "n": 0,
+        "accuracy": null,
+        "mean_confidence": null
+      }
+    ],
+    "ece": 0.0848217285077799,
+    "mean_confidence": 0.43505752086639404,
+    "threshold": null
+  },
+  "skin_type_crops": {
+    "n": 112,
+    "classes": [
+      "dry",
+      "normal",
+      "oily"
+    ],
+    "class_counts": [
+      38,
+      35,
+      39
+    ],
+    "accuracy": 0.45535714285714285,
+    "macro_f1": 0.36070336391437313,
+    "majority_baseline": 0.3482142857142857,
+    "per_class": {
+      "dry": {
+        "precision": 0.5238095238095238,
+        "recall": 0.5789473684210527
+      },
+      "normal": {
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "oily": {
+        "precision": 0.4142857142857143,
+        "recall": 0.7435897435897436
+      }
+    },
+    "confusion_matrix": [
+      [
+        22,
+        0,
+        16
+      ],
+      [
+        10,
+        0,
+        25
+      ],
+      [
+        10,
+        0,
+        29
+      ]
+    ],
+    "dataset": "Normal/Dry/Oily Skin type close-ups",
+    "calibration": [
+      {
+        "bucket": "0.4-0.5",
+        "n": 75,
+        "accuracy": 0.44,
+        "mean_confidence": 0.4460746645927429
+      },
+      {
+        "bucket": "0.5-0.6",
+        "n": 15,
+        "accuracy": 0.8666666666666667,
+        "mean_confidence": 0.5282214879989624
+      },
+      {
+        "bucket": "0.6-0.7",
+        "n": 1,
+        "accuracy": 1.0,
+        "mean_confidence": 0.6007521748542786
+      },
+      {
+        "bucket": "0.7-0.8",
+        "n": 0,
+        "accuracy": null,
+        "mean_confidence": null
+      },
+      {
+        "bucket": "0.8-0.9",
+        "n": 0,
+        "accuracy": null,
+        "mean_confidence": null
+      },
+      {
+        "bucket": "0.9-1.0",
+        "n": 0,
+        "accuracy": null,
+        "mean_confidence": null
+      }
+    ],
+    "ece": 0.052960047764437544,
+    "mean_confidence": 0.4459112286567688,
+    "threshold": null
+  },
+  "acne": {
+    "n": 2813,
+    "classes": [
+      "no acne",
+      "acne"
+    ],
+    "class_counts": [
+      1945,
+      868
+    ],
+    "accuracy": 0.6690366157127622,
+    "macro_f1": 0.6364656881831703,
+    "majority_baseline": 0.6914326341983648,
+    "per_class": {
+      "no acne": {
+        "precision": 0.7964912280701755,
+        "recall": 0.7002570694087403
+      },
+      "acne": {
+        "precision": 0.471441523118767,
+        "recall": 0.5990783410138248
+      }
+    },
+    "confusion_matrix": [
+      [
+        1362,
+        583
+      ],
+      [
+        348,
+        520
+      ]
+    ],
+    "dataset": "FaceSkinType, acne folder vs the other three",
+    "calibration": [
+      {
+        "bucket": "0.4-0.5",
+        "n": 0,
+        "accuracy": null,
+        "mean_confidence": null
+      },
+      {
+        "bucket": "0.5-0.6",
+        "n": 435,
+        "accuracy": 0.5103448275862069,
+        "mean_confidence": 0.546539306640625
+      },
+      {
+        "bucket": "0.6-0.7",
+        "n": 327,
+        "accuracy": 0.4892966360856269,
+        "mean_confidence": 0.6446799039840698
+      },
+      {
+        "bucket": "0.7-0.8",
+        "n": 282,
+        "accuracy": 0.5070921985815603,
+        "mean_confidence": 0.7479231357574463
+      },
+      {
+        "bucket": "0.8-0.9",
+        "n": 323,
+        "accuracy": 0.5758513931888545,
+        "mean_confidence": 0.8534323573112488
+      },
+      {
+        "bucket": "0.9-1.0",
+        "n": 1446,
+        "accuracy": 0.809820193637621,
+        "mean_confidence": 0.9688686728477478
+      }
+    ],
+    "ece": 0.161433346471539,
+    "mean_confidence": 0.8304699063301086,
+    "threshold": {
+      "threshold": 0.89,
+      "accuracy": 0.8252427184466019,
+      "coverage": 0.4669084315503173,
+      "n": 515
+    },
+    "positive_calls": 1103
+  }
+}

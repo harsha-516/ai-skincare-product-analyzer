@@ -1,8 +1,9 @@
 // Module 2, steps 1–2 (report section 4.3.2): detect the face and check image quality.
 // Runs entirely in the browser. The photo is never uploaded or stored.
 //
-// Skin-characteristic estimates (the transfer-learning CNN, steps 3–7) are not shipped yet;
-// until that model is trained and evaluated, the profile comes from the questionnaire only.
+// For one usable face it also returns `faceCanvas`, an unmarked crop of the face (box enlarged by
+// about 15%) that skin-model.js feeds to the open-source skin type and acne models, also in the
+// browser. The questionnaire answers always stay in charge.
 
 export const THRESHOLDS = {
   minSide: 300,        // pixels on the shorter side of the original image
@@ -102,6 +103,23 @@ function meanOver(g, w, region) {
   return n ? s / n : 0;
 }
 
+const CROP_MARGIN = 0.15;
+
+// Unmarked crop of the face box from the original image (not the downscaled working copy).
+function cropFace(img, box, scale) {
+  const bw = box.width / scale;
+  const bh = box.height / scale;
+  const x0 = Math.max(0, Math.floor(box.originX / scale - bw * CROP_MARGIN));
+  const y0 = Math.max(0, Math.floor(box.originY / scale - bh * CROP_MARGIN));
+  const x1 = Math.min(img.naturalWidth, Math.ceil(box.originX / scale + bw * (1 + CROP_MARGIN)));
+  const y1 = Math.min(img.naturalHeight, Math.ceil(box.originY / scale + bh * (1 + CROP_MARGIN)));
+  const out = document.createElement("canvas");
+  out.width = Math.max(1, x1 - x0);
+  out.height = Math.max(1, y1 - y0);
+  out.getContext("2d").drawImage(img, x0, y0, out.width, out.height, 0, 0, out.width, out.height);
+  return out;
+}
+
 export async function checkPhoto(img) {
   const { canvas, ctx, w, h } = toWorkingCanvas(img);
   const g = grayscale(ctx.getImageData(0, 0, w, h).data, w, h);
@@ -155,6 +173,11 @@ export async function checkPhoto(img) {
     label: sOk ? `Sharp enough (focus score ${sharp.toFixed(0)})` : `Looks blurry (focus score ${sharp.toFixed(0)}, needs ${THRESHOLDS.minSharpness}). Hold still or tap to focus.`,
   });
 
+  // Unmarked crop for the AI models: only for exactly one face in a usable photo.
+  const usable = checks.every((c) => c.ok !== false);
+  const faceBox = faces && faces.length === 1 ? faces[0].boundingBox : null;
+  const faceCanvas = usable && faceBox ? cropFace(img, faceBox, w / img.naturalWidth) : null;
+
   // Draw the face box on the preview.
   if (faces && faces.length) {
     ctx.strokeStyle = "#b9684a";
@@ -165,6 +188,5 @@ export async function checkPhoto(img) {
     }
   }
 
-  const usable = checks.every((c) => c.ok !== false);
-  return { canvas, checks, usable, faceError };
+  return { canvas, checks, usable, faceError, faceBox, faceCanvas };
 }
