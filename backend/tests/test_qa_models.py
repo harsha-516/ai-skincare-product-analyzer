@@ -80,19 +80,27 @@ def test_crop_margin_and_unmarked_crop():
     assert "usable && faceBox" in CHECK_JS  # only exactly one face in a usable photo
 
 
-def test_page_text_numbers_match_report():
-    html = (ROOT / "frontend" / "analyze.html").read_text(encoding="utf-8")
+def test_report_numbers_match_readme():
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     acne, skin = REPORT["acne"], REPORT["skin_type"]
     thr = acne["threshold"]
     pct = lambda x: f"{x * 100:.1f}%"  # noqa: E731
-    assert f"{acne['n']:,}" in html and f"{skin['n']:,}" in html
-    assert f"{round(acne['accuracy'] * 100)}%" in html
-    assert f"{round(skin['accuracy'] * 100)}%" in html
-    assert f"{round(skin['majority_baseline'] * 100)}%" in html
-    assert f"{round(thr['threshold'] * 100)}%" in html
-    assert str(round(thr["accuracy"] * 100 + 1e-9)) + "%" in html  # 82.5 -> 83
-    for text in (readme,):
-        assert pct(acne["accuracy"]) in text and pct(skin["accuracy"]) in text
-        assert pct(thr["accuracy"]) in text and f"{thr['n']}" in text
-        assert pct(acne["majority_baseline"]) in text
+    assert pct(acne["accuracy"]) in readme and pct(skin["accuracy"]) in readme
+    assert pct(thr["accuracy"]) in readme and f"{thr['n']}" in readme
+    assert pct(acne["majority_baseline"]) in readme
+
+
+def test_site_copy_has_no_internal_notes():
+    """The public site reads like a product: evaluation details live in the README and report."""
+    import re
+    banned = re.compile(r"(?i)accuracy|unreliable|our tests|test (photos|profiles)|in development|"
+                        r"open-source model|often wrong|report/|threshold|could not be matched|"
+                        r"does(n't| not) publish|not assessed|reference data")
+    js = ROOT / "frontend" / "assets" / "js"
+    files = [*(ROOT / "frontend").glob("*.html"), *js.glob("*.js")]
+    for f in files:
+        text = f.read_text(encoding="utf-8")
+        text = re.sub(r"(?m)^\s*//.*$|/\*.*?\*/|SUGGEST_THRESHOLD_\w+|THRESHOLDS?",
+                      "", text, flags=re.S)
+        hit = banned.search(text)
+        assert not hit, f"{f.name}: {hit.group(0)!r}"

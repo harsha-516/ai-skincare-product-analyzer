@@ -128,7 +128,7 @@ export async function checkPhoto(img) {
   const shortSide = Math.min(img.naturalWidth, img.naturalHeight);
   checks.push({
     id: "size", ok: shortSide >= THRESHOLDS.minSide,
-    label: shortSide >= THRESHOLDS.minSide ? `Resolution is fine (${img.naturalWidth}×${img.naturalHeight})` : `Too small (${img.naturalWidth}×${img.naturalHeight}). Use at least ${THRESHOLDS.minSide} px on the short side.`,
+    label: shortSide >= THRESHOLDS.minSide ? "Good resolution" : "Photo is too small. Try a higher-quality photo.",
   });
 
   let faces = null;
@@ -148,29 +148,28 @@ export async function checkPhoto(img) {
         x0: Math.max(0, Math.floor(b.originX)), y0: Math.max(0, Math.floor(b.originY)),
         x1: Math.min(w, Math.ceil(b.originX + b.width)), y1: Math.min(h, Math.ceil(b.originY + b.height)),
       };
-      const score = faces[0].categories?.[0]?.score;
-      checks.push({ id: "face", ok: true, label: `One face found${score ? ` (confidence ${(score * 100).toFixed(0)}%)` : ""}` });
+      checks.push({ id: "face", ok: true, label: "Face detected" });
     } else {
       checks.push({ id: "face", ok: false, label: faces.length ? `${faces.length} faces found. Use a photo with only you in it.` : "No face found. Face the camera in good light." });
     }
   } else {
-    checks.push({ id: "face", ok: null, label: "The face detector could not load (offline?), so this check was skipped." });
+    checks.push({ id: "face", ok: null, label: "Face check skipped." });
   }
 
   const brightness = meanOver(g, w, region);
   const bOk = brightness >= THRESHOLDS.minBrightness && brightness <= THRESHOLDS.maxBrightness;
   checks.push({
     id: "light", ok: bOk,
-    label: bOk ? `Lighting looks even (brightness ${brightness.toFixed(0)}/255)`
-      : brightness < THRESHOLDS.minBrightness ? `Too dark (brightness ${brightness.toFixed(0)}/255). Face a window or a lamp.`
-        : `Too bright (brightness ${brightness.toFixed(0)}/255). Move out of direct light.`,
+    label: bOk ? "Good lighting"
+      : brightness < THRESHOLDS.minBrightness ? "Too dark. Face a window or a lamp."
+        : "Too bright. Move out of direct light.",
   });
 
   const sharp = laplacianVariance(g, w, region);
   const sOk = sharp >= THRESHOLDS.minSharpness;
   checks.push({
     id: "sharp", ok: sOk,
-    label: sOk ? `Sharp enough (focus score ${sharp.toFixed(0)})` : `Looks blurry (focus score ${sharp.toFixed(0)}, needs ${THRESHOLDS.minSharpness}). Hold still or tap to focus.`,
+    label: sOk ? "Sharp and in focus" : "Looks blurry. Hold still or tap to focus.",
   });
 
   // Unmarked crop for the AI models: only for exactly one face in a usable photo.

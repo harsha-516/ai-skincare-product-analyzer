@@ -35,7 +35,7 @@ async function main() {
         <p class="small muted">${esc(i.cureskin_function || "—")}</p>
         ${i.function ? `<p class="xs subtle">EU CosIng function: ${esc(i.function.toLowerCase())}</p>` : ""}</div>
       <div class="card stack"><div class="icon-badge">${icon("grid")}</div><h3>Pore-clogging rating</h3>
-        ${i.comedogenic == null ? '<p class="small muted">Not rated in our reference data.</p>'
+        ${i.comedogenic == null ? '<p class="small muted">No rating available.</p>'
           : `<div class="row"><span class="display" style="font-size:2.6rem;line-height:1">${i.comedogenic}</span><span class="subtle">/ 5</span></div><p class="small muted">${COMEDO[i.comedogenic]}</p>`}</div>
       <div class="card stack"><div class="icon-badge">${icon("layers")}</div><h3>How common is it?</h3>
         <div class="row"><span class="display" style="font-size:2.6rem;line-height:1">${num(i.product_count)}</span></div>

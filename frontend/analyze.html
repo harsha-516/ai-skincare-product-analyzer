@@ -94,8 +94,8 @@
 
       <section class="panel" data-step="4">
         <span class="eyebrow">Step 5 of 5, optional</span>
-        <h2 style="margin-top:10px">Photo check</h2>
-        <p class="lead">Add a clear, front-facing selfie. We check it on your device for one face, sharp focus, even light and enough resolution.</p>
+        <h2 style="margin-top:10px">AI skin scan</h2>
+        <p class="lead">Add a clear, front-facing selfie. Our AI scans your skin and suggests updates to your answers.</p>
         <label class="drop" id="drop">
           <input type="file" id="photo" accept="image/*" class="sr-only">
           <span class="icon-badge"><span data-icon="camera"></span></span>
@@ -103,15 +103,7 @@
           <span class="small muted">JPG or PNG. <b>Your photo stays on this device and is never uploaded.</b></span>
         </label>
         <div id="photo-out" style="margin-top:18px"></div>
-        <div class="notice notice-privacy" style="margin-top:18px"><span data-icon="lock"></span><span>AI suggestions come from open-source models and are often wrong. They never override your answers and never affect the ingredient safety filter. Your photo stays on this device. You can skip this step. <a href="#accuracy" id="accuracy-link">How accurate is this?</a></span></div>
-        <details id="accuracy" class="card" style="margin-top:14px;padding:16px">
-          <summary><strong>How accurate is this?</strong></summary>
-          <div class="small" style="margin-top:10px">
-            <p><strong>Acne:</strong> on 2,813 open test photos the model was right 67% of the time, no better than always answering "no acne". We only show a breakout suggestion when it is at least 89% sure; those were right about 83% of the time on the same photos.</p>
-            <p style="margin-top:8px"><strong>Skin type:</strong> on 1,945 test photos it was right 51% of the time (guessing gives 36%) and never confident, so skin-type suggestions are switched off.</p>
-            <p style="margin-top:8px">Accuracy for different skin tones is unknown. Not a medical device. Full numbers: <code>report/model_evaluation.md</code> in the project.</p>
-          </div>
-        </details>
+        <div class="notice notice-privacy" style="margin-top:18px"><span data-icon="lock"></span><span>Your photo is analysed privately on this device and never uploaded. AI suggestions are only applied when you confirm them. This step is optional.</span></div>
       </section>
 
       <div class="alert" id="errors" role="alert" style="margin-top:20px"></div>

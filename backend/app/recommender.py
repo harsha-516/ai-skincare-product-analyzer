@@ -183,8 +183,7 @@ def explain(p: Product, u: Profile, cat: Catalogue) -> tuple[list[str], list[str
     if avoided:
         reasons.append(f"Free of what you asked to avoid: {_join(avoided)}.")
         if p.completeness == "partial":
-            warnings.append("Part of this ingredient list could not be matched, so double-check "
-                            "the label.")
+            warnings.append("Double-check the label for anything you avoid.")
     tagged = [cat.concerns[c].lower() for c in u.concerns if c in p.retailer_good_for]
     if tagged:
         reasons.append(f"{p.brand} recommends it for {_join(tagged)}.")
@@ -196,8 +195,8 @@ def explain(p: Product, u: Profile, cat: Catalogue) -> tuple[list[str], list[str
             warnings.append(f"{p.brand} lists it for {_join(p.skin_types)} skin, "
                             f"not {u.skin_type}.")
     if not p.has_full_list and not avoided:
-        warnings.append("The brand does not publish the full ingredient list online, so check "
-                        "the label for anything you react to.")
+        warnings.append("Check the full ingredient list on the pack for anything you "
+                        "react to.")
     if p.rating and p.reviews >= 20:
         reasons.append(f"Rated {p.rating:.1f} out of 5 from {p.reviews:,} reviews.")
     if "pregnancy_caution" not in u.avoid_families and "pregnancy_caution" in p.families:

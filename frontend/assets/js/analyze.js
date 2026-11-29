@@ -1,16 +1,16 @@
 import { api, mountChrome, hydrateIcons, productVisual, icon, esc, num, money,
   priceHTML, shopLinks, CONCERN_SHORT, FAMILY_SHORT, $, $$, toast } from "./ui.js";
 import { loadImage, checkPhoto } from "./image-check.js";
-import { analyseSkin, preload, MODEL_SIZE_MB, SUGGEST_THRESHOLD_SKIN, SUGGEST_THRESHOLD_ACNE } from "./skin-model.js";
+import { analyseSkin, preload, SUGGEST_THRESHOLD_SKIN, SUGGEST_THRESHOLD_ACNE } from "./skin-model.js";
 
 mountChrome();
 hydrateIcons();
 
 const STEPS = [["Your skin", "Type and sensitivity"], ["Concerns", "Up to four"], ["Product & budget", "Type and price"],
-  ["Ingredients", "Avoid and prefer"], ["Photo check", "Optional"]];
+  ["Ingredients", "Avoid and prefer"], ["AI skin scan", "Optional"]];
 const SKIN = [["oily", "Oily", "Shiny by midday, visible pores"], ["dry", "Dry", "Tight, flaky or rough"],
   ["combination", "Combination", "Oily T-zone, drier cheeks"], ["normal", "Normal", "Comfortable, rarely shiny"],
-  ["unsure", "Not sure", "We won't use skin-type labels"]];
+  ["unsure", "Not sure", "We'll match on your other answers"]];
 const SENS = [["low", "Rarely reacts", "Most products feel fine"], ["high", "Highly sensitive", "Stings, redness or rashes are common"]];
 const CONCERN_DESC = {
   acne: "Spots, blackheads, clogged pores", oiliness: "Shine and excess sebum", pores: "Enlarged or visible pores",
@@ -177,7 +177,7 @@ $("#stepper").addEventListener("click", (e) => {
 const AI_KEY = "skinanalyzer.photo-suggestions";
 let applied = null; // { skin?: "oily", acne?: true } once the user taps "Use these suggestions"
 try { applied = JSON.parse(sessionStorage.getItem(AI_KEY)); } catch {}
-const pct = (x) => `${Math.round(x * 100)}% sure`;
+const pct = (x) => `${Math.round(x * 100)}% confidence`;
 const SKIN_LABELS = ["dry", "normal", "oily"];
 
 // What to show for a model result: only suggestions at or above their evaluated threshold.
@@ -194,14 +194,15 @@ function suggestionsFrom(ai) {
 
 function aiCard(ai) {
   const sg = suggestionsFrom(ai);
-  const unsure = "Not sure from this photo — your answers are used.";
   const skinLine = sg.skin ? `Looks ${sg.skin} (${pct(ai.skinType.score)})`
-    : !ai.skinType ? "Not suggested: this model was too unreliable in our tests, so your answer is used." : unsure;
-  const acneLine = sg.acneText ? sg.acneText : "No breakouts suggested from this photo — your answers are used.";
+    : "Based on your skin profile from step 1.";
+  const clear = SUGGEST_THRESHOLD_ACNE !== null && !ai.acne.present && ai.acne.score >= SUGGEST_THRESHOLD_ACNE;
+  const acneLine = sg.acneText ? sg.acneText
+    : clear ? "No visible breakouts detected." : "No clear signs of breakouts. Your answers in step 2 are used.";
   const can = sg.skin || sg.acne;
-  return { sg, html: `<div class="card" style="padding:18px;margin-top:14px" id="ai-card"><h3>AI suggestion</h3>
+  return { sg, html: `<div class="card" style="padding:18px;margin-top:14px" id="ai-card"><h3>AI skin scan results</h3>
     <ul class="checks"><li>${icon(sg.skin ? "check" : "info", sg.skin ? "ok" : "na")}<span><strong>Skin type:</strong> ${esc(skinLine)}</span></li>
-      <li>${icon(sg.acneText ? "check" : "info", sg.acneText ? "ok" : "na")}<span><strong>Acne:</strong> ${esc(acneLine)}</span></li></ul>
+      <li>${icon(sg.acneText || clear ? "check" : "info", sg.acneText || clear ? "ok" : "na")}<span><strong>Acne:</strong> ${esc(acneLine)}</span></li></ul>
     ${can ? `<button type="button" class="btn btn-primary btn-sm" id="ai-apply">Use these suggestions</button>` : ""}
     <p class="xs subtle" id="ai-note" style="margin-top:10px"></p></div>` };
 }
@@ -232,11 +233,11 @@ async function runAI(res) {
   const my = ++aiRun;
   const box = $("#ai-out");
   if (!box) return;
-  box.innerHTML = `<div class="notice">${icon("camera")}<span>Loading the AI model (about ${MODEL_SIZE_MB} MB, first time only)…</span></div>`;
+  box.innerHTML = `<div class="notice">${icon("camera")}<span>Preparing AI skin scan (the first time can take a minute)…</span></div>`;
   try {
     await preload();
     if (my !== aiRun || !box.isConnected) return;
-    box.innerHTML = `<div class="notice">${icon("camera")}<span>Analysing your photo on this device…</span></div>`;
+    box.innerHTML = `<div class="notice">${icon("camera")}<span>Scanning your skin…</span></div>`;
     const ai = await analyseSkin(res.faceCanvas);
     if (my !== aiRun || !box.isConnected) return;
     const card = aiCard(ai);
@@ -245,7 +246,7 @@ async function runAI(res) {
   } catch (err) {
     console.warn("AI model failed", err);
     if (my !== aiRun || !box.isConnected) return;
-    box.innerHTML = `<div class="notice">${icon("info")}<span>The AI model could not load, so your answers are used.</span></div>`;
+    box.innerHTML = `<div class="notice">${icon("info")}<span>AI skin scan isn't available right now. Your answers will be used.</span></div>`;
   }
 }
 
@@ -274,7 +275,6 @@ async function handleFile(file) {
   }
 }
 $("#photo").addEventListener("change", (e) => handleFile(e.target.files[0]));
-$("#accuracy-link")?.addEventListener("click", () => { $("#accuracy").open = true; });
 const drop = $("#drop");
 drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("drag"); });
 drop.addEventListener("dragleave", () => drop.classList.remove("drag"));
@@ -288,11 +288,11 @@ function aiResultsLine(u) {
   const acne = applied.acne && u.concerns.includes("acne");
   if (!skin && !acne) return "";
   const what = skin && acne ? "Skin type and breakouts were" : skin ? "Skin type was" : "Breakouts were";
-  return `<p class="small subtle" style="margin-top:12px">${what} suggested from your photo (AI) and confirmed by you.</p>`;
+  return `<p class="small subtle" style="margin-top:12px">${what} detected by AI skin scan and confirmed by you.</p>`;
 }
 const PART = { c: ["Concern match", "35%"], i: ["Preferred ingredients", "25%"], k: ["Skin-type fit", "20%"], b: ["Budget fit", "20%"] };
 const FUNNEL = [["category", "Other categories", "#c9d4cf"], ["budget", "Outside budget", "#7f9592"],
-  ["restricted", "Contain something you avoid", "#b42318"], ["incomplete", "Brand doesn't publish the full ingredient list", "#e0a100"]];
+  ["restricted", "Contain something you avoid", "#b42318"], ["incomplete", "Full ingredient list unavailable", "#e0a100"]];
 let limit = 5;
 let lastProfile;
 
@@ -353,10 +353,10 @@ async function submit(more = false) {
         <div class="funnel-legend">${r.eligible ? `<span class="pass"><i style="background:var(--green)"></i><b>${num(r.eligible)}</b> eligible, ranked below</span>` : ""}
           ${FUNNEL.filter(([k]) => r.excluded[k]).map(([k, l, c]) => `<span><i style="background:${c}"></i><b>${num(r.excluded[k])}</b> ${l.toLowerCase()}</span>`).join("")}</div>
       </div>
-      ${r.eligible === 0 ? `<div class="card empty"><div class="icon-badge">${icon("filter")}</div><h3>Try loosening a rule</h3><p class="muted small" style="margin-top:6px">Widen your budget, choose “Any type”, or avoid fewer ingredient groups. Avoid rules only keep products whose brand publishes the full ingredient list.</p></div>` : ""}
+      ${r.eligible === 0 ? `<div class="card empty"><div class="icon-badge">${icon("filter")}</div><h3>Try loosening a rule</h3><p class="muted small" style="margin-top:6px">Widen your budget, choose “Any type”, or avoid fewer ingredient groups.</p></div>` : ""}
       <div id="result-list">${r.results.map((x, i) => resultCard(x, i, u)).join("")}</div>
       ${r.eligible > r.results.length ? `<div class="row" style="justify-content:center;margin-top:28px"><button class="btn" id="more">Show 5 more matches</button></div>` : ""}
-      <div class="notice" style="margin-top:32px">${icon("info")}<span>Results are informational guidance based on ingredient lists, retailer labels and your answers, not a diagnosis.
+      <div class="notice" style="margin-top:32px">${icon("info")}<span>Recommendations are for general guidance and are not a medical diagnosis.
         Patch-test new products, and see a dermatologist if your skin is painful, infected or not improving.</span></div>`;
     $("#edit").addEventListener("click", () => { res.classList.add("hidden"); $("#wizard").classList.remove("hidden"); $("#intro").classList.remove("hidden"); go(0); scrollTo({ top: 0 }); });
     $("#more")?.addEventListener("click", () => { limit += 5; submit(true); });

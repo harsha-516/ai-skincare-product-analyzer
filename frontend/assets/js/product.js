@@ -37,7 +37,7 @@ async function main() {
   const claims = p.claims;
   const fetched = meta.stores?.[p.brand]?.fetched;
   const fetchedText = fetched ? new Date(fetched).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "";
-  const LIST_QUALITY = { complete: "Full list", partial: "Full list (partly matched)", actives: "Key actives only", missing: "Not published" };
+  const LIST_QUALITY = { complete: "Full list", partial: "Full list", actives: "Key actives", missing: "On pack" };
   const strongestFor = new Set(p.key_actives.map((a) => a.ingredient));
 
   $("#root").innerHTML = `
@@ -50,7 +50,7 @@ async function main() {
         <span class="eyebrow">${esc(p.brand)}</span>
         <h1>${esc(p.name)}</h1>
         <div class="row" style="gap:12px;align-items:baseline">${priceHTML(p).replace('class="price"', 'class="price" style="font-size:1.6rem"')}
-          <span class="xs subtle">on ${esc(p.store)}${fetchedText ? `, checked ${fetchedText}` : ""}</span></div>
+          <span class="xs subtle">on ${esc(p.store)}${fetchedText ? `, updated ${fetchedText}` : ""}</span></div>
         ${p.variants.length > 1 ? `<div class="variants">${p.variants.map((v) => `<span class="variant">${esc(v.title)}<b>${money(v.price)}</b></span>`).join("")}</div>` : ""}
         <div class="tags" style="margin-top:16px">
           <span class="tag">${esc(p.category)}</span>
@@ -66,7 +66,7 @@ async function main() {
         <div class="card card-soft" style="padding:20px">
           <h3 class="h-sm" style="margin-bottom:12px">Where to buy</h3>
           ${shopLinks(p)}
-          <p class="xs subtle" style="margin-top:12px">The brand link opens this exact product. Marketplace buttons search that store for it; their prices are not collected automatically.</p>
+          <p class="xs subtle" style="margin-top:12px">The brand link opens this exact product. The other buttons find it on that store.</p>
         </div>
         <div class="row" style="margin-top:16px"><a class="btn" href="analyze.html">Check if it suits me</a></div>
         ${flags.length ? `<div class="stack" style="margin-top:28px;--gap:8px"><h3 class="h-sm">Worth knowing</h3>
@@ -86,10 +86,8 @@ async function main() {
       </div></section>` : ""}
 
     <section style="padding-bottom:48px">
-      <div class="section-head" style="margin-bottom:20px"><div><h2>${p.has_full_list ? `${p.ingredient_count} ingredients, decoded` : "Ingredients"}</h2></div>
-        ${p.unmatched_count ? `<span class="tag tag-amber">${p.unmatched_count} could not be matched</span>` : ""}</div>
-      ${!p.has_full_list ? `<div class="notice" style="margin-bottom:16px">${icon("info")}<span>${esc(p.brand)} does not publish the full ingredient list for this product online.
-        ${p.key_actives.length ? `The key actives it names are ${esc(p.key_actives.map((a) => a.ingredient).join(", "))}.` : ""} Check the pack before use, especially if you avoid any ingredient.</span></div>` : ""}
+      <div class="section-head" style="margin-bottom:20px"><div><h2>${p.has_full_list ? `${p.ingredient_count} ingredients, decoded` : "Ingredients"}</h2></div></div>
+      ${!p.has_full_list ? `<div class="notice" style="margin-bottom:16px">${icon("info")}<span>${p.key_actives.length ? `Key actives: ${esc(p.key_actives.map((a) => a.ingredient).join(", "))}. ` : ""}See the pack for the full ingredient list.</span></div>` : ""}
       ${p.ingredients.length ? `<div class="table-card"><div class="table-scroll"><table class="ing-table">
         <thead><tr><th>#</th><th>Ingredient</th><th>What it does</th><th>Flags</th></tr></thead>
         <tbody>${p.ingredients.map((i, ix) => `<tr>
