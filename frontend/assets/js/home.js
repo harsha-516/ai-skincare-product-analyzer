@@ -1,5 +1,5 @@
 import { api, mountChrome, revealOnScroll, icon, esc, num, money, productCard, productVisual, skeletonCards,
-  CONCERN_ICON, CONCERN_SHORT, $, $$ } from "./ui.js";
+  CONCERN_ICON, CONCERN_SHORT, FAMILY_SHORT, $, $$ } from "./ui.js";
 
 mountChrome();
 
@@ -18,18 +18,51 @@ async function hero() {
     if (!top) return;
     const p = top.product;
     $("#pv-match").innerHTML = `
-      <div class="row" style="justify-content:space-between"><span class="rank-label">Best match</span><span class="tag tag-clay">Live result</span></div>
-      <div style="display:grid;grid-template-columns:96px 1fr auto;gap:14px;align-items:center;margin-top:14px">
-        ${productVisual(p)}
-        <div><div class="xs subtle" style="text-transform:uppercase;letter-spacing:.08em;font-weight:600">${esc(p.brand)}</div>
-          <div style="font-weight:600;line-height:1.3;margin-top:2px">${esc(p.name)}</div>
-          <div class="small muted" style="margin-top:4px">${money(p.price)} on ${esc(p.brand)}'s store</div></div>
+      <div class="pv-head"><span class="rank-label">Best match for this example</span><span class="tag">Live result</span></div>
+      <a class="pv-main" href="product.html?id=${encodeURIComponent(p.id)}">
+        ${productVisual(p, { width: 200 })}
+        <div><div class="pv-brand">${esc(p.brand)}</div>
+          <div class="pv-name">${esc(p.name)}</div>
+          <div class="pv-price"><b>${money(p.price)}</b> on ${esc(p.brand)}'s store</div></div>
         <div class="ring" style="--v:${Math.round(top.score * 100)}"><div><b>${Math.round(top.score * 100)}</b><small>match</small></div></div>
-      </div>
-      <ul class="check-list" style="margin-top:14px">${top.reasons.slice(1, 2).map((t) => `<li>${icon("check")}${esc(t)}</li>`).join("")}</ul>
-      <p class="xs subtle" style="margin-top:12px">${num(r.total - r.eligible)} of ${num(r.total)} products filtered out by these rules</p>`;
+      </a>
+      <div class="pv-reason">
+        <ul class="check-list">${top.reasons.slice(1, 2).map((t) => `<li>${icon("check")}<span>${esc(t)}</span></li>`).join("")}</ul>
+        <p class="xs subtle" style="margin-top:8px">${num(r.total - r.eligible)} of ${num(r.total)} products filtered out by these rules</p>
+      </div>`;
+    if (top.warnings.length) {
+      $("#pv-warn").innerHTML = `<h4 class="is-warn">Worth knowing</h4><ul class="check-list">${top.warnings.map((t) => `<li>${icon("alert")}<span>${esc(t)}</span></li>`).join("")}</ul>`;
+      $("#pv-warn").classList.remove("hidden");
+    }
+    carton(p.id);
   } catch {
     $("#pv-match").remove();
+  }
+}
+
+// The best match's published ingredient list, printed like the back of its box.
+// Flagged ingredients are highlighted; pregnancy cautions and strong actives are underlined in red.
+const RED_FLAGS = new Set(["pregnancy_caution", "strong_actives"]);
+async function carton(id) {
+  try {
+    const d = await api.product(id);
+    if (!d.ingredients?.length) return;
+    let n = 0;
+    let reds = 0;
+    const list = d.ingredients.map((i) => {
+      if (!i.families.length) return esc(i.name);
+      const red = i.families.some((f) => RED_FLAGS.has(f));
+      if (red) reds++;
+      const flags = i.families.map((f) => FAMILY_SHORT[f] || f).join(", ");
+      return `<mark class="${red ? "warn" : ""}" style="--i:${n++}">${esc(i.name)}<span class="sr-only"> (flagged: ${esc(flags)})</span></mark>`;
+    }).join(", ");
+    $("#pv-inci").innerHTML = `<b>Ingredients:</b> ${list}.`;
+    $("#pv-inci").classList.remove("hidden");
+    if (n) $("#pv-legend").classList.remove("hidden");
+    $("#pv-legend .lg-mark").classList.toggle("hidden", n === reds);
+    $("#pv-legend .lg-warn").classList.toggle("hidden", !reds);
+  } catch {
+    // The rest of the example still stands without the list.
   }
 }
 
@@ -41,7 +74,7 @@ async function concernsAndStats() {
   $$('[data-meta="median"]').forEach((el) => (el.textContent = money(m.price_median ?? 449)));
   $("#brands").innerHTML = Object.entries(m.brand_counts).sort((a, b) => b[1] - a[1]).map(([b, n]) => `
     <a class="brand-tile reveal" href="products.html?brand=${encodeURIComponent(b)}"><span><strong>${esc(b)}</strong>
-      <span class="xs subtle" style="display:block">${num(n)} products · ${esc(m.stores[b]?.domain || "")}</span></span>${icon("arrow")}</a>`).join("");
+      <span class="xs subtle" style="display:block">${num(n)} products</span><span class="xs subtle" style="display:block">${esc(m.stores[b]?.domain || "")}</span></span>${icon("arrow")}</a>`).join("");
   $("#concerns").innerHTML = Object.entries(m.concerns).map(([k, label], i) => `
     <a class="tile reveal" href="products.html?concern=${k}" style="--tile:${TILE_TINTS[i % TILE_TINTS.length]}">
       <div class="icon-badge">${icon(CONCERN_ICON[k])}</div>
