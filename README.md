@@ -9,9 +9,10 @@ Flipkart, Nykaa, Myntra, Meesho and Purplle.
 
 > Informational guidance only. It is not a medical diagnosis and does not promise that a product will suit you.
 
-**Products:** real face-care products from Indian brands' official online stores (Minimalist,
-The Derma Co, Dr. Sheth's, Dot & Key, Pilgrim, Plum, Foxtale, Re'equil, Deconstruct, mCaffeine,
-Hyphen and more), with INR prices, MRP, sizes, photos and product links. See
+**Products:** 500 real face-care products from 11 Indian brands' official online stores
+(Minimalist, The Derma Co, Dr. Sheth's, Dot & Key, Pilgrim, Plum, Foxtale, Re'equil, Deconstruct,
+mCaffeine and Hyphen), with INR prices, MRP, sizes, photos and product links. 357 of them (71%)
+have their full ingredient list. See
 [`report/data_audit.md`](report/data_audit.md) for the current counts and
 [`data/SOURCES.md`](data/SOURCES.md) for how the data is collected.
 
@@ -26,6 +27,9 @@ Hyphen and more), with INR prices, MRP, sizes, photos and product links. See
                                                  /api/recommend   (POST)        ◄── built by
  image-check.js: face detection and                │                                 pipeline/build_data.py
  photo quality check, in the browser only          └─ recommender.py: hard filters → weighted score → reasons
+ skin-model.js: acne / skin-type suggestions
+ (open-source ViT models, int8 ONNX,
+ transformers.js, in the browser only)
 ```
 
 * **Database:** `data/skincare.db` is a SQLite database. Tables: `products`, `ingredients`, `product_ingredients`
@@ -66,7 +70,8 @@ Open http://localhost:8000. The API docs are at http://localhost:8000/api/docs.
 
 ```bash
 pip install -r requirements-dev.txt
-python pipeline/fetch_brands.py # brand stores → data/raw/brands/ (polite, takes a while)
+python pipeline/fetch_brands.py # brand stores → data/raw/brands/ (polite, takes a while; see note)
+python pipeline/merge_chrome_parts.py  # per-brand ingredient lists in data/manual/parts/ → data/manual/
 python pipeline/build_data.py   # raw data → data/skincare.db, data/processed/*.csv, report/data_audit.md
 python eval/run_eval.py         # 20 personas → report/evaluation.md, report/evaluation.json
 python eval/tune_weights.py     # leave-one-persona-out weight search → eval/weights_report.md
@@ -75,7 +80,13 @@ ruff check .                    # lint (also run in CI: .github/workflows/test.y
 ```
 
 `requirements.txt` holds only what the website server needs. `requirements-dev.txt` adds the
-data pipeline and test tools.
+data pipeline and test tools. `requirements-ml.txt` is only for converting and evaluating the
+photo models (see AI photo analysis).
+
+**Note on refreshing:** since late November 2026 the brand stores answer automated feed requests
+with a bot check, so `fetch_brands.py` gets no feed and leaves the saved snapshots (fetched
+2026-11-05) untouched. It never tries to get around the check, and it refuses to save a feed
+that redirects to another domain.
 
 ## Deploying (Render, free plan)
 
@@ -96,7 +107,8 @@ that takes up to a minute to wake it. To host the frontend on a different domain
 
 | Data | Used for | Source |
 |---|---|---|
-| Brands' official Indian stores | Products, ₹ prices, MRP, sizes, photos, product links, skin-type and concern tags, published ingredient lists | Public Shopify catalogue feeds and product pages, collected politely after checking robots.txt (`pipeline/fetch_brands.py`) |
+| Brands' official Indian stores | Products, ₹ prices, MRP, sizes, photos, product links, skin-type and concern tags, published ingredient lists | Public Shopify catalogue feeds, collected politely after checking robots.txt (`pipeline/fetch_brands.py`) |
+| Brands' product pages | 286 full ingredient lists the feeds leave out | Copied page by page in a browser (Claude in Chrome), after checking robots.txt, one page at a time; every page visited is logged with its result in `data/manual/chrome_log.csv` (plan: [`docs/CHROME_INGREDIENTS_PLAN.md`](docs/CHROME_INGREDIENTS_PLAN.md)). Pages found removed are listed in `data/manual/discontinued.csv` and left out. |
 | EU CosIng ingredient inventory | INCI names, functions, Annex restrictions | European Commission; reuse permitted under Decision 2011/833/EU. [Mirror](https://huggingface.co/datasets/nad949/CosIng) |
 | Indian Skincare Ingredient Flags (CureSkin, 2026) | Pore-clogging ratings, fungal-acne triggers, fragrance allergens, alcohol type, pregnancy caution | [CC BY 4.0](https://huggingface.co/datasets/cureskin/indian-skincare-ingredient-flags) |
 
@@ -147,12 +159,20 @@ frontend/           website: HTML pages, assets/css/app.css, assets/js/*.js, mod
 ml/                 convert_models.py and evaluate_models.py (need requirements-ml.txt)
 models/SOURCES.md   model commits, licences and datasets
 pipeline/           fetch_brands.py (collect), sources.py (brand data), build_data.py (clean, match, tag),
-                    reference.py (synonyms, actives, families), database.py (schema)
-data/raw/           brand-store snapshots (brands/) and the two ingredient references
+                    reference.py (synonyms, actives, families), database.py (schema),
+                    merge_chrome_parts.py (merge per-brand ingredient collection files)
+data/raw/           brand-store snapshots (brands/, retired ones in brands/_retired/) and the two
+                    ingredient references
+data/manual/        ingredient lists copied from product pages, the visit log, discontinued pages,
+                    products still without a list (todo_ingredients.csv), per-brand files (parts/)
 data/processed/     clean product and ingredient tables (CSV)
 data/skincare.db    SQLite database used by the backend
-eval/               20 test personas and the evaluation script
-report/             mid-term report (PDF), data audit, evaluation results, 50-product manual-check sample
+eval/               20 test personas, evaluation, weight tuning, label pool for human labelling
+report/             mid-term report (PDF), data audit, evaluation results, model conversion and
+                    evaluation, 50-product manual-check sample, fuzzy-match list
+docs/               improvement plan, ingredient-collection plan, AI model plan, lint baseline
+scripts/overnight/  scripts that restart the collection / model sessions after a usage-limit reset
+.github/workflows/  CI: build data, pytest, ruff
 ```
 
 ## Project documents
@@ -160,23 +180,33 @@ report/             mid-term report (PDF), data audit, evaluation results, 50-pr
 * [`report/PRJ1-mid-term-report.pdf`](report/PRJ1-mid-term-report.pdf): literature review, research gap, objectives, methodology
 * [`report/data_audit.md`](report/data_audit.md): product table and ingredient matching (objectives O2 and O3)
 * [`report/evaluation.md`](report/evaluation.md): rule violations, Precision/Recall/NDCG@5, baselines, ablations, weight sensitivity (O4–O6)
+* [`eval/weights_report.md`](eval/weights_report.md): leave-one-persona-out weight tuning
+* [`report/model_evaluation.md`](report/model_evaluation.md) and [`report/model_conversion.md`](report/model_conversion.md): photo models
+* [`docs/IMPROVEMENT_PLAN.md`](docs/IMPROVEMENT_PLAN.md): task list and status of the improvement work
 
 **Known limitations.**
-* **Ingredient lists:** only about 12% of the 575 products (72) have a full ingredient list, and about 26% have no
-  ingredient information at all. The brand stores' feeds rarely include the list and product pages are bot-protected,
-  so the rest are matched to concerns through the actives named in the product title (full strength) or in
-  "contains / with" sentences of the description (half strength). These products are left out whenever you set an
-  ingredient restriction, because the restriction cannot be checked. `data/manual/todo_ingredients.csv` lists the
-  products whose lists a person should type in (see `data/manual/README.md`).
+* **Ingredient lists:** 357 of the 500 products (71%) have a full ingredient list; 103 have only the actives they
+  name and 40 have no ingredient information. Most of the gap is brands that do not publish the list online at all
+  (Pilgrim 65, mCaffeine 35, most of the remaining Dr. Sheth's and Foxtale pages), so it cannot be collected from their
+  sites. Those products are matched to concerns through the actives named in the product title (full strength) or in
+  "contains / with" sentences of the description (half strength), and are left out whenever you set an ingredient
+  restriction, because the restriction cannot be checked. `data/manual/todo_ingredients.csv` lists them; a person can
+  type lists from the pack into `data/manual/ingredients.csv` (see `data/manual/README.md`).
+* **Bare Anatomy** was dropped: its product pages now redirect to its parent company's store (innovist.com). 50
+  products from other brands were dropped because their pages were removed.
 * **Restrictions** are checked against matched ingredients and also against the raw label tokens the matcher could not
   recognise (for example `fragrance` or `rose oil`), so an unrecognised token cannot hide a restricted ingredient.
-* **Prices** are a snapshot from each brand's store on the fetch date. There are no ratings or reviews: the store feeds
-  don't include them, so ties are broken by each store's own featured order.
+* **Prices** are a snapshot from each brand's store on the fetch date (2026-11-05); the stores now block automated
+  refreshes. There are no ratings or reviews: the store feeds don't include them, so ties are broken by each store's
+  own featured order.
 * **Evaluation labels** are still the brands' own store tags (weak labels). `eval/labels_todo.csv` is ready for a person
   to label (0/1/2); save it as `eval/labels.csv` and rerun `python eval/run_eval.py` and `python eval/tune_weights.py`.
-  Six of the 20 personas have fewer than 5 eligible products and are reported separately. The ablation differences are
-  not statistically significant, and weight tuning did not generalise, so the default weights are unchanged.
-* **Photo suggestions** come from two open-source models we did not train. Acne was tested only on a confounded dataset; skin type could not be tested, so it is off. Accuracy across skin tones is unknown (see AI photo analysis).
+  One of the 20 personas (P19, face oil: only 2 face oils in the catalogue) has fewer than 5 eligible products and is
+  reported separately. The ablation differences are not statistically significant, and weight tuning did not
+  generalise, so the default weights are unchanged.
+* **Photo suggestions** come from two open-source models we did not train, tested on two small Kaggle face-photo sets of
+  unknown origin. Skin type is barely better than guessing, so it is off; only confident acne calls are shown. Accuracy
+  across skin tones is unknown (see AI photo analysis).
 
 ## Licence
 
