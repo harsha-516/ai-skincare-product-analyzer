@@ -184,11 +184,11 @@ const SKIN_LABELS = ["dry", "normal", "oily"];
 function suggestionsFrom(ai) {
   const skinOk = ai.skinType && SUGGEST_THRESHOLD_SKIN !== null && ai.skinType.score >= SUGGEST_THRESHOLD_SKIN
     && SKIN_LABELS.includes(ai.skinType.label);
-  const acneOk = SUGGEST_THRESHOLD_ACNE !== null && ai.acne.score >= SUGGEST_THRESHOLD_ACNE;
+  const acneOk = SUGGEST_THRESHOLD_ACNE !== null && ai.acne.present && ai.acne.score >= SUGGEST_THRESHOLD_ACNE;
   return {
     skin: skinOk ? ai.skinType.label : null,
-    acneText: acneOk ? (ai.acne.present ? `${ai.acne.label} (${pct(ai.acne.score)})` : `No clear breakouts (${pct(ai.acne.score)})`) : null,
-    acne: acneOk && ai.acne.present && ai.acne.level >= 1,
+    acneText: acneOk ? `${ai.acne.label} (${pct(ai.acne.score)})` : null,
+    acne: acneOk && ai.acne.level >= 1,
   };
 }
 
@@ -197,7 +197,7 @@ function aiCard(ai) {
   const unsure = "Not sure from this photo — your answers are used.";
   const skinLine = sg.skin ? `Looks ${sg.skin} (${pct(ai.skinType.score)})`
     : !ai.skinType ? "Not suggested yet: this model has not been tested, so your answer is used." : unsure;
-  const acneLine = sg.acneText ? sg.acneText : unsure;
+  const acneLine = sg.acneText ? sg.acneText : "No breakouts suggested from this photo — your answers are used.";
   const can = sg.skin || sg.acne;
   return { sg, html: `<div class="card" style="padding:18px;margin-top:14px" id="ai-card"><h3>AI suggestion</h3>
     <ul class="checks"><li>${icon(sg.skin ? "check" : "info", sg.skin ? "ok" : "na")}<span><strong>Skin type:</strong> ${esc(skinLine)}</span></li>

@@ -26,5 +26,13 @@ Hugging Face Optimum and ONNX Runtime (Apache-2.0 / MIT) for conversion.
 | `parmod0126/skin-type-dataset`, `akage99/skin_type_classification`, `Prajantha/skintype2` | No | apache-2.0 / unknown / none | skin type | Repos contain no images, or no licence. |
 | Kaggle, Roboflow Universe, Zenodo skin-type or acne-severity sets | Not downloaded | varies | - | Need a login or an API key; see report/model_evaluation.md for what is missing. |
 
-**No openly licensed, labelled dry/normal/oily face dataset was obtained, so the skin-type
-model is not evaluated by us.**
+Downloaded 2026-11-29 through the Kaggle MCP server:
+
+| Dataset | Used for | Licence (Kaggle tag) | Size / labels |
+|---|---|---|---|
+| `muttaqin1113/faceskintype` (https://www.kaggle.com/datasets/muttaqin1113/faceskintype) | skin type and acne evaluation | Apache 2.0 | 2,813 face photos: berjerawat (acne) 868, berminyak (oily) 622, kering (dry) 625, normal 698 |
+| `ritikasinghkatoch/normaldryoily-skin-type` (https://www.kaggle.com/datasets/ritikasinghkatoch/normaldryoily-skin-type) | skin type, second check | MIT | 112 close-ups (38 dry, 35 normal, 39 oily) |
+
+Both are individual uploads with no stated photo origin. Images are git-ignored under `data/raw/ml_eval/`. Not checked: whether they overlap the models' training data. No skin-tone labels.
+
+The `huynhnhu213/acne` set is now used only for the conversion parity check (it is confounded: close-ups vs portraits).

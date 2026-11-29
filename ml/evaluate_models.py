@@ -18,7 +18,9 @@ MODELS = ROOT / "frontend" / "models"
 REPORT_MD = ROOT / "report" / "model_evaluation.md"
 REPORT_JSON = ROOT / "report" / "model_evaluation.json"
 SKIN_MODEL_JS = ROOT / "frontend" / "assets" / "js" / "skin-model.js"
-ACNE_DIR = ROOT / "data" / "raw" / "ml_eval" / "huynhnhu213-acne" / "x" / "dataset-1" / "test"
+EVAL = ROOT / "data" / "raw" / "ml_eval"
+FACES = EVAL / "muttaqin-faceskintype" / "x" / "face skin type"   # acne / oily / dry / normal
+CROPS = EVAL / "ritika-skintype" / "x" / "data"                   # dry / normal / oily
 
 MIN_ACCURACY = 0.75   # target accuracy among the suggestions we show
 MIN_SUPPORT = 30      # a confidence band needs at least this many photos
@@ -89,16 +91,63 @@ def choose_threshold(conf, correct):
             "coverage": float(m.mean()), "n": int(m.sum())}
 
 
-def eval_acne():
-    """Binary check: the model's level >= 1 (acne present) against the Acne / Non_Acne folders."""
+def list_images(folder: Path):
+    return sorted(p for p in folder.iterdir() if p.suffix.lower() in {".jpg", ".jpeg", ".png"})
+
+
+def basic_metrics(y, pred, names):
     import numpy as np
     from sklearn.metrics import confusion_matrix, f1_score, precision_recall_fscore_support
 
+    idx = list(range(len(names)))
+    prec, rec, _, _ = precision_recall_fscore_support(y, pred, labels=idx, zero_division=0)
+    counts = np.bincount(y, minlength=len(names))
+    return {
+        "n": int(len(y)), "classes": names, "class_counts": counts.tolist(),
+        "accuracy": float((pred == y).mean()),
+        "macro_f1": float(f1_score(y, pred, labels=idx, average="macro")),
+        "majority_baseline": float(counts.max() / len(y)),
+        "per_class": {n: {"precision": float(prec[i]), "recall": float(rec[i])}
+                      for i, n in enumerate(names)},
+        "confusion_matrix": confusion_matrix(y, pred, labels=idx).tolist(),
+    }
+
+
+def eval_skin_folder(root: Path, label: str):
+    """Skin type: folders dry / normal / oily (plus the Indonesian names used by the faces set)."""
+    import numpy as np
+
+    aliases = {"dry": "dry", "kering": "dry", "normal": "normal", "oily": "oily",
+               "berminyak": "oily"}
+    names = ["dry", "normal", "oily"]
     files, y = [], []
-    for label, folder in ((1, "Acne"), (0, "Non_Acne")):
-        fs = sorted((ACNE_DIR / folder).glob("*.jpg"))
+    for d in sorted(root.iterdir()):
+        if d.name in aliases:
+            fs = list_images(d)
+            files += fs
+            y += [names.index(aliases[d.name])] * len(fs)
+    y = np.array(y)
+    probs = run_model("skin-type", files)
+    pred = probs.argmax(1)
+    conf = probs.max(1)
+    correct = (pred == y).astype(float)
+    cal, ece, mean_conf = calibration(conf, correct)
+    out = basic_metrics(y, pred, names)
+    out.update({"dataset": label, "calibration": cal, "ece": ece, "mean_confidence": mean_conf,
+                "threshold": choose_threshold(conf, correct)})
+    return out
+
+
+def eval_acne_faces(root: Path, label: str):
+    """Acne yes/no: the berjerawat (acne) folder against oily / dry / normal faces. The model's
+    level 1 or higher counts as 'acne present'."""
+    import numpy as np
+
+    files, y = [], []
+    for d in sorted(root.iterdir()):
+        fs = list_images(d)
         files += fs
-        y += [label] * len(fs)
+        y += [1 if d.name == "berjerawat" else 0] * len(fs)
     y = np.array(y)
     probs = run_model("acne", files)
     cfg = json.loads((MODELS / "acne" / "config.json").read_text())
@@ -106,87 +155,94 @@ def eval_acne():
     present = [i for i, name in enumerate(labels) if name.lower() not in ("level -1", "level 0")]
     p_acne = probs[:, present].sum(axis=1)
     pred = (p_acne >= 0.5).astype(int)
-    conf = np.where(pred == 1, p_acne, 1 - p_acne)   # confidence in the binary call
+    conf = np.where(pred == 1, p_acne, 1 - p_acne)   # confidence in the yes/no call
     correct = (pred == y).astype(float)
-    prec, rec, _, _ = precision_recall_fscore_support(y, pred, labels=[0, 1], zero_division=0)
     cal, ece, mean_conf = calibration(conf, correct)
-    majority = max(np.mean(y), 1 - np.mean(y))
-    return {
-        "dataset": "huynhnhu213/acne (test split, Hugging Face, licence tag apache-2.0)",
-        "task": "acne present (model level >= 1) vs Acne / Non_Acne folder label",
-        "n": int(len(y)), "n_acne": int(y.sum()),
-        "accuracy": float(correct.mean()), "macro_f1": float(f1_score(y, pred, average="macro")),
-        "majority_baseline": float(majority),
-        "per_class": {"non_acne": {"precision": float(prec[0]), "recall": float(rec[0])},
-                      "acne": {"precision": float(prec[1]), "recall": float(rec[1])}},
-        "confusion_matrix": confusion_matrix(y, pred, labels=[0, 1]).tolist(),
-        "calibration": cal, "ece": ece, "mean_confidence": mean_conf,
-        "threshold": choose_threshold(conf, correct),
-    }
+    out = basic_metrics(y, pred, ["no acne", "acne"])
+    pos = pred == 1
+    out.update({"dataset": label, "calibration": cal, "ece": ece, "mean_confidence": mean_conf,
+                # Only a confident "acne present" call produces a suggestion, so the threshold is
+                # chosen on those calls alone (their precision), not on "no acne" calls.
+                "threshold": choose_threshold(conf[pos], correct[pos]),
+                "positive_calls": int(pos.sum())})
+    return out
+
+
+def metrics_block(title, r, note=""):
+    pc = r["per_class"]
+    lines = [f"### {title}", "",
+             f"- {r['dataset']}. {r['n']} photos, class counts {dict(zip(r['classes'], r['class_counts']))}."]
+    if note:
+        lines.append(f"- {note}")
+    lines += [
+        f"- Accuracy **{r['accuracy']:.1%}**, macro-F1 **{r['macro_f1']:.3f}**. Always predicting the "
+        f"most common class: {r['majority_baseline']:.1%}.",
+        "- Per class (precision / recall): " + "; ".join(
+            f"{k} {v['precision']:.2f} / {v['recall']:.2f}" for k, v in pc.items()) + ".",
+        f"- Confusion matrix (rows true, columns predicted, order {r['classes']}): "
+        f"{r['confusion_matrix']}.",
+        f"- Expected calibration error {r['ece']:.3f}; mean confidence {r['mean_confidence']:.2f}.",
+        "", "| Confidence | Photos | Accuracy |", "|---|---|---|"]
+    for c in r["calibration"]:
+        acc = "-" if c["accuracy"] is None else f"{c['accuracy']:.1%}"
+        lines.append(f"| {c['bucket']} | {c['n']} | {acc} |")
+    lines.append("")
+    return lines
+
+
+def threshold_line(name, r):
+    th = r["threshold"]
+    if th:
+        return (f"- `{name} = {th['threshold']}`: lowest confidence whose band (+0.1) and all higher "
+                f"bands reach 75% accuracy. At or above it: {th['accuracy']:.1%} correct on "
+                f"{th['n']} photos ({th['coverage']:.1%} of them).")
+    return f"- `{name} = null`: no confidence level reached 75% accuracy, so this suggestion is off."
 
 
 def write_reports(res: dict) -> None:
     REPORT_JSON.write_text(json.dumps(res, indent=2), encoding="utf-8")
-    a = res["acne"]
-    th = a["threshold"]
-    pc = a["per_class"]
+    skin, crops, acne = res["skin_type"], res["skin_type_crops"], res["acne"]
     lines = [
         "# AI photo models: evaluation", "",
         "Measured on the int8 ONNX files the website loads (`onnxruntime`, same resize and "
         "normalisation as `preprocessor_config.json`). These are research-grade suggestions, "
         "not a medical device.", "",
-        "## Datasets used", "",
-        f"- **Acne**: {a['dataset']}. {a['n']} photos ({a['n_acne']} acne, "
-        f"{a['n'] - a['n_acne']} non-acne). The dataset has only a yes/no label, so the model's "
-        "level is collapsed to \"level 1 or higher = acne present\". **Warning: this dataset is "
-        "confounded.** Looking at the images, the Acne folder holds watermarked close-ups of "
-        "skin (Dermnet-style clinical photos) and the Non_Acne folder holds portrait photos of "
-        "people, so a model can score well by telling close-ups from portraits without judging "
-        "acne at all. Its original source is not stated on the Hub page and the licence tag "
-        "is unverified. **The numbers below are therefore NOT valid evidence of accuracy on "
-        "selfies.** They are reported only because they are the only labelled data we could "
-        "use; the threshold is a placeholder until real selfie data is evaluated.",
-        "- **Skin type (dry / normal / oily)**: **no openly licensed labelled dataset could be "
-        "obtained**, so this model is **not evaluated by us**. Its model card reports 65% "
-        "accuracy on its own held-out split. Skin-type suggestions are switched off until it "
-        "is evaluated (`SUGGEST_THRESHOLD_SKIN = null`).",
-        "- The 3,203-selfie *Scientific Reports* (2026) dataset was considered, but its authors "
-        "do not publish the images (GDPR), so it cannot be used.", "",
-        f"## Acne model (binary check, n={a['n']})", "",
-        f"- Accuracy **{a['accuracy']:.1%}**, macro-F1 **{a['macro_f1']:.3f}**. "
-        f"Always predicting the most common label: {a['majority_baseline']:.1%}.",
-        f"- Acne class: precision {pc['acne']['precision']:.2f}, recall {pc['acne']['recall']:.2f}. "
-        f"Non-acne class: precision {pc['non_acne']['precision']:.2f}, "
-        f"recall {pc['non_acne']['recall']:.2f}.",
-        "- Confusion matrix (rows true non-acne, acne; columns predicted non-acne, acne): "
-        f"{a['confusion_matrix']}.",
-        f"- Expected calibration error {a['ece']:.3f} (mean confidence {a['mean_confidence']:.2f}).",
-        "", "| Confidence | Photos | Accuracy |", "|---|---|---|",
-    ]
-    for r in a["calibration"]:
-        acc = "-" if r["accuracy"] is None else f"{r['accuracy']:.1%}"
-        lines.append(f"| {r['bucket']} | {r['n']} | {acc} |")
-    lines += ["", "## Chosen thresholds", ""]
-    if th:
-        lines.append(f"- `SUGGEST_THRESHOLD_ACNE = {th['threshold']}`: lowest confidence whose band (+0.1) and all higher bands reach "
-                     f"75% accuracy; at or above it ({th['accuracy']:.1%} on {th['n']} photos, "
-                     f"coverage {th['coverage']:.1%}).")
-    else:
-        lines.append("- `SUGGEST_THRESHOLD_ACNE = null`: no confidence level reached 75% "
-                     "accuracy, so acne suggestions are off.")
-    lines += [
-        "- `SUGGEST_THRESHOLD_SKIN = null`: not evaluated (see above).", "",
-        "## Limitations", "",
-        "- One confounded dataset (close-ups vs portraits) with a yes/no label; real accuracy on "
-        "selfies is **unknown**, and the multi-level severity is not validated.",
-        "- Evaluation photos are acne close-ups, not the face crops the website sends, so real "
-        "accuracy can differ.",
-        "- No skin-tone (Fitzpatrick / Monk) labels, so accuracy per skin tone is **unknown**; "
-        "models like these are usually weaker on darker skin tones.",
-        "- Suggestions never change the ingredient safety filter or the ranking; they only "
-        "pre-fill answers the user can change.",
-        "- Not a medical device. See a dermatologist for acne or skin concerns.", "",
-    ]
+        "## Datasets used (details in `models/SOURCES.md`)", "",
+        "- **FaceSkinType** (Kaggle `muttaqin1113/faceskintype`, Apache-2.0 tag): 2,813 face photos, "
+        "folders acne / oily / dry / normal. Used for skin type (the 1,945 oily, dry and normal "
+        "photos) and for acne yes/no (acne folder vs the other three).",
+        "- **Normal/Dry/Oily Skin type** (Kaggle `ritikasinghkatoch/normaldryoily-skin-type`, MIT tag): "
+        "112 skin close-ups. Used as a second check for skin type.",
+        "- Both are uploads by individuals; the licence is the uploader's tag and the photos' "
+        "origin is not stated. Neither was shown to be excluded from the models' training data, so "
+        "the numbers could be optimistic. Neither has skin-tone labels.",
+        "- The 3,203-selfie *Scientific Reports* (2026) dataset cannot be used: its authors do not "
+        "publish the images (GDPR).", "",
+        "## Results", ""]
+    lines += metrics_block("Skin type, face photos", skin,
+                           "The model card reports 65% on its own held-out split.")
+    lines += metrics_block("Skin type, close-ups", crops)
+    lines += metrics_block("Acne yes/no, face photos", acne,
+                           "The model's level 1 or higher counts as acne present. Its level scale "
+                           "(Level -1 to 3) cannot be checked: the data only says acne or not.")
+    lines += ["## Chosen thresholds", "",
+              threshold_line("SUGGEST_THRESHOLD_SKIN", skin),
+              threshold_line("SUGGEST_THRESHOLD_ACNE", acne) +
+              f" (Chosen on the {acne['positive_calls']} photos the model called acne.)", "",
+              "## Reading the numbers", "",
+              "- **Skin type is only a little better than guessing** and almost never confident "
+              "(nearly every prediction is under 60%), so no suggestion is shown.",
+              "- **Acne is not better than always answering no acne** overall, and its confidence "
+              "is poorly calibrated. Only its most confident acne calls are shown; they are right "
+              "about 8 in 10 times on this data.", "",
+              "## Limitations", "",
+              "- Two small, user-uploaded datasets of unknown origin; real selfies will differ.",
+              "- The acne class mixes clinical close-ups and ordinary photos.",
+              "- No skin-tone (Fitzpatrick / Monk) labels, so accuracy per skin tone is **unknown**; "
+              "models like these are usually weaker on darker skin tones.",
+              "- Suggestions never change the ingredient safety filter or the ranking; they only "
+              "pre-fill answers the user can change.",
+              "- Not a medical device. See a dermatologist for acne or skin concerns.", ""]
     REPORT_MD.write_text("\n".join(lines), encoding="utf-8")
 
 
@@ -221,7 +277,11 @@ def main() -> None:
         errors = check()
         print("\n".join(errors) or "ok")
         sys.exit(1 if errors else 0)
-    res = {"acne": eval_acne(), "skin_type": {"evaluated": False, "threshold": None}}
+    res = {
+        "skin_type": eval_skin_folder(FACES, "FaceSkinType, oily / dry / normal folders"),
+        "skin_type_crops": eval_skin_folder(CROPS, "Normal/Dry/Oily Skin type close-ups"),
+        "acne": eval_acne_faces(FACES, "FaceSkinType, acne folder vs the other three"),
+    }
     write_reports(res)
     print(REPORT_MD.read_text(encoding="utf-8"))
 

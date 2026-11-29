@@ -10,7 +10,7 @@ const TJS_URL = `https://cdn.jsdelivr.net/npm/@huggingface/transformers@${TJS_VE
 // Minimum confidence to show a suggestion. Chosen by ml/evaluate_models.py and checked against
 // report/model_evaluation.json by a test. `null` means "not evaluated, never suggest".
 export const SUGGEST_THRESHOLD_SKIN = null;
-export const SUGGEST_THRESHOLD_ACNE = 0.64;
+export const SUGGEST_THRESHOLD_ACNE = 0.89;
 
 const MODEL_MB = 89; // per model, downloaded once then cached by the browser
 const useSkin = SUGGEST_THRESHOLD_SKIN !== null; // an unevaluated model is not even downloaded

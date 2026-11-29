@@ -108,8 +108,8 @@
         <details id="accuracy" class="card" style="margin-top:14px;padding:16px">
           <summary><strong>How accurate is this?</strong></summary>
           <div class="small" style="margin-top:10px">
-            <p><strong>Acne:</strong> we could not test this model on real selfies. The only open test set we found mixes close-ups with portraits, so its 94% score says little about selfies. Treat every suggestion as a guess; one is only shown at 64% confidence or more.</p>
-            <p style="margin-top:8px"><strong>Skin type:</strong> we could not test this model ourselves. Its authors report 65% accuracy for dry / normal / oily, so skin-type suggestions are switched off for now.</p>
+            <p><strong>Acne:</strong> on 2,813 open test photos the model was right 67% of the time, no better than always answering "no acne". We only show a breakout suggestion when it is at least 89% sure; those were right about 83% of the time on the same photos.</p>
+            <p style="margin-top:8px"><strong>Skin type:</strong> on 1,945 test photos it was right 51% of the time (guessing gives 36%) and never confident, so skin-type suggestions are switched off.</p>
             <p style="margin-top:8px">Accuracy for different skin tones is unknown. Not a medical device. Full numbers: <code>report/model_evaluation.md</code> in the project.</p>
           </div>
         </details>

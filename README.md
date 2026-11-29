@@ -124,11 +124,9 @@ with only our own model files (`frontend/models/`). Exact Hub commits and datase
 **Accuracy** (full numbers in [`report/model_evaluation.md`](report/model_evaluation.md)):
 * int8 conversion keeps the original model's top answer on 98.6% (acne) and 94.4% (skin type, just under the 95% target) of 500 images
   ([`report/model_conversion.md`](report/model_conversion.md)).
-* **Acne:** 94.3% on 1,500 open test photos, but that set is confounded (Acne = watermarked skin close-ups, Non_Acne =
-  portraits of people), so it does **not** show accuracy on selfies, which is unknown. The 64% threshold is a placeholder
-  taken from it; replace it once real labelled selfies are evaluated.
-* **Skin type:** no openly licensed labelled dataset was available, so we have **not** evaluated this model
-  (its authors report 65%). Its suggestions are switched off (`SUGGEST_THRESHOLD_SKIN = null`) and the model is not downloaded.
+* **Skin type:** 51.3% accuracy on 1,945 open face photos (always guessing the biggest class: 35.9%), macro-F1 0.50, almost never confident. No confidence level reached 75%, so its suggestions are switched off (`SUGGEST_THRESHOLD_SKIN = null`) and the model is not downloaded by the site.
+* **Acne:** 66.9% accuracy on 2,813 open face photos (acne vs. not), no better than always saying no acne (69.1%). Only confident acne calls are shown (`SUGGEST_THRESHOLD_ACNE = 0.89`): 82.5% correct on those 515 photos.
+* Test data are two user-uploaded Kaggle sets of unknown origin, so real selfies may differ.
 * Accuracy per skin tone is unknown. Not a medical device.
 
 **Rerun** (needs Python 3.12 and `pip install -r requirements-ml.txt --extra-index-url https://download.pytorch.org/whl/cpu`;
