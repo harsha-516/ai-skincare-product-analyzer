@@ -1,10 +1,12 @@
 """QA tests for the HTTP API contract and input validation (TestClient, no server)."""
 
+import re
+
 import pytest
 from fastapi.testclient import TestClient
 
 from backend.app.catalogue import get_catalogue
-from backend.app.main import FRONTEND, app
+from backend.app.main import app
 
 
 @pytest.fixture(scope="module")
@@ -301,45 +303,121 @@ def test_recommend_budget_respected(client):
 
 
 # --------------------------------------------------------------------------- static files
-@pytest.mark.parametrize("path", ["/", "/index.html"])
-def test_frontend_pages_served(client, path):
+# These run against the built React app (frontend/dist) and are skipped when it is not built.
+SPA_ROUTES = ["/", "/analyze", "/products", "/products/some-product-id", "/ingredients",
+              "/ingredients/niacinamide", "/does-not-exist", "/products/a/b/c"]
+LEGACY_URLS = ["/index.html", "/analyze.html", "/products.html", "/product.html?id=x",
+               "/ingredients.html", "/ingredient.html?key=aqua"]
+
+
+@pytest.mark.parametrize("path", SPA_ROUTES + LEGACY_URLS)
+def test_frontend_pages_served(client, dist, path):
     r = client.get(path)
     assert r.status_code == 200 and "text/html" in r.headers["content-type"]
     assert r.headers.get("cache-control") == "no-cache"
+    assert '<div id="root">' in r.text
+    assert "frame-ancestors 'none'" in r.headers["content-security-policy"]
 
 
-def test_every_top_level_html_page_is_served(client):
-    pages = [p.name for p in FRONTEND.glob("*.html")]
-    assert pages
-    for name in pages:
-        assert client.get(f"/{name}").status_code == 200, name
+def test_app_routes_all_return_the_same_index_html(client, dist):
+    index = (dist / "index.html").read_text(encoding="utf-8")
+    for path in SPA_ROUTES:
+        assert client.get(path).text == index, path
 
 
-def test_missing_static_is_404(client):
-    assert client.get("/nope.html").status_code == 404
-    assert client.get("/nope/").status_code == 404
+def test_index_html_references_files_that_exist(client, dist):
+    html = client.get("/").text
+    refs = re.findall(r"""(?:src|href)=["'](/assets/[^"']+)["']""", html)
+    assert any(r.endswith(".js") for r in refs) and any(r.endswith(".css") for r in refs)
+    for ref in refs:
+        assert client.get(ref).status_code == 200, ref
+
+
+def test_unknown_api_path_is_json_404_not_the_app(client, dist):
+    for path in ("/api/nope", "/api/products/x/y/z", "/api/"):
+        r = client.get(path)
+        assert r.status_code == 404, path
+        assert r.headers["content-type"].startswith("application/json"), path
+        assert "detail" in r.json()
+
+
+def test_hashed_assets_are_immutable_and_cached(client, dist):
+    files = sorted(p for p in (dist / "assets").iterdir() if p.is_file())
+    assert any(p.suffix == ".js" for p in files)
+    for p in files:
+        r = client.get(f"/assets/{p.name}")
+        assert r.status_code == 200, p.name
+        assert r.headers["cache-control"] == "public, max-age=31536000, immutable", p.name
+    js = next(p for p in files if p.suffix == ".js")
+    assert "javascript" in client.get(f"/assets/{js.name}").headers["content-type"]
 
 
 @pytest.mark.parametrize("path", [
+    "/assets/missing.js", "/assets/missing.css", "/models/missing.json",
+    "/mediapipe/missing.wasm", "/ort/missing.mjs"])
+def test_missing_static_file_is_404_not_html(client, dist, path):
+    r = client.get(path)
+    assert r.status_code == 404
+    assert "text/html" not in r.headers["content-type"]
+    assert "immutable" not in r.headers.get("cache-control", "")
+
+
+def test_models_and_wasm_are_revalidated_not_immutable(client, dist):
+    for path in ("/models/acne/config.json", "/mediapipe/blaze_face_short_range.tflite"):
+        assert client.get(path).headers["cache-control"] == "no-cache", path
+
+
+def test_post_to_app_routes_is_rejected(client, dist):
+    assert client.post("/analyze", json={}).status_code in (404, 405)
+
+
+TRAVERSAL = [
     "/../README.md", "/%2e%2e/README.md", "/%2e%2e%2fREADME.md", "/..%2fREADME.md",
     "/../backend/app/main.py", "/%2e%2e/backend/app/main.py", "/..\\README.md",
     "/%2e%2e%5cREADME.md", "/....//README.md", "/%252e%252e/README.md",
-    "/css/../../README.md", "/css/%2e%2e/%2e%2e/backend/app/main.py", "/%00", "/index.html%00",
-    "/C:/Windows/win.ini", "/..%5c..%5cWindows/win.ini", "/data/skincare.db",
-    "/CLAUDE.md", "/.git/config", "/backend/app/main.py",
-])
-def test_path_traversal_cannot_leave_frontend(client, path):
+    "/assets/../../README.md", "/assets/%2e%2e/%2e%2e/backend/app/main.py", "/%00",
+    "/index.html%00", "/C:/Windows/win.ini", "/..%5c..%5cWindows/win.ini", "/data/skincare.db",
+    "/CLAUDE.md", "/.git/config", "/backend/app/main.py", "/..%2f..%2fCLAUDE.md",
+    "/%2e%2e/%2e%2e/CLAUDE.md", "/models/../../../README.md",
+    "/models/%2e%2e/%2e%2e/%2e%2e/CLAUDE.md",
+    "/mediapipe/..%2f..%2f..%2fbackend/app/main.py", "/ort/%2e%2e%2f%2e%2e%2f%2e%2e%2fCLAUDE.md",
+    "/package.json", "/vite.config.ts", "/src/main.tsx", "/node_modules/react/package.json",
+]
+
+
+@pytest.mark.parametrize("path", TRAVERSAL)
+def test_path_traversal_cannot_leave_dist(client, dist, path):
+    """A traversal attempt gets either an error or the harmless app shell, never another file."""
     r = client.get(path)
-    assert r.status_code in (400, 404), (path, r.status_code)
-    body = r.text
-    assert "SkinAnalyzer API" not in body and "[fonts]" not in body
+    assert r.status_code in (200, 400, 404), (path, r.status_code)
+    if r.status_code == 200:
+        assert r.text == (dist / "index.html").read_text(encoding="utf-8"), path
+    assert "SkinAnalyzer API" not in r.text and "[fonts]" not in r.text
     assert "SQLite format" not in r.content[:20].decode("latin1")
 
 
-def test_traversal_does_not_leak_known_file(client):
-    readme = (FRONTEND.parent / "README.md").read_text(encoding="utf-8", errors="ignore")[:200]
-    for path in ("/../README.md", "/%2e%2e/README.md", "/..%2fREADME.md"):
-        assert readme not in client.get(path).text
+def test_traversal_does_not_leak_known_files(client, dist):
+    root = dist.parents[1]
+    secrets = [
+        (root / "README.md").read_text(encoding="utf-8", errors="ignore")[:200],
+        (root / "CLAUDE.md").read_text(encoding="utf-8", errors="ignore")[:200],
+        (root / "backend" / "app" / "main.py").read_text(encoding="utf-8")[:200],
+    ]
+    for path in ("/../README.md", "/%2e%2e/README.md", "/..%2fREADME.md", "/..%2f..%2fCLAUDE.md",
+                 "/%2e%2e/backend/app/main.py", "/assets/..%2f..%2f..%2fbackend/app/main.py"):
+        body = client.get(path).text
+        for secret in secrets:
+            assert secret not in body, path
+
+
+def test_unbuilt_frontend_gives_503_with_a_hint(client, monkeypatch, tmp_path):
+    """Without dist/ the app shell is a clear 503, while the API keeps working."""
+    import backend.app.main as main
+
+    monkeypatch.setattr(main, "FRONTEND", tmp_path)
+    r = client.get("/analyze")
+    assert r.status_code == 503 and "npm" in r.text
+    assert client.get("/api/health").status_code == 200
 
 
 def test_api_cache_header_not_forced_on_api(client):

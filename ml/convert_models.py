@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "ml" / "cache"
-OUT = ROOT / "frontend" / "models"
+OUT = ROOT / "frontend" / "public" / "models"
 REPORT = ROOT / "report" / "model_conversion.md"
 MAX_MB = 95
 

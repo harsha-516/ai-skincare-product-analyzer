@@ -1,6 +1,8 @@
-"""Accessibility and layout checks for the static HTML pages and frontend/assets/css/app.css.
+"""Accessibility and layout checks for the HTML shell and frontend/src/styles/app.css.
 
-Standard library (html.parser, re) plus pytest only. The JavaScript is read, never run.
+Standard library (html.parser, re) plus pytest only. Per-page checks that need the rendered
+React pages (one h1, heading order, labels, alt text, button names) live in
+frontend/tests/a11y.test.tsx and run with Vitest.
 """
 
 from __future__ import annotations
@@ -15,22 +17,10 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 FRONTEND = ROOT / "frontend"
-CSS_FILE = FRONTEND / "assets" / "css" / "app.css"
-JS_DIR = FRONTEND / "assets" / "js"
+CSS_FILE = FRONTEND / "src" / "styles" / "app.css"
 
-PAGES = [
-    "index.html",
-    "analyze.html",
-    "products.html",
-    "product.html",
-    "ingredients.html",
-    "ingredient.html",
-]
-# These pages draw their <h1> in JavaScript once the product or ingredient has loaded.
-JS_RENDERED_H1 = {
-    "product.html": JS_DIR / "product.js",
-    "ingredient.html": JS_DIR / "ingredient.js",
-}
+# The app is one HTML shell: the pages are rendered by React into <div id="root">.
+PAGES = ["index.html"]
 
 VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source"}
 FORM_CONTROLS = {"input", "select", "textarea"}
@@ -265,22 +255,27 @@ def test_document_head(page):
     assert p.title, f"{page}: <title> is empty or missing"
 
 
-@pytest.mark.parametrize("page", PAGES)
-def test_one_h1_and_no_skipped_heading_levels(page):
-    p = _page(page)
-    if page in JS_RENDERED_H1:
-        assert not [lvl for lvl, _ in p.headings if lvl == 1], f"{page}: static h1 plus JS h1"
-        js = JS_RENDERED_H1[page].read_text(encoding="utf-8")
-        assert re.search(r"<h1[\s>]", js), f"{page}: no h1 in {JS_RENDERED_H1[page].name}"
-        return
-    h1s = [text for lvl, text in p.headings if lvl == 1]
-    assert len(h1s) == 1, f"{page}: expected exactly one <h1>, found {len(h1s)}"
-    previous = 0
-    for level, text in p.headings:
-        assert level <= previous + 1, (
-            f"{page}: heading level skips from h{previous} to h{level} at '{text}'"
-        )
-        previous = level
+def test_shell_has_one_root_and_no_static_headings():
+    """Headings come from the React pages (see a11y.test.tsx); the shell must not add its own."""
+    p = _page("index.html")
+    assert p.ids.count("root") == 1
+    assert not p.headings, "the shell has static headings that would add to the page's h1"
+    assert not p.imgs and not p.controls, "the shell has static images or form controls"
+
+
+def test_shell_script_is_one_local_module():
+    html = (FRONTEND / "index.html").read_text(encoding="utf-8")
+    scripts = re.findall(r"<script\b[^>]*>", html)
+    assert len(scripts) == 1
+    assert 'type="module"' in scripts[0] and 'src="/src/main.tsx"' in scripts[0]
+
+
+def test_font_is_self_hosted():
+    """Archivo comes from @fontsource-variable (bundled by Vite), not from Google Fonts."""
+    pkg = (FRONTEND / "package.json").read_text(encoding="utf-8")
+    assert "@fontsource-variable/archivo" in pkg
+    assert "fonts.googleapis.com" not in (FRONTEND / "index.html").read_text(encoding="utf-8")
+    assert "Archivo Variable" in _css_raw()
 
 
 @pytest.mark.parametrize("page", PAGES)

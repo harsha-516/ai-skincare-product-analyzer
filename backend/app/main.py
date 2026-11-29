@@ -314,6 +314,8 @@ def api_not_found(rest: str):
 def frontend(path: str):
     """Real files from frontend/dist (assets, models, wasm), else index.html so client-side
     routes such as /products/abc work on refresh. Unknown /api paths are handled above (JSON 404)."""
+    if path == "api" or "\x00" in path:  # bare /api and null bytes are never app routes or files
+        raise HTTPException(404, "Not found")
     index = FRONTEND / "index.html"
     if not index.is_file():
         return PlainTextResponse(

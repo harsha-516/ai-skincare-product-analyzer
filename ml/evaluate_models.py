@@ -1,7 +1,7 @@
 """Evaluate the int8 ONNX models the website uses, on openly licensed labelled photos.
 
     python -I ml/evaluate_models.py            # run it, write report/model_evaluation.{md,json}
-    python -I ml/evaluate_models.py --check    # only check the reports exist and match skin-model.js
+    python -I ml/evaluate_models.py --check    # only check the reports exist and match skinModel.ts
 
 Datasets (see models/SOURCES.md) go in data/raw/ml_eval/<dataset>/ (git-ignored).
 """
@@ -14,10 +14,10 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-MODELS = ROOT / "frontend" / "models"
+MODELS = ROOT / "frontend" / "public" / "models"
 REPORT_MD = ROOT / "report" / "model_evaluation.md"
 REPORT_JSON = ROOT / "report" / "model_evaluation.json"
-SKIN_MODEL_JS = ROOT / "frontend" / "assets" / "js" / "skin-model.js"
+SKIN_MODEL_JS = ROOT / "frontend" / "src" / "ai" / "skinModel.ts"
 EVAL = ROOT / "data" / "raw" / "ml_eval"
 FACES = EVAL / "muttaqin-faceskintype" / "x" / "face skin type"   # acne / oily / dry / normal
 CROPS = EVAL / "ritika-skintype" / "x" / "data"                   # dry / normal / oily
@@ -265,7 +265,7 @@ def check() -> list[str]:
         expected = t["threshold"] if t else None
         got = js_threshold(name)
         if got != expected:
-            errors.append(f"{name}: skin-model.js has {got}, report says {expected}")
+            errors.append(f"{name}: skinModel.ts has {got}, report says {expected}")
     return errors
 
 
