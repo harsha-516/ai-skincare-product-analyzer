@@ -15,7 +15,7 @@ async function hero() {
   try {
     const r = await api.recommend(SAMPLE);
     const top = r.results[0];
-    if (!top) return;
+    if (!top) { $("#pv-match").remove(); return; }
     const p = top.product;
     $("#pv-match").innerHTML = `
       <div class="pv-head"><span class="rank-label">Best match for this example</span><span class="tag">Live result</span></div>
@@ -27,7 +27,7 @@ async function hero() {
         <div class="ring" style="--v:${Math.round(top.score * 100)}"><div><b>${Math.round(top.score * 100)}</b><small>match</small></div></div>
       </a>
       <div class="pv-reason">
-        <ul class="check-list">${top.reasons.slice(1, 2).map((t) => `<li>${icon("check")}<span>${esc(t)}</span></li>`).join("")}</ul>
+        <ul class="check-list">${[top.reasons.find((t) => t.startsWith("For ")) ?? top.reasons[0]].filter(Boolean).map((t) => `<li>${icon("check")}<span>${esc(t)}</span></li>`).join("")}</ul>
         <p class="xs subtle" style="margin-top:8px">${num(r.total - r.eligible)} of ${num(r.total)} products filtered out by these rules</p>
       </div>`;
     if (top.warnings.length) {
@@ -90,7 +90,7 @@ async function favourites(cat) {
   const r = await api.products({ category: cat, sort: "featured", page_size: 4 });
   $("#favourites").innerHTML = r.items.map((p) => productCard(p)).join("");
 }
-$("#fav-tabs").innerHTML = FAV_CATS.map((c) => `<button class="chip" role="tab" data-c="${c}">${c}</button>`).join("");
+$("#fav-tabs").innerHTML = FAV_CATS.map((c) => `<button type="button" class="chip" data-c="${c}">${c}</button>`).join("");
 $("#fav-tabs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) favourites(b.dataset.c); });
 
 revealOnScroll();

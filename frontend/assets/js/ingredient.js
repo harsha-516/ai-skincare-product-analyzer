@@ -43,7 +43,7 @@ async function main() {
     </section>
 
     ${guide ? `<section class="card card-soft" style="margin-bottom:48px"><div class="grid grid-2">
-      <div><h2>How to use it</h2><p class="muted" style="margin-top:8px">${esc(guide.name)}: ${esc(guide.sub.charAt(0).toLowerCase() + guide.sub.slice(1))}</p></div>
+      <div><h2>How to use it</h2><p class="muted" style="margin-top:8px">${esc(guide.name)}. ${esc(guide.sub || "")}</p></div>
       <div class="stack"><p><b>Suits:</b> <span class="muted">${esc(guide.suits)}</span></p><p class="muted">${esc(guide.how)}</p></div></div></section>` : ""}
 
     ${i.top_products.length ? `<section>

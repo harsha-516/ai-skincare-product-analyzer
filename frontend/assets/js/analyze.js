@@ -254,9 +254,9 @@ async function submit(more = false) {
       </div>
       <div class="card funnel" style="margin-bottom:28px">
         <div class="row" style="justify-content:space-between"><h4>From ${num(r.total)} products to your shortlist</h4><span class="small muted">${num(removed)} removed by your rules</span></div>
-        <div class="funnel-bar" aria-hidden="true"><span style="width:${(r.eligible / r.total) * 100}%;background:var(--green)"></span>
+        <div class="funnel-bar" aria-hidden="true">${r.eligible ? `<span style="width:${(r.eligible / r.total) * 100}%;background:var(--green)"></span>` : ""}
           ${FUNNEL.map(([k, , c]) => r.excluded[k] ? `<span style="width:${(r.excluded[k] / r.total) * 100}%;background:${c}" title="${num(r.excluded[k])}"></span>` : "").join("")}</div>
-        <div class="funnel-legend"><span class="pass"><i style="background:var(--green)"></i><b>${num(r.eligible)}</b> eligible, ranked below</span>
+        <div class="funnel-legend">${r.eligible ? `<span class="pass"><i style="background:var(--green)"></i><b>${num(r.eligible)}</b> eligible, ranked below</span>` : ""}
           ${FUNNEL.filter(([k]) => r.excluded[k]).map(([k, l, c]) => `<span><i style="background:${c}"></i><b>${num(r.excluded[k])}</b> ${l.toLowerCase()}</span>`).join("")}</div>
       </div>
       ${r.eligible === 0 ? `<div class="card empty"><div class="icon-badge">${icon("filter")}</div><h3>Try loosening a rule</h3><p class="muted small" style="margin-top:6px">Widen your budget, choose “Any type”, or avoid fewer ingredient groups. Avoid rules only keep products whose brand publishes the full ingredient list.</p></div>` : ""}

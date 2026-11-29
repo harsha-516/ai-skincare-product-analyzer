@@ -151,7 +151,7 @@ function drawnVisual(p, badge) {
       <ellipse cx="50" cy="152" rx="34" ry="4" fill="#000" opacity=".08"/>
       ${shape}
       <rect x="30" y="${labelY - 16}" width="40" height="30" rx="3" fill="#fff" opacity="${light ? ".7" : ".9"}"/>
-      <text x="50" y="${labelY + 3}" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#2f2a26" letter-spacing=".5">${initials}</text>
+      <text x="50" y="${labelY + 3}" text-anchor="middle" font-family="Archivo, sans-serif" font-size="10" font-weight="700" fill="#2f2a26" letter-spacing=".5">${initials}</text>
       <rect x="40" y="${labelY + 7}" width="20" height="1.6" rx=".8" fill="#2f2a26" opacity=".35"/>
     </svg>
   </div>`;
