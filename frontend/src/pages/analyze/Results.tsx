@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import type { Profile, RecommendResponse, Recommendation } from "../../api/types";
 import { Icon } from "../../components/Icon";
@@ -38,7 +39,7 @@ function ResultCard({ r, i }: { r: Recommendation; i: number }) {
   const score = Math.round(r.score * 100);
   const to = `/products/${encodeURIComponent(p.id)}`;
   return (
-    <article className="result">
+    <article className="result" tabIndex={-1} data-rank={i}>
       <Link to={to}><ProductVisual product={p} /></Link>
       <div>
         <div className="result-top">
@@ -77,15 +78,26 @@ function ResultCard({ r, i }: { r: Recommendation; i: number }) {
   );
 }
 
-export function Results({ data, profile, avoidNames, applied, onEdit, onMore }: {
+export function Results({ data, profile, avoidNames, applied, busy = false, onEdit, onMore }: {
   data: RecommendResponse;
   profile: Profile;
   avoidNames: readonly string[];
   applied: AppliedAi | null;
+  /** A request is in flight: the "Show 5 more" button is disabled. */
+  busy?: boolean;
   onEdit: () => void;
   onMore: () => void;
 }) {
   const removed = data.total - data.eligible;
+  // After "Show 5 more", move focus to the first new card so keyboard and screen-reader users land on it.
+  const shown = useRef(data.results.length);
+  useEffect(() => {
+    const before = shown.current;
+    shown.current = data.results.length;
+    if (data.results.length > before) {
+      document.querySelector<HTMLElement>(`#result-list [data-rank="${before}"]`)?.focus();
+    }
+  }, [data.results.length]);
   const aiLine = aiResultsLine(profile, applied);
   const parts = FUNNEL.filter(([k]) => data.excluded[k]);
   return (
@@ -136,7 +148,7 @@ export function Results({ data, profile, avoidNames, applied, onEdit, onMore }: 
       </div>
       {data.eligible > data.results.length ? (
         <div className="row" style={{ justifyContent: "center", marginTop: 28 }}>
-          <button type="button" className="btn" id="more" onClick={onMore}>Show 5 more matches</button>
+          <button type="button" className="btn" id="more" disabled={busy} aria-busy={busy} onClick={onMore}>Show 5 more matches</button>
         </div>
       ) : null}
       <div className="notice" style={{ marginTop: 32 }}>

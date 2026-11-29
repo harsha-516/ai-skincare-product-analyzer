@@ -1,12 +1,13 @@
 import { Icon } from "../components/Icon";
 import { useMeta } from "../hooks/useMeta";
-import { usePageTitle } from "../hooks/usePageTitle";
+import { usePageMeta } from "../hooks/usePageTitle";
 import { num } from "../lib/format";
 import { GuideCards } from "./ingredients/GuideCards";
 import { LookupTable } from "./ingredients/LookupTable";
 
 export default function Ingredients() {
-  usePageTitle("Ingredient dictionary — SkinAnalyzer");
+  usePageMeta("Ingredient dictionary — SkinAnalyzer",
+    "What every skincare ingredient does, who it suits and what to watch for, with EU CosIng functions and dermatologist-reviewed flags.");
   const meta = useMeta();
   return (
     <main className="container" id="main">
@@ -14,7 +15,7 @@ export default function Ingredients() {
         <h1>Know what's in the bottle</h1>
         <p className="lead">
           Plain-English guides to the actives that matter, and a searchable reference for every one of the{" "}
-          <b>{meta.data ? num(meta.data.ingredients) : "3,626"}</b> ingredients in our catalogue.
+          <b>{meta.data ? num(meta.data.ingredients) : "–"}</b> ingredients in our catalogue.
         </p>
       </section>
       <GuideCards />

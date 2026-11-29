@@ -7,7 +7,7 @@ import { Icon } from "../components/Icon";
 import { Skeleton } from "../components/Skeleton";
 import { useToast } from "../components/Toast";
 import { useMeta } from "../hooks/useMeta";
-import { usePageTitle } from "../hooks/usePageTitle";
+import { usePageMeta } from "../hooks/usePageTitle";
 import { num } from "../lib/format";
 import {
   CONCERN_DESC, CONCERN_SHORT, FAMILY_ORDER, FAMILY_SHORT, PRESETS, SENS, SKIN, STEPS,
@@ -254,7 +254,7 @@ function Wizard({ meta }: { meta: Meta }) {
 
       <section id="results" className={showResults ? undefined : "hidden"} aria-live="polite" style={{ paddingTop: 40 }}>
         {view ? (
-          <Results data={view.data} profile={view.profile} avoidNames={view.avoidNames} applied={applied}
+          <Results data={view.data} profile={view.profile} avoidNames={view.avoidNames} applied={applied} busy={busy}
             onEdit={() => { setView(null); go(0); window.scrollTo({ top: 0 }); }}
             onMore={() => void submit(true)} />
         ) : null}
@@ -264,7 +264,8 @@ function Wizard({ meta }: { meta: Meta }) {
 }
 
 export default function Analyze() {
-  usePageTitle("Skin analysis — SkinAnalyzer");
+  usePageMeta("Skin analysis — SkinAnalyzer",
+    "Answer five short steps and get skincare that respects your budget and ingredient restrictions, with the reasons for every pick.");
   const { data: meta, error, isPending } = useMeta();
   return (
     <main className="container" id="main">

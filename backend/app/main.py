@@ -260,8 +260,9 @@ def list_ingredients(q: str = "", family: str | None = None, concern: str | None
             "items": [ingredient_summary(i) for i in items[offset:offset + limit]]}
 
 
-@app.get("/api/ingredients/{key}")
+@app.get("/api/ingredients/{key:path}")
 def get_ingredient(key: str):
+    # :path because 69 INCI keys contain "/" (e.g. "acrylates/c10-30 alkyl acrylate crosspolymer").
     cat = get_catalogue()
     i = cat.ingredient_by_key(key.lower())
     if not i:
@@ -304,13 +305,13 @@ def post_recommend(body: ProfileIn):
     }
 
 
-@app.get("/api/{rest:path}", include_in_schema=False)
+@app.api_route("/api/{rest:path}", methods=["GET", "HEAD"], include_in_schema=False)
 def api_not_found(rest: str):
     raise HTTPException(404, "Not found")
 
 
 # --------------------------------------------------------------------------- frontend (SPA)
-@app.get("/{path:path}", include_in_schema=False)
+@app.api_route("/{path:path}", methods=["GET", "HEAD"], include_in_schema=False)
 def frontend(path: str):
     """Real files from frontend/dist (assets, models, wasm), else index.html so client-side
     routes such as /products/abc work on refresh. Unknown /api paths are handled above (JSON 404)."""

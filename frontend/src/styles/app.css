@@ -558,7 +558,9 @@ input[type="range"] { width: 100%; accent-color: var(--ink); }
 .site-footer .logo { color: var(--on-ink); display: inline-flex; }
 .site-footer .lm-box { fill: var(--on-ink); }
 .site-footer .lm-shine { stroke: var(--on-ink); }
-.site-footer h3, .site-footer h4 { color: var(--on-ink); font-size: var(--t-sm); margin-bottom: var(--s-3); }
+.site-footer h2, .site-footer h3, .site-footer h4 { color: var(--on-ink); font-size: var(--t-sm); margin-bottom: var(--s-3); }
+/* Footer titles are h2 for a clean outline but keep the look of the old h3. */
+.site-footer h2 { font-weight: 700; font-stretch: normal; letter-spacing: normal; line-height: 1.3; }
 .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: .92rem; }
 .site-footer a { display: inline-block; padding: 2px 0; }
 .site-footer a:hover { color: var(--on-ink); text-decoration: underline; text-decoration-color: var(--haldi); }

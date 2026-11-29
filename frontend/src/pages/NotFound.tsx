@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 import { Icon } from "../components/Icon";
-import { usePageTitle } from "../hooks/usePageTitle";
+import { usePageMeta } from "../hooks/usePageTitle";
 
 export default function NotFound() {
-  usePageTitle("Page not found — SkinAnalyzer");
+  usePageMeta("Page not found — SkinAnalyzer", "The page you are looking for does not exist.");
   return (
     <main className="container" id="main">
       <div className="card empty" style={{ marginTop: 40 }}>

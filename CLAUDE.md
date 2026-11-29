@@ -1,7 +1,7 @@
 # CLAUDE.md — SkinAnalyzer
 
 Ingredient-aware skincare recommender for India. FastAPI serves a read-only SQLite catalogue and a
-vanilla-JS site; the recommender filters products that break the user's rules **before** scoring,
+React + TypeScript (Vite) single-page app built into `frontend/dist`; the recommender filters products that break the user's rules **before** scoring,
 then ranks with `S = 0.35C + 0.25I + 0.20K + 0.20B` and explains each pick. Optional photo step
 suggests acne / skin type with open-source models running in the browser. Full detail: `README.md`.
 
@@ -9,7 +9,11 @@ suggests acne / skin type with open-source models running in the browser. Full d
 
 ```bash
 pip install -r requirements-dev.txt          # server + pipeline + tests
+cd frontend && npm ci && npm run build      # builds frontend/dist (the server serves it; 503 if missing)
 uvicorn backend.app.main:app --reload        # site on http://localhost:8000, API docs /api/docs
+cd frontend && npm run dev                   # hot-reload dev server on :5173 (proxies /api to :8000)
+cd frontend && npm run lint && npm run typecheck && npx vitest run   # frontend checks, must pass before every commit
+cd frontend && npm run e2e                   # Playwright against a running server (E2E_BASE_URL, default :8020)
 python pipeline/build_data.py                # rebuild data/skincare.db, data/processed/, report/data_audit.md
 python pipeline/merge_chrome_parts.py        # merge data/manual/parts/* into data/manual/
 python eval/run_eval.py                      # report/evaluation.md|json
@@ -24,8 +28,10 @@ ML only (Python 3.12, `requirements-ml.txt`, not needed by the site or CI):
 ## Layout
 
 - `backend/app/` — `catalogue.py` (loads DB once), `recommender.py` (filters → score → reasons), `main.py` (routes, static mount)
-- `frontend/` — plain HTML/CSS/JS modules, no build step. `assets/js/image-check.js` (MediaPipe face + photo quality),
-  `assets/js/skin-model.js` (transformers.js, int8 ONNX in `frontend/models/`)
+- `frontend/` — React 18 + TypeScript (strict) + Vite. `src/pages`, `src/components`, `src/api` (typed client),
+  `src/ai/imageCheck.ts` (MediaPipe face + photo quality), `src/ai/skinModel.ts` (transformers.js, int8 ONNX in
+  `frontend/public/models/`), `src/styles/app.css` (global stylesheet), `tests/` (Vitest), `e2e/` (Playwright).
+  transformers.js and MediaPipe are bundled and self-hosted (wasm copied to `/ort/` and `/mediapipe/`), no CDN.
 - `pipeline/` — `fetch_brands.py`, `sources.py`, `build_data.py`, `reference.py`, `database.py`, `merge_chrome_parts.py`
 - `data/raw/brands/*.json.gz` — store snapshots (2026-11-05); `_retired/` is not loaded
 - `data/manual/` — `ingredients.csv` (hand-copied lists), `chrome_log.csv` (every page visited + status),
@@ -47,8 +53,10 @@ ML only (Python 3.12, `requirements-ml.txt`, not needed by the site or CI):
   refuses cross-domain redirects. Copy ingredient lists exactly as written; when unsure, log `not_found`.
 - `data/manual/todo_ingredients.csv`, `data/processed/`, `data/skincare.db` and `report/*` are generated: rebuild,
   don't hand-edit. Hand-copied lists in `data/manual/ingredients.csv` are trusted as full lists (`ingredients_source = manual`).
-- **Security headers / CSP** are set in `backend/app/main.py` (`CSP`, `SECURITY_HEADERS`). No inline scripts or
-  `on...=` attributes in HTML/JS (a test enforces it); add new external hosts to the CSP deliberately. Inputs are
+- **Security headers / CSP** are set in `backend/app/main.py` (`CSP`, `SECURITY_HEADERS`). The CSP has no third-party
+  script hosts (only `cdn.shopify.com` for images). No inline scripts or `on...=` attributes, and **no
+  `dangerouslySetInnerHTML`/`innerHTML`/`eval`** in the React code (ESLint and a test enforce it); add new external
+  hosts to the CSP deliberately. No invented placeholder numbers in the UI: show "–" until `/api/meta` loads. Inputs are
   size-capped (search 100 chars / 8 words, list fields, 20 KB POST bodies). Links and images go out https-only.
 - Server requirements stay light: ML packages only in `requirements-ml.txt`. Line length 100 (ruff E, F, I).
 
@@ -64,8 +72,9 @@ ML only (Python 3.12, `requirements-ml.txt`, not needed by the site or CI):
 ## Status (2026-11-29)
 
 - Catalogue: 500 products, 11 brands; 357 (71%) with full lists, token match 95.06%. Bare Anatomy retired (store moved).
-- Tests: 544 (pytest) incl. QA suites `test_qa_*.py` (API, recommender invariants on 400 random profiles, data
-  integrity, frontend wiring, HTML/CSS accessibility, photo models) and `test_security.py`.
+- Tests: 753 pytest (+1 skipped) incl. QA suites `test_qa_*.py` (API incl. every ingredient key, recommender invariants on
+  400 random profiles, data integrity, frontend source wiring, built-site checks, photo models) and `test_security.py`;
+  91 Vitest (pages, a11y, AI helpers, robustness); 35 Playwright e2e (every route, wizard, `@slow` acne-model load).
 - Evaluation: 0% rule violations in top 5; P@5 0.632, NDCG@5 0.659 vs best baseline ~0.5; default weights kept.
 - Open: human labels for `eval/labels_todo.csv` → `eval/labels.csv`; reviewer columns in
   `report/manual_check_sample.csv`; better photo-model test data with skin-tone labels and real selfies (see

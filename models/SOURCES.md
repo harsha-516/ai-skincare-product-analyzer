@@ -13,7 +13,7 @@ with `trust_remote_code`.
 Note: the acne model's `config.json` has five classes (Level -1 to Level 3), not six.
 
 Other components: MediaPipe Face Detector (Apache-2.0, already used), transformers.js
-(`@huggingface/transformers`, Apache-2.0, loaded from jsDelivr at a pinned version),
+(`@huggingface/transformers`, Apache-2.0, bundled from npm at a pinned version and served from our own origin),
 Hugging Face Optimum and ONNX Runtime (Apache-2.0 / MIT) for conversion.
 
 ## Evaluation data

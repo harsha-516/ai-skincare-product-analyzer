@@ -60,8 +60,8 @@ def test_built_models_match_the_source_models(dist):
 @pytest.mark.parametrize("path,types", [
     ("/mediapipe/blaze_face_short_range.tflite",
      ("application/octet-stream", "application/x-tflite")),
-    ("/ort/ort-wasm-simd-threaded.wasm", ("application/wasm",)),
-    ("/ort/ort-wasm-simd-threaded.mjs", ("text/javascript", "application/javascript")),
+    ("/ort/ort-wasm-simd-threaded.jsep.wasm", ("application/wasm",)),
+    ("/ort/ort-wasm-simd-threaded.jsep.mjs", ("text/javascript", "application/javascript")),
 ])
 def test_runtime_files_served_with_sensible_types(client, dist, path, types):
     r = client.get(path)
@@ -85,7 +85,7 @@ def test_ort_files_served_from_our_origin_only(dist):
     skin = (ROOT / "frontend" / "src" / "ai" / "skinModel.ts").read_text(encoding="utf-8")
     assert 'wasmPaths = "/ort/"' in skin
     names = {p.name for p in (dist / "ort").iterdir()}
-    assert "ort-wasm-simd-threaded.wasm" in names and "ort-wasm-simd-threaded.mjs" in names
+    assert {"ort-wasm-simd-threaded.jsep.wasm", "ort-wasm-simd-threaded.jsep.mjs"} <= names
 
 
 def test_evaluation_report_matches_thresholds():

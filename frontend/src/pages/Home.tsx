@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Icon } from "../components/Icon";
 import { useMeta } from "../hooks/useMeta";
-import { usePageTitle } from "../hooks/usePageTitle";
+import { usePageMeta } from "../hooks/usePageTitle";
 import { useRevealOnScroll } from "../hooks/useRevealOnScroll";
 import { money, num } from "../lib/format";
 import { CONCERN_ICON, CONCERN_SHORT, TILE_TINTS } from "../lib/labels";
@@ -31,7 +31,8 @@ const STEPS: readonly (readonly [string, string])[] = [
 ];
 
 export default function Home() {
-  usePageTitle("SkinAnalyzer — skincare matched to your skin, budget and ingredient needs");
+  usePageMeta("SkinAnalyzer — skincare matched to your skin, budget and ingredient needs",
+    "Tell us about your skin and what you avoid. SkinAnalyzer checks every ingredient, filters out what breaks your rules and explains every recommendation.");
   const { data: m } = useMeta();
   useRevealOnScroll([!!m]);
   const brands = m ? Object.entries(m.brand_counts).sort((a, b) => b[1] - a[1]) : [];
@@ -52,9 +53,9 @@ export default function Home() {
               <Link className="btn" to="/products">Browse products</Link>
             </div>
             <div className="trust">
-              <div><strong data-meta="products">{m ? num(m.products) : "1,829"}</strong><span>products analysed</span></div>
-              <div><strong data-meta="brands">{m ? num(m.brands) : "11"}</strong><span>Indian brands</span></div>
-              <div><strong data-meta="median">{money(m?.price_median ?? 449)}</strong><span>typical price</span></div>
+              <div><strong data-meta="products">{m ? num(m.products) : "–"}</strong><span>products analysed</span></div>
+              <div><strong data-meta="brands">{m ? num(m.brands) : "–"}</strong><span>Indian brands</span></div>
+              <div><strong data-meta="median">{m?.price_median != null ? money(m.price_median) : "–"}</strong><span>typical price</span></div>
             </div>
           </div>
           <Preview />

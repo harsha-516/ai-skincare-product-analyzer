@@ -19,15 +19,15 @@ have their full ingredient list. See
 ## Architecture
 
 ```
- Browser (frontend/)                    Backend (backend/app/)                      Database
- ───────────────────                    ──────────────────────                      ────────
- index · analyze · products     HTTP    FastAPI  /api/meta                         data/skincare.db
- product · ingredients    ───────────►           /api/products  /api/products/{id}  (SQLite, read-only)
- ingredient                     JSON             /api/ingredients /api/ingredients/{key}
+ Browser (frontend/, React app)         Backend (backend/app/)                      Database
+ ──────────────────────────────         ──────────────────────                      ────────
+ / · /analyze · /products       HTTP    FastAPI  /api/meta                         data/skincare.db
+ /products/:id · /ingredients ─────────►         /api/products  /api/products/{id}  (SQLite, read-only)
+ /ingredients/:key              JSON             /api/ingredients /api/ingredients/{key}
                                                  /api/recommend   (POST)        ◄── built by
- image-check.js: face detection and                │                                 pipeline/build_data.py
+ ai/imageCheck.ts: face detection and              │                                 pipeline/build_data.py
  photo quality check, in the browser only          └─ recommender.py: hard filters → weighted score → reasons
- skin-model.js: acne / skin-type suggestions
+ ai/skinModel.ts: acne / skin-type suggestions
  (open-source ViT models, int8 ONNX,
  transformers.js, in the browser only)
 ```
@@ -39,9 +39,12 @@ have their full ingredient list. See
 * **Backend:** FastAPI, in [`backend/app/`](backend/app). `catalogue.py` loads the database once at startup.
   `recommender.py` validates the profile, applies the hard filters, scores and explains. `main.py` defines the routes and
   serves the frontend. Interactive API docs are at `/api/docs`.
-* **Frontend:** plain HTML, CSS and JavaScript modules in [`frontend/`](frontend), with no build step. It calls the API
-  for all data. A selfie is checked on the user's own device (MediaPipe face detection plus focus, light and
-  resolution checks) and is never uploaded.
+* **Frontend:** a single-page app in [`frontend/`](frontend): React 18, TypeScript (strict), Vite and React Router,
+  with TanStack Query for API data. `npm run build` writes `frontend/dist/`, which FastAPI serves (unknown
+  non-API paths fall back to `index.html`, so `/products/abc` works on refresh). Everything is self-hosted: fonts,
+  transformers.js, MediaPipe and the ONNX Runtime wasm files are bundled or copied into the build, with no CDN.
+  A selfie is checked on the user's own device (MediaPipe face detection plus focus, light and resolution checks)
+  and is never uploaded.
 
 ### The score (Module 4)
 
@@ -57,14 +60,28 @@ have their full ingredient list. See
 
 ## Run it
 
-Requires Python 3.10+.
+Requires Python 3.10+ and Node 20+ (22 recommended).
 
 ```bash
 pip install -r requirements.txt
+cd frontend && npm ci && npm run build && cd ..   # builds frontend/dist, which the server serves
 uvicorn backend.app.main:app --reload
 ```
 
-Open http://localhost:8000. The API docs are at http://localhost:8000/api/docs.
+Open http://localhost:8000. The API docs are at http://localhost:8000/api/docs. Without `frontend/dist` the
+site answers `503 Frontend not built`; the API still works.
+
+**Frontend development** (hot reload; Vite proxies `/api` to port 8000, so keep uvicorn running):
+
+```bash
+uvicorn backend.app.main:app --reload      # terminal 1
+cd frontend && npm ci && npm run dev       # terminal 2: http://localhost:5173
+```
+
+Frontend checks (from `frontend/`): `npm run lint`, `npm run typecheck`, `npx vitest run` (unit and component
+tests), `npm run build`, and `npm run e2e` (Playwright against a running server; install the browser once with
+`npx playwright install chromium`, then start `uvicorn backend.app.main:app --port 8020` or set `E2E_BASE_URL`).
+The `@slow` e2e test downloads and runs the acne model in a real browser.
 
 ### Refresh prices, rebuild the data, evaluation and tests
 
@@ -75,7 +92,7 @@ python pipeline/merge_chrome_parts.py  # per-brand ingredient lists in data/manu
 python pipeline/build_data.py   # raw data → data/skincare.db, data/processed/*.csv, report/data_audit.md
 python eval/run_eval.py         # 20 personas → report/evaluation.md, report/evaluation.json
 python eval/tune_weights.py     # leave-one-persona-out weight search → eval/weights_report.md
-python -m pytest                # API, recommender, pipeline and evaluation tests
+python -m pytest                # API, recommender, pipeline, evaluation and built-site tests (page tests need frontend/dist)
 ruff check .                    # lint (also run in CI: .github/workflows/test.yml)
 ```
 
@@ -95,7 +112,8 @@ The repository includes [`render.yaml`](render.yaml), so Render can set everythi
 1. Sign in at https://render.com with your GitHub account.
 2. Click **New +**, then **Blueprint**, and pick this repository.
 3. Click **Apply**. Render installs `requirements.txt` and starts
-   `uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT`.
+   `uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT`. The build step also runs
+   `npm ci && npm run build` in `frontend/` (Node 20).
 4. When the deploy shows **Live**, the site is at `https://skinanalyzer.onrender.com` (or a similar
    name Render assigns). Every push to `main` redeploys automatically.
 
@@ -129,8 +147,10 @@ can change.
 | Skin type (dry / normal / oily) | [`dima806/skin_types_image_detection`](https://huggingface.co/dima806/skin_types_image_detection) (ViT-base) | Apache-2.0 | 89.3 MB |
 | Acne level | [`imfarzanansari/skintelligent-acne`](https://huggingface.co/imfarzanansari/skintelligent-acne) (ViT-base) | MIT | 89.3 MB |
 
-Face finding uses MediaPipe (Apache-2.0); inference uses transformers.js 3.8.1 from jsDelivr
-with only our own model files (`frontend/models/`). Exact Hub commits and datasets:
+Face finding uses MediaPipe (Apache-2.0); inference uses transformers.js 3.8.1. Both are installed from npm,
+bundled into the build and loaded lazily on step 5 from our own origin (`/assets/`, `/mediapipe/`, `/ort/`), with only
+our own model files (`frontend/public/models/`, served at `/models/`). No CDN is used, and the CSP has no third-party
+script hosts. Exact Hub commits and datasets:
 [`models/SOURCES.md`](models/SOURCES.md).
 
 **Accuracy** (full numbers in [`report/model_evaluation.md`](report/model_evaluation.md)):
@@ -144,10 +164,10 @@ with only our own model files (`frontend/models/`). Exact Hub commits and datase
 **Rerun** (needs Python 3.12 and `pip install -r requirements-ml.txt --extra-index-url https://download.pytorch.org/whl/cpu`;
 these packages are not needed by the website or CI):
 ```
-python -I ml/convert_models.py                     # download, export, int8-quantise into frontend/models/
+python -I ml/convert_models.py                     # download, export, int8-quantise into frontend/public/models/
 python -I ml/convert_models.py --parity <images>   # PyTorch vs ONNX agreement
 python -I ml/evaluate_models.py                    # writes report/model_evaluation.{md,json}
-python -I ml/evaluate_models.py --check            # thresholds in skin-model.js match the report
+python -I ml/evaluate_models.py --check            # thresholds in frontend/src/ai/skinModel.ts match the report
 ```
 
 ## Repository layout
@@ -155,7 +175,8 @@ python -I ml/evaluate_models.py --check            # thresholds in skin-model.js
 ```
 backend/app/        FastAPI app: catalogue.py, recommender.py, main.py
 backend/tests/      API and recommender tests (pytest)
-frontend/           website: HTML pages, assets/css/app.css, assets/js/*.js, models/ (int8 ONNX photo models)
+frontend/           React + TypeScript + Vite app: src/ (pages, components, ai/, api/, styles/app.css), public/models
+                    (int8 ONNX photo models), tests/ (Vitest), e2e/ (Playwright), dist/ (build output, not committed)
 ml/                 convert_models.py and evaluate_models.py (need requirements-ml.txt)
 models/SOURCES.md   model commits, licences and datasets
 pipeline/           fetch_brands.py (collect), sources.py (brand data), build_data.py (clean, match, tag),
@@ -172,8 +193,20 @@ report/             mid-term report (PDF), data audit, evaluation results, model
                     evaluation, 50-product manual-check sample, fuzzy-match list
 docs/               improvement plan, ingredient-collection plan, AI model plan, lint baseline
 scripts/overnight/  scripts that restart the collection / model sessions after a usage-limit reset
-.github/workflows/  CI: build data, pytest, ruff
+.github/workflows/  CI: frontend lint, typecheck, Vitest and build, then pytest, ruff and Playwright e2e
 ```
+
+## Security
+
+* CSP and security headers are set in `backend/app/main.py`: `script-src 'self' 'wasm-unsafe-eval'`, `font-src 'self'`,
+  images from our own origin and `https://cdn.shopify.com` only, `connect-src 'self'`. There are no inline scripts and no
+  third-party script, font or model hosts. React code never uses `dangerouslySetInnerHTML` (a test and an ESLint rule
+  enforce this); external links and images must be https.
+* Inputs are size-capped (search 100 chars, list fields, 20 KB POST bodies).
+* `npm audit --omit=dev` reports a `sharp` advisory through `@huggingface/transformers` 3.8.1. `sharp` is only used by
+  transformers.js on Node (image decoding on a server); it is not part of the browser bundle, so the dependency stays
+  pinned at 3.8.1. The remaining audit findings are dev-only tools (the test runner) and are not shipped.
+* `react-router-dom` is pinned to 7.18.7 (the 6.30.x line had moderate advisories).
 
 ## Project documents
 

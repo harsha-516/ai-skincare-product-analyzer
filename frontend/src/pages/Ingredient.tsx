@@ -8,7 +8,7 @@ import { Icon } from "../components/Icon";
 import { ProductCard } from "../components/ProductCard";
 import { Skeleton } from "../components/Skeleton";
 import { GUIDES } from "../data/guides";
-import { usePageTitle } from "../hooks/usePageTitle";
+import { usePageMeta } from "../hooks/usePageTitle";
 import { num } from "../lib/format";
 import { COMEDO, CONCERN_SHORT } from "../lib/labels";
 
@@ -121,7 +121,8 @@ export default function Ingredient() {
     retry: (count, err) => !(err instanceof ApiError && err.status === 404) && count < 1,
   });
   const i = query.data;
-  usePageTitle(i ? `${i.name} — SkinAnalyzer` : "Ingredient — SkinAnalyzer");
+  usePageMeta(i ? `${i.name} — SkinAnalyzer` : "Ingredient — SkinAnalyzer",
+    "What this ingredient does, its flags, and the products that contain it.");
 
   let body;
   if (i) body = <Detail i={i} />;

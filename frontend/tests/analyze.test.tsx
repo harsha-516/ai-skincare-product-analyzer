@@ -398,6 +398,26 @@ describe("results", () => {
     expect(screen.getByRole("radio", { name: /^Oily/ })).toBeChecked();
   });
 
+  it("disables 'Show 5 more' while the request is in flight and focuses the first new card", async () => {
+    const two = { ...RESPONSE, eligible: 12, results: [
+      ...RESPONSE.results,
+      { ...RESPONSE.results[0]!, product: { ...PRODUCT, id: "p2", name: "Second Serum" } },
+    ] };
+    mocks.recommend.mockResolvedValueOnce({ ...RESPONSE, eligible: 12 });
+    let release: (v: RecommendResponse) => void = () => undefined;
+    mocks.recommend.mockImplementationOnce(() => new Promise<RecommendResponse>((r) => { release = r; }));
+    const u = user();
+    renderPage();
+    await toResults(u);
+    const more = await screen.findByRole("button", { name: "Show 5 more matches" });
+    await u.click(more);
+    await waitFor(() => expect(more).toBeDisabled());
+    release(two);
+    await waitFor(() => expect(screen.getByRole("link", { name: "Second Serum" })).toBeInTheDocument());
+    await waitFor(() => expect(document.querySelector('#result-list [data-rank="1"]')).toHaveFocus());
+    expect(screen.getByRole("button", { name: "Show 5 more matches" })).not.toBeDisabled();
+  });
+
   it("shows the AI-confirmed line only while the answers still match", async () => {
     sessionStorage.setItem(AI_KEY, JSON.stringify({ skin: "oily", acne: true }));
     sessionStorage.setItem(ANSWERS_KEY, JSON.stringify({ skin_type: "oily", sensitivity: "low", concerns: ["acne"], category: "any", budget_min: 0, budget_max: 1000, avoid_families: [] }));

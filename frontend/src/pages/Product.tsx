@@ -9,7 +9,7 @@ import { ProductVisual } from "../components/ProductVisual";
 import { ShopLinks } from "../components/ShopLinks";
 import { Skeleton } from "../components/Skeleton";
 import { useMeta } from "../hooks/useMeta";
-import { usePageTitle } from "../hooks/usePageTitle";
+import { usePageMeta } from "../hooks/usePageTitle";
 import { money } from "../lib/format";
 import { FAMILY_SHORT, FLAG_NOTE, LIST_QUALITY } from "../lib/labels";
 import { ConcernBars } from "./product/ConcernBars";
@@ -124,7 +124,8 @@ export default function Product() {
     retry: (count, err) => !(err instanceof ApiError && err.status === 404) && count < 1,
   });
   const p = query.data;
-  usePageTitle(p ? `${p.name} by ${p.brand} — SkinAnalyzer` : "Product — SkinAnalyzer");
+  usePageMeta(p ? `${p.name} by ${p.brand} — SkinAnalyzer` : "Product — SkinAnalyzer",
+    "Full ingredient breakdown, key actives, flagged ingredients and similar products.");
 
   let body;
   if (p) body = <Detail p={p} />;

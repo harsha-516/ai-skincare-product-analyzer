@@ -209,10 +209,15 @@ def api_routes():
     routes = []
     for route in app.routes:
         path = getattr(route, "path", "")
-        if not path or ":path" in path:  # the catch-alls match everything
+        if not path or path in ("/{path:path}", "/api/{rest:path}"):  # catch-alls match everything
             continue
         parts = re.split(r"(\{[^}]+\})", path)
-        pattern = "".join("[^/]+" if p.startswith("{") else re.escape(p) for p in parts)
+        def part(p):  # {key:path} params may contain "/"
+            if p.startswith("{"):
+                return ".+" if ":path}" in p else "[^/]+"
+            return re.escape(p)
+
+        pattern = "".join(part(p) for p in parts)
         routes.append((re.compile(pattern + "$"), set(getattr(route, "methods", None) or [])))
     return routes
 

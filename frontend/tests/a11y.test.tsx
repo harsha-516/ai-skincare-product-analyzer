@@ -80,9 +80,7 @@ function headingProblems(root: ParentNode): string[] {
   const h1s = hs.filter((h) => h.tagName === "H1");
   if (h1s.length !== 1) problems.push(`expected exactly one h1, found ${h1s.length}`);
   let prev = 0;
-  // The footer's column titles are h3 on every page (as in the old site); they sit outside the page
-  // outline, so they are checked to be headings but not for level order.
-  for (const h of hs.filter((x) => !x.closest("footer"))) {
+  for (const h of hs) {
     const level = Number(h.tagName[1]);
     if (level > prev + 1) problems.push(`heading level skips from h${prev} to h${level} at "${text(h)}"`);
     prev = level;

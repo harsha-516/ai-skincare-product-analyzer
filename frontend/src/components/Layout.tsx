@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
+import { ErrorBoundary } from "./ErrorBoundary";
 import { Icon } from "./Icon";
 
 const NAV: readonly (readonly [string, string])[] = [
@@ -60,12 +61,12 @@ function Footer() {
             <Logo />
             <p className="small" style={{ maxWidth: 340 }}>Ingredient-aware skincare recommendations that respect your skin, your budget and the ingredients you avoid.</p>
           </div>
-          <div><h3>Explore</h3><ul>
+          <div><h2>Explore</h2><ul>
             <li><Link to="/analyze">Skin analysis</Link></li><li><Link to="/products">Products</Link></li><li><Link to="/ingredients">Ingredient dictionary</Link></li></ul></div>
-          <div><h3>Shop by concern</h3><ul>
+          <div><h2>Shop by concern</h2><ul>
             <li><Link to="/products?concern=acne">Breakouts</Link></li><li><Link to="/products?concern=dark_spots">Dark spots</Link></li>
             <li><Link to="/products?concern=dryness">Dryness</Link></li><li><Link to="/products?concern=sun">Sun protection</Link></li></ul></div>
-          <div><h3>Information</h3><ul>
+          <div><h2>Information</h2><ul>
             <li><Link to="/#how">How it works</Link></li><li><Link to="/#faq">FAQ</Link></li>
             <li><Link to="/#data">Data sources</Link></li><li><a href="/api/docs">Developer API</a></li></ul></div>
         </div>
@@ -78,12 +79,17 @@ function Footer() {
   );
 }
 
+/** decodeURIComponent that never throws (malformed %-sequences fall back to the raw text). */
+export function safeDecode(value: string): string {
+  try { return decodeURIComponent(value); } catch { return value; }
+}
+
 /** Scroll to the #hash target after navigation, or to the top for a new page. */
 function ScrollManager() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
     if (hash) {
-      const el = document.getElementById(decodeURIComponent(hash.slice(1)));
+      const el = document.getElementById(safeDecode(hash.slice(1)));
       if (el) { el.scrollIntoView(); return; }
     }
     window.scrollTo(0, 0);
@@ -93,11 +99,12 @@ function ScrollManager() {
 
 /** Header, the routed page (each page renders its own <main>), and footer. */
 export function Layout() {
+  const { pathname } = useLocation();
   return (
     <>
       <ScrollManager />
       <Header />
-      <Outlet />
+      <ErrorBoundary resetKey={pathname}><Outlet /></ErrorBoundary>
       <Footer />
     </>
   );

@@ -7,7 +7,7 @@ import { Icon } from "../components/Icon";
 import { ProductCard } from "../components/ProductCard";
 import { SkeletonCards } from "../components/Skeleton";
 import { useMeta } from "../hooks/useMeta";
-import { usePageTitle } from "../hooks/usePageTitle";
+import { usePageMeta } from "../hooks/usePageTitle";
 import { money, num } from "../lib/format";
 import { CONCERN_SHORT, FAMILY_SHORT, PRODUCTS_PAGE_SIZE, PRODUCTS_SKIN } from "../lib/labels";
 import { Filters } from "./products/Filters";
@@ -41,7 +41,8 @@ function Pagination({ total, cur, onPage }: { total: number; cur: number; onPage
 }
 
 export default function Products() {
-  usePageTitle("Products — SkinAnalyzer");
+  usePageMeta("Products — SkinAnalyzer",
+    "Browse face-care products by concern, skin type, price and the ingredients you avoid. Every ingredient list decoded.");
   const [searchParams, setSearchParams] = useSearchParams();
   const state = useMemo(() => parseParams(searchParams), [searchParams]);
   const { data: meta } = useMeta();

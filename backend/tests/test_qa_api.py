@@ -427,3 +427,32 @@ def test_api_cache_header_not_forced_on_api(client):
 def test_docs_and_openapi(client):
     assert client.get("/api/docs").status_code == 200
     assert client.get("/api/openapi.json").status_code == 200
+
+
+# ------------------------------------------------------------------------ ingredient keys with "/"
+def test_every_ingredient_key_resolves_via_api(client):
+    """INCI keys that contain '/' (69 of them) and all others must resolve when URL-encoded."""
+    from urllib.parse import quote
+
+    cat = get_catalogue()
+    keys = [i.key for i in cat.ingredients.values()]
+    assert any("/" in k for k in keys), "catalogue should contain slash keys"
+    for key in keys:
+        r = client.get(f"/api/ingredients/{quote(key, safe='')}")
+        assert r.status_code == 200, key
+        assert r.json()["key"] == key
+
+
+def test_unknown_slash_ingredient_key_is_404_json(client):
+    r = client.get("/api/ingredients/nope/not/here")
+    assert r.status_code == 404 and r.json()["detail"] == "Ingredient not found"
+
+
+def test_head_request_on_static_files_and_spa(client):
+    from backend.app.main import FRONTEND
+
+    if not (FRONTEND / "index.html").is_file():
+        pytest.skip("frontend/dist not built")
+    assert client.head("/").status_code == 200
+    assert client.head("/products/abc").status_code == 200
+    assert client.head("/api/nope").status_code in (404, 405)

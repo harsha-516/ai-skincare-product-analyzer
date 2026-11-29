@@ -32,8 +32,8 @@ Do not train a model from scratch. Do not change the recommender's scoring or sa
 |---|---|---|---|---|
 | Skin type | `dima806/skin_types_image_detection` (ViT-base, from `google/vit-base-patch16-224-in21k`) | Apache-2.0 | dry, normal, oily | 65% accuracy, macro-F1 0.65 on 1,529 images (model card) |
 | Acne level | `imfarzanansari/skintelligent-acne` (ViT-base) | MIT | Level -1 Clear … Level 4 Very severe (6 classes) | No metrics published — we measure them |
-| Face box | MediaPipe Face Detector (already used in `frontend/assets/js/image-check.js`) | Apache-2.0 | face box | already in the project |
-| Browser runtime | `@huggingface/transformers` (transformers.js v3) from cdn.jsdelivr.net, exact pinned version | Apache-2.0 | — | — |
+| Face box | MediaPipe Face Detector (already used in `frontend/src/ai/imageCheck.ts`) | Apache-2.0 | face box | already in the project |
+| Browser runtime | `@huggingface/transformers` (transformers.js v3) installed from npm (exact pinned version) and bundled, no CDN | Apache-2.0 | — | — |
 | Conversion | `optimum[onnxruntime]` (Hugging Face Optimum) | Apache-2.0 | — | — |
 
 Neither model has an ONNX version on the Hub, so we convert them ourselves (task 2).
@@ -59,12 +59,12 @@ Steps in `ml/convert_models.py`:
    Optimum's `ORTQuantizer` with `AutoQuantizationConfig.avx2(is_static=False)`).
 4. Write each model in the **transformers.js layout**:
    ```
-   frontend/models/skin-type/config.json
-   frontend/models/skin-type/preprocessor_config.json
-   frontend/models/skin-type/onnx/model_quantized.onnx
-   frontend/models/acne/config.json
-   frontend/models/acne/preprocessor_config.json
-   frontend/models/acne/onnx/model_quantized.onnx
+   frontend/public/models/skin-type/config.json
+   frontend/public/models/skin-type/preprocessor_config.json
+   frontend/public/models/skin-type/onnx/model_quantized.onnx
+   frontend/public/models/acne/config.json
+   frontend/public/models/acne/preprocessor_config.json
+   frontend/public/models/acne/onnx/model_quantized.onnx
    ```
    `config.json` must keep `id2label` from the original model.
 5. Check: each `model_quantized.onnx` must be **under 95 MB** (GitHub rejects files over 100 MB).
@@ -74,7 +74,7 @@ Steps in `ml/convert_models.py`:
    95% of images; print the agreement and the mean absolute difference in probabilities.
    Save the result to `report/model_conversion.md`.
 
-Add `ml/cache/` and `data/raw/ml_eval/` to `.gitignore`. Commit the `frontend/models/` files.
+Add `ml/cache/` and `data/raw/ml_eval/` to `.gitignore`. Commit the `frontend/public/models/` files.
 
 ---
 
@@ -120,10 +120,9 @@ and limitations (small datasets, few darker skin tones, not a medical device).
 
 ## 4. Use the models in the website
 
-### 4.1 `frontend/assets/js/skin-model.js` (new)
+### 4.1 `frontend/src/ai/skinModel.ts` (new)
 
-- Import transformers.js from jsdelivr with an exact version, e.g.
-  `https://cdn.jsdelivr.net/npm/@huggingface/transformers@<exact version>`.
+- Import transformers.js from the npm package (exact version in `frontend/package.json`), lazily on step 5.
 - Set `env.allowRemoteModels = false`, `env.allowLocalModels = true`, `env.localModelPath = "/models/"`
   so it only loads our own files.
 - Lazily create two `pipeline("image-classification", "<skin-type|acne>", { dtype: "q8" })`
@@ -133,7 +132,7 @@ and limitations (small datasets, few darker skin tones, not a medical device).
   `{ skinType: {label, score, all}, acne: {label, level, score, all} }` or throws.
 - Export constants `SUGGEST_THRESHOLD_SKIN`, `SUGGEST_THRESHOLD_ACNE` with the values from task 3.
 
-### 4.2 Face crop — `frontend/assets/js/image-check.js`
+### 4.2 Face crop — `frontend/src/ai/imageCheck.ts`
 
 `checkPhoto` currently draws the face box onto the same canvas it returns. Change it so it
 also returns the face box and an **unmarked** crop: `faceCanvas` = the face box from the
@@ -141,7 +140,7 @@ original image, enlarged by about 15% on each side, clamped to the image. Only w
 face is found and the photo is usable; otherwise `faceCanvas` is `null`. Keep the existing
 return fields so nothing else breaks.
 
-### 4.3 Analysis step — `frontend/assets/js/analyze.js` and `frontend/analyze.html`
+### 4.3 Analysis step — `frontend/src/pages/Analyze.tsx` and `frontend/src/pages/analyze/PhotoStep.tsx`
 
 After a usable photo with a `faceCanvas`:
 1. Run `analyseSkin`.
@@ -176,13 +175,13 @@ suggested from your photo (AI) and confirmed by you."
 ## 5. Tests and checks
 
 - `backend/tests/test_models.py` (no torch needed):
-  - both `frontend/models/*/config.json` exist and `id2label` equals the expected labels;
+  - both `frontend/public/models/*/config.json` exist and `id2label` equals the expected labels;
   - both `onnx/model_quantized.onnx` exist and are under 95 MB;
   - the `/models/...` files are served by the FastAPI static mount (use the existing test client).
 - `ml/evaluate_models.py --check` mode that only checks the report files are present and the
-  thresholds in `skin-model.js` match `report/model_evaluation.json`; add it as a pytest test.
+  thresholds in `skinModel.ts` match `report/model_evaluation.json`; add it as a pytest test.
 - Manual check in Chrome (`claude --chrome`): run `uvicorn backend.app.main:app`, open
-  `http://localhost:8000/analyze.html`, go to step 5, upload 3 test face photos from the
+  `http://localhost:8000/analyze`, go to step 5, upload 3 test face photos from the
   evaluation data (never a real person's private photo), confirm suggestions appear, apply
   them, and check steps 1–2 changed. Also test: no face, two faces, dark photo, model files
   missing. Take screenshots for the user.
@@ -195,7 +194,7 @@ suggested from your photo (AI) and confirmed by you."
   from the evaluation, how to rerun `ml/convert_models.py` and `ml/evaluate_models.py`, and the
   limitations. Update "Known limitations" (remove "CNN not trained yet").
 - `models/SOURCES.md`: models (repo, commit hash, licence), datasets (URL, licence), dates.
-- Update the comment at the top of `image-check.js`.
+- Update the comment at the top of `imageCheck.ts`.
 
 ---
 
@@ -203,7 +202,7 @@ suggested from your photo (AI) and confirmed by you."
 
 1. `requirements-ml.txt`, `.gitignore`, `ml/convert_models.py`, converted models, parity report → commit.
 2. Evaluation data + `ml/evaluate_models.py` + reports + thresholds → commit.
-3. `skin-model.js`, `image-check.js` crop, analysis UI → commit.
+3. `skinModel.ts`, `imageCheck.ts` crop, analysis UI → commit.
 4. Tests, README, SOURCES → commit.
 5. Manual browser check, screenshots, final summary to the user.
 

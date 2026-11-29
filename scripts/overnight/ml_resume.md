@@ -3,7 +3,7 @@ You are resuming the AI photo-analysis work after a restart. Nobody is watching 
 1. Read D:\Friends\HArsha\PRJ1\ai-skincare-product-analyzer\docs\AI_MODEL_PLAN.md fully.
 2. Work only in the git worktree D:\Friends\HArsha\PRJ1\ai-skincare-ai-photo on branch
    feature/ai-photo-analysis. Check `git log`, `git status` and the files in ml/,
-   frontend/models/, models/ and report/ to see which tasks of section 7 are already done.
+   frontend/public/models/, models/ and report/ to see which tasks of section 7 are already done.
    Do not redo finished work.
 3. Carry on from the first unfinished task, following section 0 exactly (local git identity,
    no Co-Authored-By lines, no push, no merge, pytest + ruff before each commit,
