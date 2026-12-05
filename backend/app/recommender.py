@@ -18,6 +18,8 @@ from .catalogue import Catalogue, Product
 DEFAULT_WEIGHTS = {"c": 0.35, "i": 0.25, "k": 0.20, "b": 0.20}
 SKIN_TYPES = ("oily", "dry", "combination", "normal", "unsure")
 SENSITIVE_DEFAULT_AVOID = ("fragrance", "essential_oils", "drying_alcohol")
+# Concerns the photo step can report (frontend/src/ai/skinConcerns.ts).
+SCAN_CONCERNS = ("dark_circles", "dark_spots", "redness", "oiliness")
 EXCLUSION_REASONS = ("category", "budget", "restricted", "incomplete")
 
 
@@ -32,6 +34,7 @@ class Profile:
     avoid_families: list[str] = field(default_factory=list)
     avoid_ingredients: list[str] = field(default_factory=list)   # ingredient keys
     prefer_ingredients: list[str] = field(default_factory=list)  # ingredient keys
+    scan: dict[str, float] = field(default_factory=dict)   # photo findings: concern -> 0..1
 
 
 @dataclass
@@ -71,6 +74,11 @@ def validate(u: Profile, cat: Catalogue) -> list[str]:
     unknown = [f for f in u.avoid_families if f not in cat.families]
     if unknown:
         errors.append(f"Unknown ingredient family: {', '.join(unknown)}.")
+    unknown = [c for c in u.scan if c not in SCAN_CONCERNS or c not in cat.concerns]
+    if unknown:
+        errors.append(f"Unknown photo finding: {', '.join(unknown)}.")
+    if not all(math.isfinite(v) and 0 <= v <= 1 for v in u.scan.values()):
+        errors.append("Photo findings must be between 0 and 1.")
     if u.category != "any" and u.category not in cat.categories:
         errors.append(f"Unknown category: {u.category}.")
     unknown = [k for k in u.avoid_ingredients + u.prefer_ingredients if k not in cat.by_key]
@@ -110,10 +118,22 @@ def exclusion_reason(p: Product, u: Profile, cat: Catalogue) -> str | None:
     return None
 
 
+def concern_weights(u: Profile) -> dict[str, float]:
+    """A ticked concern counts 1; a photo finding adds its severity. So a concern that both the
+    answers and the photo point to counts the most."""
+    weights = dict.fromkeys(u.concerns, 1.0)
+    for c, severity in u.scan.items():
+        if severity > 0:
+            weights[c] = weights.get(c, 0.0) + severity
+    return weights
+
+
 def component_scores(p: Product, u: Profile, cat: Catalogue) -> dict[str, float]:
     parts = {}
-    if u.concerns:
-        parts["c"] = sum(p.concern_strength.get(c, 0) for c in u.concerns) / len(u.concerns)
+    weights = concern_weights(u)
+    if weights:
+        parts["c"] = (sum(w * p.concern_strength.get(c, 0) for c, w in weights.items())
+                      / sum(weights.values()))
     if u.prefer_ingredients:
         ids = p.ingredient_id_set
         parts["i"] = sum(k in cat.by_key and cat.by_key[k].id in ids
@@ -172,6 +192,17 @@ def explain(p: Product, u: Profile, cat: Catalogue) -> tuple[list[str], list[str
             reasons.append(f"For {label}: {how} {_join(ev[:3])}.")
         else:
             warnings.append(f"Nothing in the ingredient list is matched to {label}.")
+    for c, severity in u.scan.items():
+        if severity <= 0:
+            continue
+        label = cat.concerns[c].lower()
+        ev = p.concern_evidence.get(c)
+        if ev:
+            how = "contains" if p.has_full_list else "made with"
+            reasons.append(f"For {label} from your photo step: {how} {_join(ev[:3])}.")
+        elif c not in u.concerns:
+            warnings.append(f"Nothing in the ingredient list is matched to {label}, "
+                            "which came from your photo step.")
     if u.prefer_ingredients:
         ids = p.ingredient_id_set
         hit = [cat.by_key[k].name for k in u.prefer_ingredients

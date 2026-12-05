@@ -284,6 +284,7 @@ class ProfileIn(BaseModel):
     avoid_families: list[str] = Field(default_factory=list, max_length=20)
     avoid_ingredients: list[str] = Field(default_factory=list, max_length=50)
     prefer_ingredients: list[str] = Field(default_factory=list, max_length=50)
+    scan: dict[str, float] = Field(default_factory=dict, max_length=10)
     limit: int = Field(5, ge=1, le=50)
 
 

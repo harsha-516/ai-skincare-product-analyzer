@@ -107,6 +107,7 @@ function Wizard({ meta }: { meta: Meta }) {
   };
 
   const clearPhoto = () => {
+    dispatch({ type: "scan", value: {} });
     setApplied(null);
     removeSession(AI_KEY);
     writeSession(ANSWERS_KEY, toSaved(a, meta));
@@ -236,7 +237,8 @@ function Wizard({ meta }: { meta: Meta }) {
             <span className="eyebrow">Step 5 of 5, optional</span>
             <h2 style={{ marginTop: 10 }}>AI skin scan</h2>
             <p className="lead">Add a clear, front-facing selfie. Our AI scans your skin and suggests updates to your answers.</p>
-            <PhotoStep onApply={applySuggestions} onClear={clearPhoto} />
+            <PhotoStep onApply={applySuggestions} onClear={clearPhoto}
+              onScan={(value) => dispatch({ type: "scan", value })} />
           </section>
 
           <div className="alert" id="errors" role="alert" style={{ marginTop: 20 }}>

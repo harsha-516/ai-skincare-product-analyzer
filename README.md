@@ -170,6 +170,18 @@ python -I ml/evaluate_models.py                    # writes report/model_evaluat
 python -I ml/evaluate_models.py --check            # thresholds in frontend/src/ai/skinModel.ts match the report
 ```
 
+### Other visible signs (dark circles, pigmentation, redness, oiliness)
+
+These come from plain image processing, not a trained model (`frontend/src/ai/skinConcerns.ts`). The face detector's
+eye, nose and mouth points locate regions, which are compared with each other in CIELAB colour: under-eye against
+cheek, dark cheek patches against their surroundings, cheek and nose redness against forehead and chin, and highlights on
+the forehead and nose. **The cut-offs are hand-set and have not been evaluated on labelled photos.** Lighting, makeup,
+facial hair, glasses and hair over the forehead can mislead them.
+
+Findings the user confirms are sent to `/api/recommend` as `scan` (concern and severity 0-1; the photo is not sent).
+In the concern score a ticked concern weighs 1 and a photo finding adds its severity, so a concern seen in both counts
+most. Findings only rank products; they never override the filters.
+
 ## Repository layout
 
 ```

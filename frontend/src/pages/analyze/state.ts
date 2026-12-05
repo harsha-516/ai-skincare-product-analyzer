@@ -13,6 +13,8 @@ export interface Answers {
   families: string[];
   avoid: Pair[];
   prefer: Pair[];
+  /** Confirmed photo findings: concern -> severity 0-1. Never saved: it belongs to the current photo. */
+  scan: Record<string, number>;
 }
 
 export interface WizardState {
@@ -32,13 +34,14 @@ export type Action =
   | { type: "family"; value: string; on: boolean }
   | { type: "addIngredient"; list: "avoid" | "prefer"; item: Pair }
   | { type: "removeIngredient"; list: "avoid" | "prefer"; key: string }
+  | { type: "scan"; value: Record<string, number> }
   | { type: "applyAi"; skin?: string; acne?: boolean };
 
 export const MAX_CONCERNS = 4;
 
 export const initialAnswers = (): Answers => ({
   skin: null, sens: "low", concerns: [], category: "any", bmin: "0", bmax: "1000",
-  families: [], avoid: [], prefer: [],
+  families: [], avoid: [], prefer: [], scan: {},
 });
 
 const withItem = (list: string[], v: string, on: boolean): string[] =>
@@ -77,6 +80,8 @@ export function reducer(state: WizardState, action: Action): WizardState {
     }
     case "removeIngredient":
       return set({ [action.list]: a[action.list].filter(([k]) => k !== action.key) } as Partial<Answers>);
+    case "scan":
+      return set({ scan: action.value });
     case "applyAi": {
       const patch: Partial<Answers> = {};
       if (action.skin) patch.skin = action.skin;
@@ -101,6 +106,7 @@ export function buildProfile(a: Answers, meta: Pick<Meta, "concerns">): Profile 
     avoid_families: FAMILY_ORDER.filter((f) => a.families.includes(f)),
     avoid_ingredients: a.avoid.map(([k]) => k),
     prefer_ingredients: a.prefer.map(([k]) => k),
+    ...(Object.keys(a.scan).length ? { scan: a.scan } : {}),
   };
 }
 
@@ -139,7 +145,7 @@ export interface SavedAnswers {
 }
 
 export function toSaved(a: Answers, meta: Pick<Meta, "concerns">): Record<string, unknown> {
-  return { ...buildProfile(a, meta), skin_type: a.skin ?? undefined, avoidNames: a.avoid, preferNames: a.prefer };
+  return { ...buildProfile({ ...a, scan: {} }, meta), skin_type: a.skin ?? undefined, avoidNames: a.avoid, preferNames: a.prefer };
 }
 
 const strings = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : []);
@@ -164,5 +170,6 @@ export function fromSaved(s: SavedAnswers | null, meta: Pick<Meta, "concerns" | 
     families: strings(s.avoid_families).filter((f) => FAMILY_ORDER.includes(f)),
     avoid: pairs(s.avoidNames),
     prefer: pairs(s.preferNames),
+    scan: {},
   };
 }

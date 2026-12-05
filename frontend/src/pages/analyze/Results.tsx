@@ -17,6 +17,7 @@ function summaryTags(u: Profile, avoidNames: readonly string[]): string[] {
     `${skin} skin`,
     u.sensitivity === "high" ? "Highly sensitive" : null,
     ...u.concerns.map((c) => CONCERN_SHORT[c] ?? c),
+    ...Object.keys(u.scan ?? {}).map((c) => `Photo: ${(CONCERN_SHORT[c] ?? c).toLowerCase()}`),
     u.category === "any" ? "Any product type" : u.category,
     u.budget_max >= ANY_PRICE ? "Any price" : `${money(u.budget_min)}–${money(u.budget_max)}`,
     ...u.avoid_families.map((f) => `No ${(FAMILY_SHORT[f] ?? f).toLowerCase()}`),

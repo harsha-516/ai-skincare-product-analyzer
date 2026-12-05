@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type DragEvent } from "react";
 import { checkPhoto, loadImage, type PhotoResult } from "../../ai/imageCheck";
+import { analyseConcerns, type ConcernFinding, type ScanConcern } from "../../ai/skinConcerns";
 import {
   SUGGEST_THRESHOLD_ACNE, analyseSkin, pct, preload, suggestionsFrom, type SkinAnalysis, type Suggestions,
 } from "../../ai/skinModel";
@@ -43,13 +44,60 @@ function AiCard({ ai, onApply }: { ai: SkinAnalysis; onApply: (sg: Suggestions) 
   );
 }
 
+const SELF_REPORTED = 0.5;
+const SCAN_NAMES: Record<ScanConcern, string> = {
+  dark_circles: "Dark circles", dark_spots: "Dark spots or pigmentation (including above the lips)",
+  redness: "Redness", oiliness: "Oiliness",
+};
+
+function ConcernCard({ findings, onUse }: { findings: ConcernFinding[]; onUse: (scan: Record<string, number>) => void }) {
+  // Concerns whose tick the user changed: flagged ones start ticked, the rest unticked.
+  const [changed, setChanged] = useState<string[]>([]);
+  const [used, setUsed] = useState(false);
+  const ticked = (x: ConcernFinding) => (x.level !== "none") !== changed.includes(x.concern);
+  const picked = findings.filter(ticked);
+  const toggle = (c: string) => {
+    setChanged(changed.includes(c) ? changed.filter((x) => x !== c) : [...changed, c]);
+    setUsed(false);
+    onUse({});
+  };
+  const use = () => {
+    // A sign the user ticked that the photo check missed counts as medium strength.
+    onUse(Object.fromEntries(picked.map((x) => [x.concern, x.level === "none" ? SELF_REPORTED : x.severity])));
+    setUsed(true);
+  };
+  return (
+    <div className="card" style={{ padding: 18, marginTop: 14 }} id="concern-card">
+      <h3>Other signs in your photo</h3>
+      <p className="small muted">The check can miss things. Tick anything you can see yourself.</p>
+      <ul className="checks">
+        {findings.map((x) => (
+          <li key={x.concern}>
+            <label>
+              <input type="checkbox" checked={ticked(x)} onChange={() => toggle(x.concern)} />{" "}
+              <strong>{SCAN_NAMES[x.concern]}:</strong> {x.level === "none" ? "not picked up" : `possible, ${x.level}`}
+            </label>
+          </li>
+        ))}
+      </ul>
+      <button type="button" className="btn btn-primary btn-sm" id="scan-apply" disabled={!picked.length} onClick={use}>Add to my recommendations</button>
+      <p className="xs subtle" style={{ marginTop: 10 }} role="status">
+        {used ? "Added. Your results will use these together with your answers. " : ""}
+        Estimated from colour and shading, so lighting and makeup can mislead it. Untick anything that looks wrong.
+      </p>
+    </div>
+  );
+}
+
 /** Step 5: photo drop zone, quality checks, face preview, and the optional AI scan. The photo never leaves the browser. */
-export function PhotoStep({ onApply, onClear }: {
+export function PhotoStep({ onApply, onClear, onScan }: {
+  onScan: (scan: Record<string, number>) => void; // confirmed photo findings, {} to withdraw them
   onApply: (sg: Suggestions) => string; // returns a note for the user, "" when none
   onClear: () => void;
 }) {
   const [photo, setPhoto] = useState<PhotoState>({ kind: "idle" });
   const [ai, setAi] = useState<AiState>({ kind: "idle" });
+  const [findings, setFindings] = useState<{ id: number; list: ConcernFinding[] } | null>(null);
   const [drag, setDrag] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const canvasBox = useRef<HTMLDivElement>(null);
@@ -86,11 +134,18 @@ export function PhotoStep({ onApply, onClear }: {
     aiRun.current++;
     const my = ++photoRun.current;
     setAi({ kind: "idle" });
+    setFindings(null);
+    onScan({});
     setPhoto({ kind: "checking" });
     try {
       const result = await checkPhoto(await loadImage(file));
       if (my !== photoRun.current || !mounted.current) return;
       setPhoto({ kind: "done", result });
+      if (result.faceCanvas && result.landmarks) {
+        // Independent of the downloaded models, so it still works if they fail to load.
+        const list = analyseConcerns(result.faceCanvas, result.landmarks);
+        if (list) setFindings({ id: my, list });
+      }
       if (result.faceCanvas) void runAI(result);
     } catch {
       if (my !== photoRun.current || !mounted.current) return;
@@ -103,6 +158,7 @@ export function PhotoStep({ onApply, onClear }: {
     photoRun.current++;
     setPhoto({ kind: "idle" });
     setAi({ kind: "idle" });
+    setFindings(null);
     if (input.current) input.current.value = "";
     onClear();
   };
@@ -151,6 +207,7 @@ export function PhotoStep({ onApply, onClear }: {
               {ai.kind === "failed" ? <Notice icon="info">AI skin scan isn&apos;t available right now. Your answers will be used.</Notice> : null}
               {ai.kind === "ready" ? <AiCard ai={ai.ai} onApply={onApply} /> : null}
             </div>
+            {findings ? <ConcernCard key={findings.id} findings={findings.list} onUse={onScan} /> : null}
           </>
         ) : null}
       </div>

@@ -138,6 +138,8 @@ export interface Profile {
   avoid_families: string[];
   avoid_ingredients: string[];
   prefer_ingredients: string[];
+  /** Confirmed photo findings: concern -> severity 0-1. */
+  scan?: Record<string, number>;
   limit?: number;
 }
 
