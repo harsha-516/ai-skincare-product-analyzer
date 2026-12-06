@@ -42,4 +42,32 @@ test.describe("@slow AI model", () => {
     console.log("ort files requested:", requested.filter((p) => p.startsWith("/ort/")).join(", "));
     expect(problems.csp).toEqual([]);
   });
+
+  test("wrinkle model loads from /models/ and classifies a canvas", async ({ page, problems }) => {
+    const chunk = readdirSync(join(process.cwd(), "dist", "assets")).find((f) => /^transformers\.web-.*\.js$/.test(f));
+    expect(chunk, "transformers chunk in dist/assets").toBeTruthy();
+    const requested: string[] = [];
+    page.on("request", (r) => requested.push(new URL(r.url()).pathname));
+
+    await page.goto("/analyze");
+    const result = await page.evaluate(async (url) => {
+      const m = await import(/* @vite-ignore */ url);
+      m.env.allowRemoteModels = false;
+      m.env.allowLocalModels = true;
+      m.env.localModelPath = "/models/";
+      m.env.backends.onnx.wasm.wasmPaths = "/ort/";
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = 256;
+      const ctx = canvas.getContext("2d") as CanvasRenderingContext2D;
+      ctx.fillStyle = "#c8957a";
+      ctx.fillRect(0, 0, 256, 256);
+      const wrinkles = await m.pipeline("image-classification", "wrinkles", { dtype: "q8" });
+      const w = await wrinkles(m.RawImage.fromCanvas(canvas), { top_k: 2 });
+      return { wrinkle: w as { label: string; score: number }[] };
+    }, `/assets/${chunk}`);
+
+    expect(result.wrinkle.map((r) => r.label).sort()).toEqual(["non-wrinkle", "wrinkle"]);
+    expect(requested.some((p) => p.startsWith("/models/wrinkles/onnx/model_quantized.onnx"))).toBe(true);
+    expect(problems.csp).toEqual([]);
+  });
 });

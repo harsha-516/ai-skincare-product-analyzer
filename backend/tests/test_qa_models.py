@@ -12,6 +12,7 @@ from conftest import FRONTEND, PUBLIC_MODELS, ROOT, SRC, src_files
 
 SKIN_TS = (SRC / "ai" / "skinModel.ts").read_text(encoding="utf-8")
 CHECK_TS = (SRC / "ai" / "imageCheck.ts").read_text(encoding="utf-8")
+CONCERNS_TS = (SRC / "ai" / "skinConcerns.ts").read_text(encoding="utf-8")
 REPORT = json.loads((ROOT / "report" / "model_evaluation.json").read_text(encoding="utf-8"))
 PACKAGE = json.loads((FRONTEND / "package.json").read_text(encoding="utf-8"))
 MODELS = PUBLIC_MODELS
@@ -44,7 +45,8 @@ def test_skin_model_skipped_when_threshold_null():
         assert "MODEL_MB * (useSkin ? 2 : 1)" in SKIN_TS
 
 
-@pytest.mark.parametrize("src", [SKIN_TS, CHECK_TS], ids=["skinModel", "imageCheck"])
+@pytest.mark.parametrize("src", [SKIN_TS, CHECK_TS, CONCERNS_TS],
+                         ids=["skinModel", "imageCheck", "skinConcerns"])
 def test_no_network_calls_in_photo_code(src):
     code = _no_comments(src)
     for banned in ("fetch(", "XMLHttpRequest", "sendBeacon", "WebSocket", "FormData"):
@@ -52,7 +54,7 @@ def test_no_network_calls_in_photo_code(src):
 
 
 def test_photo_code_never_uploads_or_stores_the_photo():
-    for src in (SKIN_TS, CHECK_TS):
+    for src in (SKIN_TS, CHECK_TS, CONCERNS_TS):
         code = _no_comments(src)
         for banned in ("localStorage", "sessionStorage", "indexedDB", "toDataURL", "toBlob"):
             assert banned not in code, banned
@@ -107,6 +109,33 @@ def test_model_files_under_limit():
         assert 1_000_000 < size < 95 * 1024 * 1024
         assert round(size / 1e6) == 89  # MODEL_MB in skinModel.ts
     assert "const MODEL_MB = 89;" in SKIN_TS
+
+
+def test_concern_models_present_and_wired():
+    """The skin-sign models: local int8 files, every detector class mapped, sizes as stated."""
+    det = json.loads((MODELS / "skin-problems" / "config.json").read_text())
+    assert det["model_type"] == "detr"
+    labels = set(det["id2label"].values())
+    mapped = set(re.findall(r'^\s*"?([\w-]+)"?: "(\w+)",', CONCERNS_TS, re.M))
+    assert labels == {k for k, _ in mapped}, labels ^ {k for k, _ in mapped}
+    wr = json.loads((MODELS / "wrinkles" / "config.json").read_text())
+    assert sorted(wr["id2label"].values()) == ["non-wrinkle", "wrinkle"]
+    assert 'loadPipeline<Detector>("skin-problems", "object-detection")' in CONCERNS_TS
+    assert 'loadPipeline<Classifier>("wrinkles")' in CONCERNS_TS
+    mb = re.search(r"CONCERN_MODELS_MB = \{ detector: (\d+), wrinkles: (\d+) \}", CONCERNS_TS)
+    assert mb, "CONCERN_MODELS_MB"
+    for name, stated in (("skin-problems", mb.group(1)), ("wrinkles", mb.group(2))):
+        size = (MODELS / name / "onnx" / "model_quantized.onnx").stat().st_size
+        assert size < 95 * 1024 * 1024, name  # GitHub rejects files of 100 MB
+        assert abs(size / 1e6 - int(stated)) <= 1, (name, size)
+
+
+def test_concern_cutoffs_match_check_script():
+    script = (ROOT / "ml" / "check_concern_models.py").read_text(encoding="utf-8")
+    for name in ("DETECT_MIN", "WRINKLE_MIN"):
+        ts = re.search(rf"export const {name} = ([0-9.]+);", CONCERNS_TS).group(1)
+        py = re.search(rf"^{name} = ([0-9.]+)", script, re.M).group(1)
+        assert float(ts) == float(py), name
 
 
 def test_crop_margin_and_unmarked_crop():

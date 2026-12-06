@@ -1,63 +1,42 @@
 import { describe, expect, it } from "vitest";
-import { measureConcerns, toLab, type FaceLandmarks } from "../src/ai/skinConcerns";
+import {
+  DETECT_MIN, DETECTOR_LABELS, SCAN_CONCERNS, WRINKLE_MIN, detectionsFrom, findingsFrom,
+} from "../src/ai/skinConcerns";
 
-const W = 300;
-const LM: FaceLandmarks = {
-  rightEye: { x: 90, y: 110 }, leftEye: { x: 210, y: 110 }, nose: { x: 150, y: 180 }, mouth: { x: 150, y: 220 },
-};
-type RGB = [number, number, number];
+const box = { xmin: 10, ymin: 10, xmax: 40, ymax: 30 };
+const raw = (label: string, score: number) => ({ label, score, box });
+const byConcern = (f: ReturnType<typeof findingsFrom>) => Object.fromEntries(f.map((x) => [x.concern, x]));
 
-/** A flat synthetic "face" with rectangles painted on it. */
-function face(base: RGB, rects: [number, number, number, number, RGB][] = []) {
-  const data = new Uint8ClampedArray(W * W * 4);
-  for (let y = 0; y < W; y++) {
-    for (let x = 0; x < W; x++) {
-      const r = rects.find(([rx, ry, rw, rh]) => x >= rx && x < rx + rw && y >= ry && y < ry + rh);
-      data.set([...(r ? r[4] : base), 255], (y * W + x) * 4);
-    }
-  }
-  const out = measureConcerns(toLab(data, W, W), LM);
-  return Object.fromEntries((out ?? []).map((f) => [f.concern, f.severity]));
-}
-
-const SKINS: RGB[] = [[224, 180, 155], [170, 120, 90], [100, 68, 52]];
-const shade = ([r, g, b]: RGB, k: number): RGB => [r * k, g * k, b * k];
-
-describe("photo concern measures", () => {
-  it.each(SKINS.map((s) => [s]))("report nothing on even skin %j", (skin) => {
-    expect(face(skin)).toEqual({ dark_circles: 0, dark_spots: 0, redness: 0, oiliness: 0 });
+describe("skin-sign detections", () => {
+  it("maps every detector class to a photo concern", () => {
+    for (const c of Object.values(DETECTOR_LABELS)) expect(SCAN_CONCERNS).toContain(c);
+    expect(DETECTOR_LABELS["Dark-Spots"]).toBe("dark_spots");
+    expect(DETECTOR_LABELS.Eyebags).toBe("dark_circles");
   });
 
-  it("finds darkening under both eyes", () => {
-    const dark = shade(SKINS[1]!, 0.7);
-    const r = face(SKINS[1]!, [[60, 130, 60, 28, dark], [180, 130, 60, 28, dark]]);
-    expect(r.dark_circles).toBeGreaterThan(0.5);
-    expect(r.redness).toBe(0);
+  it("drops low-confidence boxes and unknown classes", () => {
+    const out = detectionsFrom([raw("Dark-Spots", 0.9), raw("Dark-Spots", DETECT_MIN - 0.01), raw("Freckle", 0.99)]);
+    expect(out).toEqual([{ label: "Dark-Spots", concern: "dark_spots", score: 0.9, box }]);
   });
 
-  it("ignores a shadow under one eye only", () => {
-    expect(face(SKINS[1]!, [[60, 130, 60, 28, shade(SKINS[1]!, 0.7)]]).dark_circles).toBe(0);
+  it("reports one finding per concern with the best score and the box count", () => {
+    const f = byConcern(findingsFrom(detectionsFrom([
+      raw("Dark-Spots", 0.62), raw("Dark-Spots", 0.81), raw("Eyebags", 0.7), raw("Blackheads", 0.66),
+    ]), null));
+    expect(Object.keys(f).sort()).toEqual([...SCAN_CONCERNS].sort());
+    expect(f.dark_spots).toEqual({ concern: "dark_spots", score: 0.81, count: 2, found: true });
+    expect(f.dark_circles?.found).toBe(true);
+    expect(f.pores?.count).toBe(1);
+    expect(f.redness).toEqual({ concern: "redness", score: 0, count: 0, found: false });
   });
 
-  it("finds small dark patches on the cheeks", () => {
-    const dots: [number, number, number, number, RGB][] = [];
-    for (let x = 60; x < 108; x += 12) {
-      for (let y = 165; y < 210; y += 12) dots.push([x, y, 5, 5, shade(SKINS[1]!, 0.75)], [x + 130, y, 5, 5, shade(SKINS[1]!, 0.75)]);
-    }
-    expect(face(SKINS[1]!, dots).dark_spots).toBeGreaterThan(0.25);
+  it("uses the wrinkle model only at or above its cut-off", () => {
+    expect(byConcern(findingsFrom([], WRINKLE_MIN - 0.01)).ageing?.found).toBe(false);
+    const f = byConcern(findingsFrom([], 0.77)).ageing;
+    expect(f).toEqual({ concern: "ageing", score: 0.77, count: 0, found: true });
   });
 
-  it("finds red cheeks", () => {
-    const red: RGB = [200, 105, 95];
-    expect(face(SKINS[1]!, [[58, 165, 52, 48, red], [190, 165, 52, 48, red]]).redness).toBeGreaterThan(0.5);
-  });
-
-  it("finds highlights on the forehead", () => {
-    expect(face(SKINS[1]!, [[120, 45, 30, 20, [235, 228, 222]]]).oiliness).toBeGreaterThan(0.5);
-  });
-
-  it("does not measure a tiny face", () => {
-    const lm = { ...LM, leftEye: { x: 120, y: 110 } };
-    expect(measureConcerns(toLab(new Uint8ClampedArray(W * W * 4), W, W), lm)).toBeNull();
+  it("finds nothing on an empty result", () => {
+    expect(findingsFrom([], null).every((x) => !x.found && x.score === 0)).toBe(true);
   });
 });

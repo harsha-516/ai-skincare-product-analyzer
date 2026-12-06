@@ -25,3 +25,6 @@ frontend/public/mediapipe/wasm/
 frontend/public/ort/
 frontend/test-results/
 frontend/playwright-report/
+
+# Upload bundle for the Colab training notebook (built from ml/ files)
+/skin-signs-kit.zip

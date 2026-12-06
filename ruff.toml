@@ -21,3 +21,4 @@ known-first-party = ["backend", "database", "reference", "sources"]
 "pipeline/database.py" = ["E501"]
 "pipeline/sources.py" = ["E501"]
 "ml/*.py" = ["E501"]
+"ml/*.ipynb" = ["E501"]  # notebook shell lines (git clone, zip) are long

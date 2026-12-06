@@ -425,6 +425,10 @@ b, strong { font-weight: 700; }
 .checks li { display: flex; gap: 10px; align-items: flex-start; }
 .checks .icon { width: 18px; height: 18px; margin-top: 2px; stroke-width: 2.4; }
 .checks .ok { color: var(--green); } .checks .bad { color: var(--red); } .checks .na { color: var(--ink-3); }
+.concern-scan { display: grid; grid-template-columns: 220px 1fr; gap: var(--s-5); align-items: start; margin: var(--s-4) 0; }
+@media (max-width: 560px) { .concern-scan { grid-template-columns: 1fr; } }
+.concern-preview canvas { width: 100%; border-radius: var(--r-2); }
+.swatch { display: inline-block; width: 12px; height: 12px; border: 3px solid; border-radius: 2px; vertical-align: -1px; margin-right: 4px; }
 
 /* ---------- results ---------- */
 .results-head { display: flex; justify-content: space-between; align-items: end; gap: var(--s-5); flex-wrap: wrap; margin-bottom: var(--s-5); }

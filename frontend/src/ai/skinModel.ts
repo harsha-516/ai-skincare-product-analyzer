@@ -26,13 +26,13 @@ export interface SkinAnalysis {
   acne: { label: string; level: number; present: boolean; score: number; all: ClassScore[] };
 }
 
-type Classifier = (image: unknown, opts: { top_k: number }) => Promise<ClassScore[]>;
+export type Classifier = (image: unknown, opts: { top_k: number }) => Promise<ClassScore[]>;
 type Lib = typeof import("@huggingface/transformers");
 
 let libPromise: Promise<Lib> | undefined;
-const pipes: Record<string, Promise<Classifier>> = {};
+const pipes: Record<string, Promise<unknown>> = {};
 
-function lib(): Promise<Lib> {
+export function lib(): Promise<Lib> {
   if (!libPromise) {
     libPromise = import("@huggingface/transformers")
       .then((m) => {
@@ -51,14 +51,15 @@ function lib(): Promise<Lib> {
   return libPromise;
 }
 
-function pipe(name: string): Promise<Classifier> {
-  let p = pipes[name];
+/** A transformers.js pipeline for one of our own model folders, loaded once and shared. */
+export function loadPipeline<T>(name: string, task = "image-classification"): Promise<T> {
+  let p = pipes[name] as Promise<T> | undefined;
   if (!p) {
-    const create = async (): Promise<Classifier> => {
+    const create = async (): Promise<T> => {
       const m = await lib();
       // The pipeline() overloads are too large for the type checker; this is the one call we use.
-      const make = m.pipeline as unknown as (task: string, model: string, o: object) => Promise<Classifier>;
-      return make("image-classification", name, { dtype: "q8" });
+      const make = m.pipeline as unknown as (task: string, model: string, o: object) => Promise<T>;
+      return make(task, name, { dtype: "q8" });
     };
     p = create().catch((err: unknown) => {
       delete pipes[name];
@@ -68,6 +69,8 @@ function pipe(name: string): Promise<Classifier> {
   }
   return p;
 }
+
+const pipe = (name: string): Promise<Classifier> => loadPipeline<Classifier>(name);
 
 /** Start loading the models (call when the user picks a photo). The skin model only if it is in use. */
 export function preload(): Promise<[Classifier | null, Classifier]> {

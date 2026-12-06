@@ -170,17 +170,31 @@ python -I ml/evaluate_models.py                    # writes report/model_evaluat
 python -I ml/evaluate_models.py --check            # thresholds in frontend/src/ai/skinModel.ts match the report
 ```
 
-### Other visible signs (dark circles, pigmentation, redness, oiliness)
+### Other visible signs (wrinkles by model; dark circles, pigmentation, redness, pores by ticking)
 
-These come from plain image processing, not a trained model (`frontend/src/ai/skinConcerns.ts`). The face detector's
-eye, nose and mouth points locate regions, which are compared with each other in CIELAB colour: under-eye against
-cheek, dark cheek patches against their surroundings, cheek and nose redness against forehead and chin, and highlights on
-the forehead and nose. **The cut-offs are hand-set and have not been evaluated on labelled photos.** Lighting, makeup,
-facial hair, glasses and hair over the forehead can mislead them.
+The photo step's second card (`frontend/src/ai/skinConcerns.ts`) runs one more pretrained model on the face crop,
+in the browser: [`imfarzanansari/skintelligent-wrinkles`](https://huggingface.co/imfarzanansari/skintelligent-wrinkles)
+(ViT-base, MIT, wrinkle / non-wrinkle, 89.3 MB int8). A wrinkle finding at P >= 0.5 (`WRINKLE_MIN`, hand-set) starts
+ticked. Not evaluated against labels (no openly licensed labelled set): on 15 younger adults it gave 0.02 to 0.22, on 4
+older adults 0.24 to 0.94, and the int8 file agrees with PyTorch on 19 of 19 photos
+([`report/concern_models.md`](report/concern_models.md)).
 
-Findings the user confirms are sent to `/api/recommend` as `scan` (concern and severity 0-1; the photo is not sent).
-In the concern score a ticked concern weighs 1 and a photo finding adds its severity, so a concern seen in both counts
-most. Findings only rank products; they never override the filters.
+**Dark circles, dark spots / pigmentation, redness and enlarged pores are not checked by a model**, because no usable
+public one exists (2026-12-06):
+* `Doha000/detr-skin-problems` (the only detector covering dark spots and eye bags) has no licence and is broken: it
+  returns the box [1, 1, 1, 1] at about 100% confidence for every query on every photo, also under transformers 5.0,
+  the version that saved it. It was tried and removed.
+* `zikabyte/skin-problem-detection-demo` (moles, acne, rosacea, wrinkles) is an Ultralytics YOLO model whose ONNX
+  metadata says AGPL-3.0, and on 15 test faces it only found a few acne-like bumps. Not used.
+
+The card lists those signs as tick boxes ("tick any you can see in a mirror"). To check them with a model, train one
+on openly licensed data: [`docs/TRAIN_SKIN_SIGNS.md`](docs/TRAIN_SKIN_SIGNS.md) and `ml/train_skin_signs.py` (DETR,
+Apache-2.0 tools only, GPU recommended). Setting `DETECTOR_MODEL` then turns on boxes drawn on the face.
+
+Signs the user confirms are sent to `/api/recommend` as `scan` (concern and strength 0-1; the photo is not sent): a
+model finding sends its confidence, a sign the user ticked alone sends 0.5. In the concern score a concern ticked in
+step 2 weighs 1 and a photo finding adds its strength, so a concern seen in both counts most. Findings only rank
+products; they never override the filters.
 
 ## Repository layout
 
@@ -249,9 +263,10 @@ scripts/overnight/  scripts that restart the collection / model sessions after a
   One of the 20 personas (P19, face oil: only 2 face oils in the catalogue) has fewer than 5 eligible products and is
   reported separately. The ablation differences are not statistically significant, and weight tuning did not
   generalise, so the default weights are unchanged.
-* **Photo suggestions** come from two open-source models we did not train, tested on two small Kaggle face-photo sets of
-  unknown origin. Skin type is barely better than guessing, so it is off; only confident acne calls are shown. Accuracy
-  across skin tones is unknown (see AI photo analysis).
+* **Photo suggestions** come from open-source models we did not train, tested on two small Kaggle face-photo sets of
+  unknown origin. Skin type is barely better than guessing, so it is off; only confident acne calls are shown. The
+  wrinkle model has no accuracy figure, and dark circles, pigmentation, redness and pores have no working model, so
+  the user ticks them. Accuracy across skin tones is unknown (see AI photo analysis).
 
 ## Licence
 

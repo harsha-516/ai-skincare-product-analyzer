@@ -72,9 +72,14 @@ ML only (Python 3.12, `requirements-ml.txt`, not needed by the site or CI):
 ## Status (2026-11-29)
 
 - Catalogue: 500 products, 11 brands; 357 (71%) with full lists, token match 95.06%. Bare Anatomy retired (store moved).
-- Tests: 753 pytest (+1 skipped) incl. QA suites `test_qa_*.py` (API incl. every ingredient key, recommender invariants on
+- Tests: 767 pytest (+1 skipped) incl. QA suites `test_qa_*.py` (API incl. every ingredient key, recommender invariants on
   400 random profiles, data integrity, frontend source wiring, built-site checks, photo models) and `test_security.py`;
-  91 Vitest (pages, a11y, AI helpers, robustness); 35 Playwright e2e (every route, wizard, `@slow` acne-model load).
+  98 Vitest (pages, a11y, AI helpers, robustness); 36 Playwright e2e (every route, wizard, `@slow` acne and
+  wrinkle model loads).
+- Photo step (2026-12-06, branch `feature/photo-concern-models`): acne model + MIT wrinkle model; dark circles,
+  pigmentation, redness and pores are user-ticked (no working, permissively licensed public model). Confirmed signs go
+  to `/api/recommend` as `scan`. `Doha000/detr-skin-problems` is broken (same box for every photo) and zikabyte's
+  YOLO is AGPL: neither is used. Train a detector with `ml/train_skin_signs.py` (`docs/TRAIN_SKIN_SIGNS.md`).
 - Evaluation: 0% rule violations in top 5; P@5 0.632, NDCG@5 0.659 vs best baseline ~0.5; default weights kept.
 - Open: human labels for `eval/labels_todo.csv` → `eval/labels.csv`; reviewer columns in
   `report/manual_check_sample.csv`; better photo-model test data with skin-tone labels and real selfies (see

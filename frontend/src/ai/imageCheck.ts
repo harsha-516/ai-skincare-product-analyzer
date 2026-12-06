@@ -12,14 +12,11 @@ export const THRESHOLDS = {
   minSharpness: 40, // variance of the Laplacian on the 512-px working copy
 };
 
-import type { FaceLandmarks } from "./skinConcerns";
-
 const MP_WASM = "/mediapipe/wasm";
 const MODEL_URL = "/mediapipe/blaze_face_short_range.tflite";
 
 interface Box { originX: number; originY: number; width: number; height: number }
-interface Face { boundingBox?: Box; keypoints?: { x: number; y: number }[] } // keypoints are 0-1
-interface Detector { detect(image: HTMLCanvasElement): { detections: Face[] } }
+interface Detector { detect(image: HTMLCanvasElement): { detections: { boundingBox?: Box }[] } }
 
 export interface PhotoCheck { id: string; ok: boolean | null; label: string }
 export interface PhotoResult {
@@ -29,8 +26,6 @@ export interface PhotoResult {
   faceError: unknown;
   faceBox: Box | null;
   faceCanvas: HTMLCanvasElement | null;
-  /** Eyes, nose and mouth in faceCanvas pixels. */
-  landmarks?: FaceLandmarks | null;
 }
 
 interface Region { x0: number; y0: number; x1: number; y1: number }
@@ -140,17 +135,6 @@ function cropFace(img: HTMLImageElement, box: Box, scale: number): HTMLCanvasEle
   return out;
 }
 
-// BlazeFace keypoint order: right eye, left eye, nose tip, mouth, then the two ears.
-export function cropLandmarks(face: Face, box: Box, w: number, h: number, scale: number): FaceLandmarks | null {
-  const k = face.keypoints;
-  if (!k || k.length < 4) return null;
-  // Same origin as cropFace, in original-image pixels.
-  const x0 = Math.max(0, Math.floor(box.originX / scale - (box.width / scale) * CROP_MARGIN));
-  const y0 = Math.max(0, Math.floor(box.originY / scale - (box.height / scale) * CROP_MARGIN));
-  const at = (i: number) => ({ x: ((k[i]?.x ?? 0) * w) / scale - x0, y: ((k[i]?.y ?? 0) * h) / scale - y0 });
-  return { rightEye: at(0), leftEye: at(1), nose: at(2), mouth: at(3) };
-}
-
 export async function checkPhoto(img: HTMLImageElement): Promise<PhotoResult> {
   const { canvas, ctx, w, h } = toWorkingCanvas(img);
   const g = grayscale(ctx.getImageData(0, 0, w, h).data, w, h);
@@ -162,7 +146,7 @@ export async function checkPhoto(img: HTMLImageElement): Promise<PhotoResult> {
     label: shortSide >= THRESHOLDS.minSide ? "Good resolution" : "Photo is too small. Try a higher-quality photo.",
   });
 
-  let faces: Face[] | null = null;
+  let faces: { boundingBox?: Box }[] | null = null;
   let faceError: unknown = null;
   try {
     const detector = await getDetector();
@@ -212,9 +196,6 @@ export async function checkPhoto(img: HTMLImageElement): Promise<PhotoResult> {
   const faceBox = faces && faces.length === 1 ? (boxes[0] ?? null) : null;
   const faceCanvas = usable && faceBox ? cropFace(img, faceBox, w / img.naturalWidth) : null;
 
-  const only = faces?.[0];
-  const landmarks = faceCanvas && faceBox && only ? cropLandmarks(only, faceBox, w, h, w / img.naturalWidth) : null;
-
   // Draw the face box on the preview (the crop above was taken from the original image first).
   if (boxes.length) {
     ctx.strokeStyle = "#b9684a";
@@ -222,5 +203,5 @@ export async function checkPhoto(img: HTMLImageElement): Promise<PhotoResult> {
     for (const b of boxes) ctx.strokeRect(b.originX, b.originY, b.width, b.height);
   }
 
-  return { canvas, checks, usable, faceError, faceBox, faceCanvas, landmarks };
+  return { canvas, checks, usable, faceError, faceBox, faceCanvas };
 }

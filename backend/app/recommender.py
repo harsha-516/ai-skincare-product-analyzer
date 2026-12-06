@@ -18,8 +18,8 @@ from .catalogue import Catalogue, Product
 DEFAULT_WEIGHTS = {"c": 0.35, "i": 0.25, "k": 0.20, "b": 0.20}
 SKIN_TYPES = ("oily", "dry", "combination", "normal", "unsure")
 SENSITIVE_DEFAULT_AVOID = ("fragrance", "essential_oils", "drying_alcohol")
-# Concerns the photo step can report (frontend/src/ai/skinConcerns.ts).
-SCAN_CONCERNS = ("dark_circles", "dark_spots", "redness", "oiliness")
+# Concerns the photo step's models can report (frontend/src/ai/skinConcerns.ts, SCAN_CONCERNS).
+SCAN_CONCERNS = ("dark_spots", "dark_circles", "redness", "pores", "ageing", "acne")
 EXCLUSION_REASONS = ("category", "budget", "restricted", "incomplete")
 
 

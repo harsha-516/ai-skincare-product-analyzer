@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState, type DragEvent } from "react";
 import { checkPhoto, loadImage, type PhotoResult } from "../../ai/imageCheck";
-import { analyseConcerns, type ConcernFinding, type ScanConcern } from "../../ai/skinConcerns";
+import {
+  CONCERN_COLOURS, analyseConcerns, drawDetections, preloadConcernModels, type ConcernFinding, type ConcernScan,
+  type ScanConcern,
+} from "../../ai/skinConcerns";
 import {
   SUGGEST_THRESHOLD_ACNE, analyseSkin, pct, preload, suggestionsFrom, type SkinAnalysis, type Suggestions,
 } from "../../ai/skinModel";
@@ -18,6 +21,12 @@ type AiState =
   | { kind: "scanning" }
   | { kind: "failed" }
   | { kind: "ready"; ai: SkinAnalysis };
+
+type ConcernState =
+  | { kind: "idle" }
+  | { kind: "scanning" }
+  | { kind: "failed" }
+  | { kind: "ready"; id: number; scan: ConcernScan; face: HTMLCanvasElement };
 
 function Notice({ icon, children }: { icon: string; children: string }) {
   return <div className="notice"><Icon name={icon} /><span>{children}</span></div>;
@@ -46,44 +55,61 @@ function AiCard({ ai, onApply }: { ai: SkinAnalysis; onApply: (sg: Suggestions) 
 
 const SELF_REPORTED = 0.5;
 const SCAN_NAMES: Record<ScanConcern, string> = {
-  dark_circles: "Dark circles", dark_spots: "Dark spots or pigmentation (including above the lips)",
-  redness: "Redness", oiliness: "Oiliness",
+  dark_spots: "Dark spots or pigmentation", dark_circles: "Dark circles or eye bags",
+  redness: "Redness", pores: "Enlarged pores or blackheads", ageing: "Wrinkles or fine lines",
+  acne: "Spots, whiteheads or acne",
 };
 
-function ConcernCard({ findings, onUse }: { findings: ConcernFinding[]; onUse: (scan: Record<string, number>) => void }) {
-  // Concerns whose tick the user changed: flagged ones start ticked, the rest unticked.
+function describe(x: ConcernFinding): string {
+  if (!x.found) return "not found";
+  const where = x.count ? `found in ${x.count} area${x.count === 1 ? "" : "s"}` : "found";
+  return `${where} (${pct(x.score)})`;
+}
+
+function ConcernCard({ scan, face, onUse }: {
+  scan: ConcernScan; face: HTMLCanvasElement; onUse: (scan: Record<string, number>) => void;
+}) {
+  // Concerns whose tick the user changed: found ones start ticked, the rest unticked.
   const [changed, setChanged] = useState<string[]>([]);
   const [used, setUsed] = useState(false);
-  const ticked = (x: ConcernFinding) => (x.level !== "none") !== changed.includes(x.concern);
-  const picked = findings.filter(ticked);
+  const preview = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    preview.current?.replaceChildren(drawDetections(face, scan.detections));
+  }, [face, scan]);
+  const ticked = (x: ConcernFinding) => x.found !== changed.includes(x.concern);
+  const picked = scan.findings.filter(ticked);
   const toggle = (c: string) => {
     setChanged(changed.includes(c) ? changed.filter((x) => x !== c) : [...changed, c]);
     setUsed(false);
     onUse({});
   };
   const use = () => {
-    // A sign the user ticked that the photo check missed counts as medium strength.
-    onUse(Object.fromEntries(picked.map((x) => [x.concern, x.level === "none" ? SELF_REPORTED : x.severity])));
+    // A sign the user ticked that the models missed counts as medium strength.
+    onUse(Object.fromEntries(picked.map((x) => [x.concern, x.found ? x.score : SELF_REPORTED])));
     setUsed(true);
   };
   return (
     <div className="card" style={{ padding: 18, marginTop: 14 }} id="concern-card">
-      <h3>Other signs in your photo</h3>
-      <p className="small muted">The check can miss things. Tick anything you can see yourself.</p>
-      <ul className="checks">
-        {findings.map((x) => (
-          <li key={x.concern}>
-            <label>
-              <input type="checkbox" checked={ticked(x)} onChange={() => toggle(x.concern)} />{" "}
-              <strong>{SCAN_NAMES[x.concern]}:</strong> {x.level === "none" ? "not picked up" : `possible, ${x.level}`}
-            </label>
-          </li>
-        ))}
-      </ul>
+      <h3>Skin signs in your photo</h3>
+      <p className="small muted">We checked your whole face for these signs and outlined what we found. The check can miss things or mark the wrong spot. Tick anything you can see yourself.</p>
+      <div className="concern-scan">
+        <div className="concern-preview" ref={preview} />
+        <ul className="checks">
+          {scan.findings.map((x) => (
+            <li key={x.concern}>
+              <label>
+                <input type="checkbox" checked={ticked(x)} onChange={() => toggle(x.concern)} />{" "}
+                <span className="swatch" style={{ borderColor: CONCERN_COLOURS[x.concern] }} aria-hidden="true" />
+                <strong>{SCAN_NAMES[x.concern]}:</strong> {describe(x)}
+              </label>
+            </li>
+          ))}
+        </ul>
+      </div>
       <button type="button" className="btn btn-primary btn-sm" id="scan-apply" disabled={!picked.length} onClick={use}>Add to my recommendations</button>
       <p className="xs subtle" style={{ marginTop: 10 }} role="status">
         {used ? "Added. Your results will use these together with your answers. " : ""}
-        Estimated from colour and shading, so lighting and makeup can mislead it. Untick anything that looks wrong.
+        Lighting, makeup and glasses can mislead the check. Untick anything that looks wrong.
       </p>
     </div>
   );
@@ -97,7 +123,7 @@ export function PhotoStep({ onApply, onClear, onScan }: {
 }) {
   const [photo, setPhoto] = useState<PhotoState>({ kind: "idle" });
   const [ai, setAi] = useState<AiState>({ kind: "idle" });
-  const [findings, setFindings] = useState<{ id: number; list: ConcernFinding[] } | null>(null);
+  const [concerns, setConcerns] = useState<ConcernState>({ kind: "idle" });
   const [drag, setDrag] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const canvasBox = useRef<HTMLDivElement>(null);
@@ -129,24 +155,38 @@ export function PhotoStep({ onApply, onClear, onScan }: {
     }
   };
 
+  const runConcerns = async (face: HTMLCanvasElement, id: number) => {
+    const stale = () => id !== photoRun.current || !mounted.current;
+    setConcerns({ kind: "scanning" });
+    try {
+      await preloadConcernModels();
+      if (stale()) return;
+      const scan = await analyseConcerns(face);
+      if (stale()) return;
+      setConcerns({ kind: "ready", id, scan, face });
+    } catch (err) {
+      console.warn("Skin-sign models failed", err);
+      if (stale()) return;
+      setConcerns({ kind: "failed" });
+    }
+  };
+
   const handleFile = async (file: File | undefined) => {
     if (!file || !file.type.startsWith("image/")) return;
     aiRun.current++;
     const my = ++photoRun.current;
     setAi({ kind: "idle" });
-    setFindings(null);
+    setConcerns({ kind: "idle" });
     onScan({});
     setPhoto({ kind: "checking" });
     try {
       const result = await checkPhoto(await loadImage(file));
       if (my !== photoRun.current || !mounted.current) return;
       setPhoto({ kind: "done", result });
-      if (result.faceCanvas && result.landmarks) {
-        // Independent of the downloaded models, so it still works if they fail to load.
-        const list = analyseConcerns(result.faceCanvas, result.landmarks);
-        if (list) setFindings({ id: my, list });
+      if (result.faceCanvas) {
+        void runAI(result);
+        void runConcerns(result.faceCanvas, my);
       }
-      if (result.faceCanvas) void runAI(result);
     } catch {
       if (my !== photoRun.current || !mounted.current) return;
       setPhoto({ kind: "error" });
@@ -158,7 +198,7 @@ export function PhotoStep({ onApply, onClear, onScan }: {
     photoRun.current++;
     setPhoto({ kind: "idle" });
     setAi({ kind: "idle" });
-    setFindings(null);
+    setConcerns({ kind: "idle" });
     if (input.current) input.current.value = "";
     onClear();
   };
@@ -207,7 +247,11 @@ export function PhotoStep({ onApply, onClear, onScan }: {
               {ai.kind === "failed" ? <Notice icon="info">AI skin scan isn&apos;t available right now. Your answers will be used.</Notice> : null}
               {ai.kind === "ready" ? <AiCard ai={ai.ai} onApply={onApply} /> : null}
             </div>
-            {findings ? <ConcernCard key={findings.id} findings={findings.list} onUse={onScan} /> : null}
+            <div id="concern-out">
+              {concerns.kind === "scanning" ? <Notice icon="camera">Checking your whole face for dark spots, dark circles, redness, pores and wrinkles…</Notice> : null}
+              {concerns.kind === "failed" ? <Notice icon="info">The skin-sign check isn&apos;t available right now. Your answers will be used.</Notice> : null}
+              {concerns.kind === "ready" ? <ConcernCard key={concerns.id} scan={concerns.scan} face={concerns.face} onUse={onScan} /> : null}
+            </div>
           </>
         ) : null}
       </div>

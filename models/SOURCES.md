@@ -12,9 +12,30 @@ with `trust_remote_code`.
 
 Note: the acne model's `config.json` has five classes (Level -1 to Level 3), not six.
 
-Other components: MediaPipe Face Detector (Apache-2.0, already used), transformers.js
-(`@huggingface/transformers`, Apache-2.0, bundled from npm at a pinned version and served from our own origin),
-Hugging Face Optimum and ONNX Runtime (Apache-2.0 / MIT) for conversion.
+Added 2026-12-06 for the "other skin signs" card of the photo step (`frontend/src/ai/skinConcerns.ts`):
+
+| Job | Hub repo | Commit | Licence | Model card |
+|---|---|---|---|---|
+| Wrinkles (wrinkle / non-wrinkle) | `imfarzanansari/skintelligent-wrinkles` | `32ddddd41a7e035bbe3abbe4510e0a0ca4b6fb12` | MIT | https://huggingface.co/imfarzanansari/skintelligent-wrinkles |
+
+Tried on 2026-12-06 (the DETR detector was put back in the photo step on the owner's request; its problem below is unchanged):
+
+| Hub repo | Commit | Why not |
+|---|---|---|
+| `Doha000/detr-skin-problems` (DETR: acne, blackheads, dark spots, enlarged pores, eye bags, redness, whiteheads, wrinkles) | `4f83622a73625a5a7d5b7d89ce974d04e923e64e` | No licence, empty model card, no named training data. Broken: every one of its 100 queries returns the box [1, 1, 1, 1] (the whole lower-right of the image) at about 100% confidence, on every photo, under transformers 4.53 and 5.0 (which saved it). Its `config_skin.json` claims test mAP 0.83; that cannot be reproduced. |
+| `zikabyte/skin-problem-detection-demo` (YOLO26n: mole, acne, rosacea, wrinkle) | `84ef8b3ecbec9507282755e97fe802dab690575e` | The card says CC BY 4.0 (its dataset), but the ONNX file's metadata says AGPL-3.0 (Ultralytics), which does not fit this MIT project. On 15 test faces it found only a few acne-like bumps (scores 0.25 to 0.43), already covered by the acne model. Only `model.onnx` was downloaded (no pickle). |
+
+Check photos (no labels, used only to run the models locally; git-ignored under `data/raw/ml_eval/`, never
+redistributed):
+* `unidata-preview/`: the free 15-person preview of `UniDataPro/facial-skin-condition-dataset`
+  (https://huggingface.co/datasets/UniDataPro/facial-skin-condition-dataset, rev
+  `3a1fb8a1abe1e492d63d99861746223a954d21f1`, CC BY-NC-ND 4.0), front photos only.
+* `commons-older/`: 4 portraits of older adults from Wikimedia Commons (CC BY-SA 4.0, CC BY 2.0 and "no
+  restrictions" Flickr Commons files), for the wrinkle check.
+
+Results: `report/concern_models.md`. A detector for dark circles, pigmentation, redness and pores can be
+trained with `ml/train_skin_signs.py` (base `facebook/detr-resnet-50`, Apache-2.0, commit
+`1d5f47bd3bdd2c4bbfa585418ffe6da5028b4c0b`); see `docs/TRAIN_SKIN_SIGNS.md`.
 
 ## Evaluation data
 
